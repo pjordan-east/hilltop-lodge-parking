@@ -1,0 +1,210 @@
+<div class="p-6 mb-6 bg-white rounded-2xl shadow-md max-w-[1110px] mx-auto">
+  <div id="col-m" class="xs:flex xs:items-center md:gap-4">
+    <!-- Left Section -->
+    <div
+      id="col-l"
+      class="w-full xxxs:basis-[70%] mb-4 xs:mb-0 flex flex-row items-center"
+    >
+      <img
+        src="/img/icons/calendar-2.svg"
+        alt="Info"
+        class="w-10 h-10 xs:w-12 xs:h-12 ml-0 mr-4"
+      />
+      <p class="hidden sm:block w-[60px] text-btxt">
+        <strong>from:</strong><br />
+        <strong>to:</strong>
+      </p>
+      <p class="hidden sm:block text-sm xs:text-base w-fit text-btxt mr-4">
+        <%= formattedArrDate %><br />
+        <%= formattedRetDate %>
+      </p>
+      <p class="sm:hidden text-sm xs:text-base w-fit text-btxt mr-4">
+        <%= formattedArrDateMini %><br />
+        <%= formattedRetDateMini  %>
+      </p>
+      <p class="text-sm xs:text-base text-btxt">
+        <%= formData.arrTime %><br />
+        <%= formData.retTime %>
+      </p>
+    </div>
+
+    <!-- Right Section -->
+    <div id="col-r" class="w-full xxxs:basis-[30%] flex justify-end">
+      <button
+        id="editQuoteBtn"
+        type="button"
+        class="bg-reQtBtn hover:bg-submitBgHvr hover:text-submitTxt font-nebula h-[40px] px-4 py-2 rounded-md transition w-full flex items-center justify-center gap-2"
+      >
+        <span id="editLabel">Edit Quote</span>
+        <span
+          id="cancelIcon"
+          class="hidden text-white transition-transform duration-300"
+          >X</span
+        >
+      </button>
+    </div>
+  </div>
+  <div
+    id="quoteEditForm"
+    class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out"
+  >
+    <form class="mt-8" method="POST" id="quoteForm" action="/booking/result">
+      <div class="flex flex-col lg:flex-row lg:gap-16">
+        <!-- Arrival Date + Arrival Time -->
+        <div class="flex flex-col xs:flex-row xs:gap-[5%] w-full lg:basis-1/2">
+          <!-- Arrival Date -->
+          <div class="w-full xs:basis-[50%] mb-4">
+            <label class="block text-sm text-label font-body mb-2 ml-0.5">
+              Arrival Date
+            </label>
+            <div class="relative w-full">
+              <input
+                id="arrDate"
+                name="arrDate"
+                type="date"
+                class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                value="<%= locals.formData ? formData.arrDate : '' %>"
+                required
+              />
+              <i
+                class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Arrival Time -->
+          <div class="w-full xs:basis-[45%] mb-4">
+            <label class="block text-sm text-label font-body mb-2 ml-0.5"
+              >Arrival Time</label
+            >
+            <div class="flex gap-2">
+              <select
+                id="arrHour"
+                name="arrHour"
+                class="w-1/2 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                required
+              >
+                <option disabled hidden value="" selected>--</option>
+                <% arrHourOptions.forEach(opt => { %>
+                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                <%- `
+                <option value="${opt.value}" ${selectedAttr}>
+                  ${opt.label}
+                </option>
+                ` %>
+                <% }) %>
+              </select>
+              <select
+                id="arrMinute"
+                name="arrMinute"
+                class="w-1/2 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                required
+              >
+                <option disabled hidden value="" selected>--</option>
+                <% arrMinuteOptions.forEach(opt => { %>
+                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                <%- `
+                <option value="${opt.value}" ${selectedAttr}>
+                  ${opt.label}
+                </option>
+                ` %>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return Date + Return Time -->
+        <div class="flex flex-col xs:flex-row xs:gap-[5%] w-full lg:basis-1/2">
+          <!-- Return Date -->
+          <div class="w-full xs:basis-[50%] mb-4">
+            <label class="block text-sm text-label font-body mb-2 ml-0.5">
+              Return Date
+            </label>
+            <div class="relative w-full">
+              <input
+                id="retDate"
+                name="retDate"
+                type="date"
+                class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                value="<%= locals.formData ? formData.retDate : '' %>"
+                required
+              />
+              <i
+                class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Return Time -->
+          <div class="w-full xs:basis-[45%] mb-4">
+            <label class="block text-sm text-label font-body mb-2 ml-0.5"
+              >Return Time</label
+            >
+            <div class="flex gap-2">
+              <select
+                id="retHour"
+                name="retHour"
+                class="w-1/2 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                required
+              >
+                <option disabled hidden value="" selected>--</option>
+                <% retHourOptions.forEach(opt => { %>
+                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                <%- `
+                <option value="${opt.value}" ${selectedAttr}>
+                  ${opt.label}
+                </option>
+                ` %>
+                <% }) %>
+              </select>
+              <select
+                id="retMinute"
+                name="retMinute"
+                class="w-1/2 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                required
+              >
+                <option disabled hidden value="" selected>--</option>
+                <% retMinuteOptions.forEach(opt => { %>
+                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                <%- `
+                <option value="${opt.value}" ${selectedAttr}>
+                  ${opt.label}
+                </option>
+                ` %>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:gap-[5%] w-full lg:gap-16">
+        <!-- Discount Code Input -->
+        <div class="w-full md:basis-[50%] lg:basis-[50%] mb-4">
+          <label class="block text-sm text-label font-body mb-2 ml-0.5">
+            Discount Code
+          </label>
+          <input
+            type="text"
+            id="discountCode"
+            name="discountCode"
+            placeholder="Optional"
+            class="w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= locals.formData ? formData.discountCode : '' %>"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="w-full md:basis-[45%] lg:basis-[50%] mb-4 flex items-end">
+          <button
+            type="submit"
+            class="w-full px-6 mt-4 md:mt-0 bg-submitBg text-submitTxt font-nebula font-semibold py-3 md:py-[10px] rounded-lg hover:bg-submitBgHvr transition"
+          >
+            Edit Quote
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

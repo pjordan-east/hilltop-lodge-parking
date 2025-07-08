@@ -1,0 +1,214 @@
+<script src="https://js.stripe.com/v3/"></script>
+
+<% title = "Booking Details" %>
+
+<%- include('partials/quote-recap') %>
+
+<div class="relative">
+  <div
+    class="absolute top-0 left-0 w-full h-[700px] z-0 bg-custom-fade pointer-events-none"
+  ></div>
+
+  <!-- Main content -->
+  <section
+    class="relative z-10 p-12 px-8 pt-0 xs:px-12 md:p-12 md:pt-0 md:pb-4"
+  >
+    <div class="max-w-[1100px] mx-auto">
+      <div
+        class="flex flex-col lg:flex-row gap-8 items-start max-w-[700px] lg:max-w-full mx-auto"
+      >
+        <!-- Left Column (Progress) -->
+        <div class="w-full lg:mb-28 lg:w-[40%] order-1 lg:order-2">
+          <section
+            class="h-[205px] w-full bg-white rounded-xl border border-resPnlBrdr2 shadow-md"
+          >
+            <div
+              class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+            >
+              Booking - 75% complete:
+            </div>
+
+            <div
+              class="w-full max-w-[74%] xs:max-w-[80%] mdx:max-w-[84%] mx-auto lg:max-w-[78%] mt-[71px] relative mt-1"
+            >
+              <div class="ml-[-3px]">
+                <div
+                  class="hidden xxxs:flex absolute top-[-12px] left-0 w-full text-xs font-medium text-gray-700 items-end"
+                >
+                  <div
+                    class="opacity-90 absolute left-0 -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Quote
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[25%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Personal<br />Details
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[50%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Travel<br />Details
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[75%] -translate-x-1/2 text-center text-btxt text-progressBar w-max font-bold"
+                  >
+                    Payment
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[100%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Booking
+                  </div>
+                </div>
+
+                <!-- Progress track -->
+                <div class="relative h-3 bg-gray-200 rounded-full">
+                  <!-- Fill -->
+                  <div
+                    class="absolute top-0 left-0 h-3 bg-progressBar rounded-full transition-all duration-300"
+                    style="width: 77%"
+                  ></div>
+
+                  <!-- Markers -->
+                  <div
+                    class="absolute top-1/2 left-0 transform -translate-y-1/2 w-3 h-3 bg-progressBar border-2 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[25%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-progressBar border-2 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[50%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-progressBar border-4 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[75%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-progressBar border-4 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[100%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-500 border-4 border-gray-200 rounded-full"
+                  ></div>
+                </div>
+
+                <!-- Labels -->
+                <div
+                  class="hidden xxxs:flex absolute top-12 xxxs:top-6 left-0 w-full text-xs font-medium text-gray-700"
+                >
+                  <div
+                    class="opacity-90 absolute left-0 -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img src="/img/icons/cl-tick.svg" alt="quote" class="h-6" />
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[25%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max font-bold"
+                  >
+                    <img src="/img/icons/cl-tick.svg" alt="quote" class="h-6" />
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[50%] -translate-x-1/2 text-center text-btxt text-progressBar w-max"
+                  >
+                    <img src="/img/icons/cl-tick.svg" alt="quote" class="h-6" />
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[75%] -translate-x-1/2 text-center text-btxt text-progressBar w-max"
+                  >
+                    <img src="/img/icons/cl-gbp.svg" alt="quote" class="h-6" />
+                  </div>
+                  <div
+                    class="opacity-40 absolute left-[100%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img
+                      src="/img/icons/cl-star-blk.svg"
+                      alt="quote"
+                      class="h-6"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="hidden lg:flex flex-col relative w-full lg:px-6 pt-12 pb-8 mt-8 rounded-xl bg-white border border-resPnlBrdr2 shadow-md"
+          >
+            <div class="flex items-center mb-6">
+              <img
+                src="/img/icons/cl-gbp.svg"
+                alt="quote"
+                class="h-8 mr-[16px] absolute top-[47px] left-[26px]"
+              />
+              <h2 class="text-xl font-semibold ml-12 mr-8">Payment</h2>
+            </div>
+
+            <p
+              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
+            >
+              Thank you for entering your personal and travel details. To
+              confirm your parking booking, simply click on the 'Pay Now' button
+              on this page to make your payment.
+            </p>
+            <p
+              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
+            >
+              Your transaction will be processed instantly through Stripe, one
+              of the most trusted names in online payments, so checkout is both
+              fast and protected.
+            </p>
+            <p
+              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
+            >
+              Need flexibility? No worries: you can cancel for a full refund up
+              to 24 hours before your parking starts.
+            </p>
+          </section>
+        </div>
+
+        <!-- Right Column (Booking Form) -->
+        <section
+          class="w-full lg:w-[60%] mb-28 bg-white rounded-xl border border-resPnlBrdr2 shadow-md order-2 lg:order-1"
+        >
+          <div
+            class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+          >
+            Pay using Stripe:
+          </div>
+          <div class="p-8">
+            <h1 class="text-xl font-semibold mb-4">Proceed to payment</h1>
+            <p class="text-label font-medium text-btxt">
+              Please confirm your booking by proceeding to payment.
+            </p>
+
+            <button
+              id="checkout-button"
+              class="w-full md:w-3/5 mt-12 px-6 py-3 bg-submitBg text-submitTxt font-semibold rounded-lg hover:bg-submitBgHvr transition"
+            >
+              Pay Now
+            </button>
+
+            <div class="loading" id="loading" style="display: none">
+              Redirecting to Stripe...
+            </div>
+
+            <script>
+              const stripe = Stripe("<%= publishableKey %>");
+              const checkoutButton = document.getElementById("checkout-button");
+
+              checkoutButton.addEventListener("click", () => {
+                document.getElementById("loading").style.display = "block";
+
+                stripe
+                  .redirectToCheckout({
+                    sessionId: "<%= sessionId %>",
+                  })
+                  .then(function (result) {
+                    if (result.error) {
+                      alert(result.error.message);
+                      document.getElementById("loading").style.display = "none";
+                    }
+                  });
+              });
+            </script>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>

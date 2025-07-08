@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title || 'Airport Parking' %></title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/img/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="favicon.ico" />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/img/apple-touch-icon.png"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <% (stylesheets || []).forEach(function (href) { %>
+    <link rel="stylesheet" href="<%= href %>" />
+    <% }) %>
+    <%- include(
+      showMinHeader
+        ? 'partials/head-min'
+        : showLoggedInHeader
+          ? 'partials/head-logged-in'
+          : 'partials/head'
+    ) %>
+    <!-- Adobe Fonts -->
+    <link rel="stylesheet" href="https://use.typekit.net/fdc8qaq.css" />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main><%- body %></main>
+    <%- include('partials/footer') %>
+    <%- include('partials/footer-scripts') %>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+# Node
+node_modules/
+npm-debug.log
+.env
+.env.*.local
+
+# Mac
+.DS_Store
+
+# Build artifacts (optional if generated locally)
+src/public/css/output.css
+src/public/js/*.min.js

@@ -1,0 +1,145 @@
+<section class="bg-white rounded-xl shadow-md pt-2 pb-6 mb-8">
+  <div class="px-6">
+    <div class="inline-flex w-full items-start p-4">
+      <div class="px-0">
+        <img
+          class="rounded-lg w-full h-auto object-cover min-w-[90px] max-w-[200px]"
+          src="<%= booking.carPark.image %>"
+          alt="Car Park"
+        />
+      </div>
+      <div
+        class="w-full flex px-4 py-2 xxs:p-4 xxs:pt-6 sm:py-4 lg:px-8 justify-center"
+      >
+        <p class="text-base sm:text-xl font-semibold text-ttxt text-center">
+          <%= booking.carPark.name %>
+        </p>
+      </div>
+
+      <div class="hidden pt-3 sm:flex flex-col space-y-2 text-sm text-btxt">
+        <% if (booking.discountCode) { %>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">Original Price:</div>
+          <div
+            class="w-[45%] text-red-600 font-semibold line-through text-right"
+          >
+            £<%= Number(booking.originalAmount).toFixed(2) %>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">You save:</div>
+          <div class="w-[45%] text-green-600 font-semibold text-right">
+            £<%= Number(booking.originalAmount - booking.amount).toFixed(2) %>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">Discount Applied:</div>
+          <div class="w-[45%] font-semibold text-right">
+            <%= booking.discountCode %>
+          </div>
+        </div>
+        <div class="flex">
+          <div
+            class="w-[55%] flex items-end text-base font-semibold text-ttlPr align-bottom"
+          >
+            Discounted Price:
+          </div>
+          <div
+            class="w-[45%] text-3xl font-semibold text-ttlPr text-right align-bottom leading-[1.0"
+          >
+            £<%= Number(booking.amount).toFixed(2) %>
+          </div>
+        </div>
+        <% } else { %>
+        <div class="w-full flex justify-center items-end">
+          <div class="text-right">
+            <span class="text-base font-semibold text-ttlPr align-bottom mr-1">
+              Total Price:
+            </span>
+            <span
+              class="text-3.5xl font-semibold text-ttlPr align-bottom leading-[1.0]"
+            >
+              £<%= Number(booking.amount).toFixed(2) %>
+            </span>
+          </div>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Pricing Details -->
+    <div
+      class="flex flex-col sm:hidden space-y-2 text-sm text-btxt mt-2 border-t border-frmDivBrdr pt-8"
+    >
+      <% if (booking.discountCode) { %>
+      <div class="flex">
+        <div class="w-[55%] font-semibold">Original Price:</div>
+        <div class="w-[45%] text-red-600 font-semibold line-through text-right">
+          £<%= Number(booking.originalAmount).toFixed(2) %>
+        </div>
+      </div>
+      <div class="flex">
+        <div class="w-[55%] font-semibold">You save:</div>
+        <div class="w-[45%] text-green-600 font-semibold text-right">
+          £<%= Number(booking.amount).toFixed(2) %>
+        </div>
+      </div>
+      <div class="flex">
+        <div class="w-[55%] font-semibold">Discount Applied:</div>
+        <div class="w-[45%] font-semibold text-right">
+          <%= booking.discountCode %>
+        </div>
+      </div>
+      <div class="flex">
+        <div
+          class="w-[55%] flex items-end text-base font-semibold text-ttlPr align-bottom"
+        >
+          Discounted Price:
+        </div>
+        <div
+          class="w-[45%] text-3xl font-semibold text-ttlPr text-right align-bottom leading-[1.0"
+        >
+          £<%= Number(booking.amount).toFixed(2) %>
+        </div>
+      </div>
+      <% } else { %>
+      <div class="w-full flex justify-center items-end">
+        <div class="text-right">
+          <span class="text-base font-semibold text-ttlPr align-bottom mr-1">
+            Total Price:
+          </span>
+          <span
+            class="text-4xl font-semibold text-ttlPr align-bottom leading-[1.0]"
+          >
+            £<%= Number(booking.amount).toFixed(2) %>
+          </span>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Booking Details -->
+    <div
+      class="space-y-4 text-btxt text-sm mt-8 sm:mt-0 border-t border-frmDivBrdr pt-8 px-2"
+    >
+      <div class="flex">
+        <div class="w-[40%] font-semibold">Arrival:</div>
+        <div class="w-[60%]">
+          <%= booking.formattedArrDate %> - <%= booking.formattedArrTime %>
+        </div>
+      </div>
+
+      <div class="flex">
+        <div class="w-[40%] font-semibold">Return:</div>
+        <div class="w-[60%]">
+          <%= booking.formattedRetDate %> - <%= booking.formattedRetTime %>
+        </div>
+      </div>
+
+      <div class="flex">
+        <div class="w-[40%] font-semibold">Duration:</div>
+        <div class="w-[60%]"><%= booking.duration %> days</div>
+      </div>
+    </div>
+  </div>
+</section>

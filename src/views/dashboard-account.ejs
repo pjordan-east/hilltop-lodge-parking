@@ -1,0 +1,360 @@
+<% if (success) { %>
+<div
+  class="relative bg-[#e3f7e9] w-full text-base font-body text-green-800 rounded-lg overflow-hidden mb-8 p-6 border border-green-400 shadow-md"
+>
+  <div class="flex items-center mb-2">
+    <img src="/img/icons/tick.svg" alt="Success" class="h-[24px] mr-[12px]" />
+    <h2 class="text-lg font-semibold">Details Updated</h2>
+  </div>
+  <p>
+    Your account details have been successfully updated. Please review the
+    details below to confirm everything looks correct.
+  </p>
+</div>
+<% } %>
+<section class="bg-white rounded-xl border border-resPnlBrdr2 shadow-md">
+  <div
+    class="bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+  >
+    View / Edit Account Details:
+  </div>
+  <div class="p-8">
+    <form
+      id="personalDetailsForm"
+      action="/dashboard/account"
+      method="POST"
+      class="space-y-20"
+    >
+      <!-- Personal Details -->
+      <div>
+        <h2 class="hidden lg:flex text-xl font-semibold mb-8">
+          Your Contact Details
+        </h2>
+
+        <!-- Title -->
+        <div
+          id="titleCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start"
+        >
+          <label
+            for="title"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.title ? 'text-red-600' : 'text-btxt' %>"
+            >Title<span class="text-red-600">*</span></label
+          >
+          <select
+            id="title"
+            name="title"
+            class="w-full md:w-2/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+          >
+            <option value="">Select</option>
+            <% const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Non-Binary']; %>
+            <% titles.forEach(function(option) { -%>
+            <% if (user.title === option) { -%>
+            <option value="<%= option %>" selected>
+              <%= option %>
+            </option>
+            <% } else { -%>
+            <option value="<%= option %>"><%= option %></option>
+            <% } -%>
+            <% }); -%>
+          </select>
+        </div>
+        <% if (validationErrors?.title) { %>
+        <div
+          id="titleMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.title %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Forename -->
+        <div
+          id="firstNameCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="firstName"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.firstName ? 'text-red-600' : 'text-btxt' %>"
+            >Forename<span class="text-red-600">*</span></label
+          >
+          <input
+            id="firstName"
+            name="firstName"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.firstName ? user.firstName : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.firstName) { %>
+        <div
+          id="firstNameMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.firstName %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Surname -->
+        <div
+          id="lastNameCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="lastName"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.lastName ? 'text-red-600' : 'text-btxt' %>"
+            >Surname<span class="text-red-600">*</span></label
+          >
+          <input
+            id="lastName"
+            name="lastName"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.lastName ? user.lastName : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.lastName) { %>
+        <div
+          id="lastNameMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.lastName %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Email -->
+        <div
+          id="emailCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="email"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+            >Email<span class="text-red-600">*</span></label
+          >
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.email ? user.email : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.email) { %>
+        <div
+          id="emailMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.email %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Telephone -->
+        <div
+          id="telephoneCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="telephone"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+            >Telephone<span class="text-red-600">*</span></label
+          >
+          <input
+            id="telephone"
+            name="telephone"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.telephone ? user.telephone : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.telephone) { %>
+        <div
+          id="telephoneMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.telephone %>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Billing Address -->
+      <div class="border-t border-frmDivBrdr pt-16">
+        <h2 class="text-xl font-semibold mb-8">Your Address</h2>
+
+        <div
+          id="addrLine1Cont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center"
+        >
+          <label
+            for="addrLine1"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.addrLine1 ? 'text-red-600' : 'text-btxt' %>"
+            >Address Line 1<span class="text-red-600">*</span></label
+          >
+          <input
+            id="addrLine1"
+            name="addrLine1"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.addrLine1 ? user.addrLine1 : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.addrLine1) { %>
+        <div
+          id="addrLine1Msg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.addrLine1 %>
+          </div>
+        </div>
+        <% } %>
+
+        <div
+          id="addrLine2Cont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="addrLine2"
+            class="md:w-2/5 lg:w-full text-label font-medium text-btxt mb-1 md:mb-0 lg:mb-1.5 pr-4"
+            >Address Line 2</label
+          >
+          <input
+            id="addrLine2"
+            name="addrLine2"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.addrLine2 ? user.addrLine2 : '' %>"
+          />
+        </div>
+
+        <div class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4">
+          <label
+            for="addrLine3"
+            class="md:w-2/5 lg:w-full text-label font-medium text-btxt mb-1 md:mb-0 lg:mb-1.5 pr-4"
+            >Address Line 3</label
+          >
+          <input
+            id="addrLine3"
+            name="addrLine3"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.addrLine3 ? user.addrLine3 : '' %>"
+          />
+        </div>
+
+        <div
+          id="townCityCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="townCity"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.townCity ? 'text-red-600' : 'text-btxt' %>"
+            >Town<span class="text-red-600">*</span></label
+          >
+          <input
+            id="townCity"
+            name="townCity"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.townCity ? user.townCity : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.townCity) { %>
+        <div
+          id="townCityMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.townCity %>
+          </div>
+        </div>
+        <% } %>
+
+        <div
+          id="regionCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="region"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.region ? 'text-red-600' : 'text-btxt' %>"
+            >County<span class="text-red-600">*</span></label
+          >
+          <input
+            id="region"
+            name="region"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.region ? user.region : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.region) { %>
+        <div
+          id="regionMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.region %>
+          </div>
+        </div>
+        <% } %>
+
+        <div
+          id="postcodeCont"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+        >
+          <label
+            for="postcode"
+            class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.postcode ? 'text-red-600' : 'text-btxt' %>"
+            >Postcode<span class="text-red-600">*</span></label
+          >
+          <input
+            id="postcode"
+            name="postcode"
+            type="text"
+            class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+            value="<%= user.postcode ? user.postcode : '' %>"
+          />
+        </div>
+        <% if (validationErrors?.postcode) { %>
+        <div
+          id="postcodeMsg"
+          class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+        >
+          <div class="md:w-2/5 lg:w-full"></div>
+          <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+            <%= validationErrors.postcode %>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-6 text-right mt-4">
+        <button
+          type="submit"
+          class="w-full md:w-3/5 px-6 py-3 bg-submitBg text-submitTxt font-semibold rounded-lg hover:bg-submitBgHvr transition"
+        >
+          Update Details
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

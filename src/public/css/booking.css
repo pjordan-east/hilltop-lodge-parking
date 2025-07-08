@@ -1,0 +1,115 @@
+/* payment */
+.loading {
+  margin-top: 1rem;
+}
+/* booking-details */
+.booking-details form {
+  min-width: 700px;
+}
+.booking-details h2 {
+  cursor: pointer;
+  background-color: #f0f0f0;
+  padding: 10px;
+  margin: 0;
+  border: 1px solid #ccc;
+}
+.booking-details .section-content {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-top: none;
+  display: none;
+}
+.booking-details .section-content.active {
+  display: block;
+}
+.booking-details label {
+  display: block;
+  margin-top: 10px;
+}
+.booking-details input,
+.booking-details select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+.booking-details button {
+  margin-top: 20px;
+  padding: 10px 15px;
+}
+
+/* quote-results */
+body {
+  font-family: Arial, sans-serif;
+  margin: 2rem;
+  background-color: #f8f8f8;
+}
+h1 {
+  color: #333;
+}
+.quote-summary {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: #555;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+li {
+  background-color: #fff;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.quote-img {
+  max-width: 300px;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+.quote-name {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #222;
+}
+.quote-details {
+  margin-bottom: 1rem;
+  color: #444;
+}
+form {
+  display: inline-block;
+  margin-top: 1rem;
+}
+button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  background-color: #0069d9;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #0053b3;
+}
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  text-decoration: none;
+  color: #0069d9;
+}
+
+/* qupte-form */
+.error-message {
+  color: red;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+}

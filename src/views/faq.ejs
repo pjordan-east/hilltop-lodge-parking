@@ -1,0 +1,375 @@
+<% title = "Frequestly Asked Questions - Hilltop Lodge Parking" %>
+
+<!-- Hero / Quote Form -->
+<section
+  class="flex flex-col mdx:flex-row items-start p-6 pt-10 pb-0 mdx:p-12 mdx:pt-8 mdx:pb-0 bg-custom-fade"
+>
+  <div
+    class="flex flex-col mdx:flex-row items-start w-full max-w-[1200px] lg:mx-auto"
+  >
+    <div
+      class="w-full mdx:basis-[45%] lg:basis-1/2 mb-8 mdx:mb-0 px-4 lg:pt-4 text-center mdx:text-left"
+    >
+      <h1
+        class="max-w-[550px] mdx:max-w-full mx-auto font-headline text-4xl mdx:text-5xl lg:text-6xl mb-5 text-ttxt mdx:leading-[1.15]"
+      >
+        Frequently Asked Questions (FAQ)
+      </h1>
+      <h2
+        class="max-w-[500px] mdx:max-w-full mx-auto font-body text-lg mdx:text-xl text-btxt mx-5 mdx:mx-0 mdx:leading-[2rem]"
+      >
+        Everything you need to know about our Meet & Greet service, bookings,
+        payments, and more.
+      </h2>
+    </div>
+
+    <div
+      class="max-w-[450px] mdx:max-w-full mx-auto w-full px-4 mdx:basis-[55%] lg:basis-1/2 mdx:pl-12 mdx:pl-16 mdx:pr-9 lg:pl-16 lg:pr-7 xl:pl-32 xl:pr-11 mb-32"
+    >
+      <%- include('partials/quote-form') %>
+    </div>
+  </div>
+</section>
+
+<section
+  class="relative z-10 bg-white rounded-t-4xl mt-[-3rem] px-6 xs:px-10 md:px-14 pt-14 md:pt-16 pb-28"
+>
+  <div
+    class="max-w-[1200px] mx-auto flex flex-col gap-10 text-left items-center"
+  >
+    <div class="w-full text-center">
+      <h2
+        class="font-body font-semibold text-3xl md:text-5xl text-ttxt leading-snug max-w-[700px] mx-auto"
+      >
+        Have a question?
+      </h2>
+    </div>
+
+    <div class="w-full space-y-3" id="faqContainer">
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >What is Meet and Greet Parking?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Meet and Greet Parking is the easiest, most stress-free way to park
+            at the airport. Instead of hunting for a space or taking a shuttle
+            from a faraway car park, you simply drive to the terminal where one
+            of our friendly, fully insured drivers will be waiting. They’ll meet
+            you with a smile, take your keys, and drive your car to our secure,
+            CCTV-monitored car park. When you return, your freshly valeted car
+            will be brought back to you at the terminal, ready for the journey
+            home.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >How does Hilltop Lodge Parking work?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            It’s simple. You drive straight to the terminal where one of our
+            trusted drivers will be waiting for you. They’ll help with your bags
+            if needed and then take your car to our secure car park just minutes
+            away. While you enjoy your trip, we’ll look after your car—and give
+            it a full valet too! When you return, we’ll meet you at the terminal
+            with your freshly cleaned car, ready to drive home.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Will your driver be insured to drive my car?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Yes, absolutely. All of our drivers are fully insured, experienced,
+            and used to handling a wide variety of vehicles—from automatics and
+            4x4s to high-performance cars. If your vehicle has any special
+            features or modifications (like left-hand drive or custom controls),
+            just let us know in advance so we can make sure everything runs
+            smoothly on the day. And please make sure your car has a valid
+            MOT—it's important for everyone’s peace of mind.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Where will my car be parked?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Your car will be taken to our private, secure car park fifteen
+            minutes drive from Gatwick. It is fully surfaced, gated, and covered
+            by 24-hour CCTV. Our team is also on-site around the clock, so your
+            car is in good hands from start to finish.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >What if my return flight is delayed?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Don’t worry—we keep a close eye on your return flight. If it’s
+            delayed, we’ll adjust your pick-up accordingly so your car is ready
+            and waiting for you when you land. No extra charges, no stress.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Can I change or cancel my booking?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Yes! You can change your booking details or cancel for free up to 24
+            hours before your scheduled arrival. Just log into your account,
+            email us at
+            <a href="info@hilltoplodgeparking.com"
+              >info@hilltoplodgeparking.com</a
+            >
+            or call us on XXX XXXX XXXXX team is always happy to help.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Do I need to leave my keys?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Yes — for our Meet & Greet service, you’ll hand your keys to our
+            driver at the terminal so they can safely park your vehicle in our
+            secure compound. Your keys will be returned along with your vehicle
+            when you get back from your trip.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Is there a maximum car size or height?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Our secure car parks can accommodate vehicles of all heights, so
+            there’s no restriction once we have your car. However, please note
+            that the meeting points at Gatwick Airport do have height limits:
+          </p>
+          <ul class="font-body text-lg">
+            <li>North Terminal: 2.0 metres</li>
+            <li>South Terminal: 1.9 metres</li>
+          </ul>
+          <p class="py-4 font-body text-lg">
+            If your vehicle exceeds these limits, just let us know in advance so
+            we can make alternative arrangements.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >What payment cards do you accept?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            We accept all major credit and debit cards, including Visa,
+            Mastercard, American Express, and Discover. We also support a range
+            of local card networks such as JCB and Diners Club.
+          </p>
+          <p class="py-4 font-body text-lg">
+            All payments are securely processed through Stripe, one of the
+            world’s most trusted payment platforms.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-faqClosed rounded-xl overflow-hidden shadow-sm">
+        <button
+          class="faq-question w-full flex justify-between items-center px-5 py-4 text-left font-normal text-[#222] hover:bg-faqOpen transition"
+        >
+          <span class="faq-title font-body text-lg font-normal"
+            >Is your website secure?</span
+          >
+          <span
+            class="flex items-center justify-center w-8 h-8 pt-[10px] pb-[13px] rounded-full bg-faqIcon text-xl font-bold"
+          >
+            +
+          </span>
+        </button>
+        <div
+          class="faq-answer px-5 text-[#333] text-sm md:text-base"
+          style="
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+          "
+        >
+          <p class="py-4 font-body text-lg">
+            Absolutely. Our website uses industry-standard encryption
+            (HTTPS/SSL) to ensure your data is protected at all times. All
+            transactions are processed securely through Stripe, one of the
+            world’s most trusted payment platforms. We never store your card
+            details, and any personal information you provide is handled in line
+            with strict GDPR data protection standards. Your privacy and
+            security are our top priority.
+          </p>
+        </div>
+      </div>
+      <!-- end of faq items -->
+    </div>
+  </div>
+</section>

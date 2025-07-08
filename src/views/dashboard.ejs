@@ -1,0 +1,211 @@
+<section class="bg-white rounded-xl border border-resPnlBrdr2 shadow-md">
+  <div
+    class="bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+  >
+    My account:
+  </div>
+  <div class="p-8">
+    <div class="relative mb-6">
+      <img
+        src="/img/icons/cl-dashboard.svg"
+        alt=""
+        class="absolute w-[30px] h-[30px] top-0 left-0"
+      />
+      <h2 class="text-xl font-semibold ml-[42px]">Dashboard</h2>
+    </div>
+    <p class="font-body text-base text-btxtConf mb-6">
+      Hi <%= user.firstName %>, welcome to your Hilltop Lodge dashboard! From
+      here you can manage your account details and make any necessary updates to
+      your bookings.
+    </p>
+
+    <% if (needsAttentionCount > 0) { %>
+    <div
+      class="relative bg-[#e3ecf7] w-full text-base font-body text-btxtConf rounded-lg overflow-hidden my-8 p-6"
+    >
+      <div class="flex items-center mb-6">
+        <img
+          src="/img/icons/important.svg"
+          alt="quote"
+          class="h-[28px] mr-[16px] absolute top-[24px] left-[26px]"
+        />
+        <h2 class="text-lg font-semibold ml-[42px] mr-6">
+          IMPORTANT INFORMATION
+        </h2>
+      </div>
+      <p class="mb-6">
+        You have a booking that is currently missing some or all of its flight
+        details. In order for us to monitor your return flight and ensure your
+        car is ready and waiting when you arrive back, it’s essential that we
+        have your flight details.
+      </p>
+      <p class="mb-6">
+        You can update the flight details by clicking on the 'Add / Edit
+        Booking' button on the relevant booking below.
+      </p>
+    </div>
+    <% } %>
+
+    <h2 class="text-xl font-semibold mb-4">Upcoming Bookings</h2>
+    <% if (futureBookings.length) { %>
+    <% futureBookings.forEach(b => { %>
+
+    <div
+      class="bg-white p-5 rounded-2xl shadow-md border border-resPnlBrdr mb-8"
+    >
+      <div class="flex flex-row gap-6 items-center">
+        <!-- Image - 30% -->
+        <div class="basis-[20%] md:pr-4">
+          <img
+            class="rounded-lg w-full max-w-[260px] min-w-[60px] h-auto object-cover"
+            src="<%= b.carPark.image %>"
+            alt="<%= b.carPark.image %>"
+          />
+        </div>
+
+        <!-- Details - 40% -->
+        <div class="basis-[80%] md:basis-[40%] md:pr-4">
+          <h3 class="text-base xs:text-lg md:text-base font-semibold text-ttxt">
+            <%= b.carPark.name %>
+          </h3>
+        </div>
+
+        <div class="hidden md:flex flex-col basis-[40%] md:basis-[20%] md:pr-4">
+          <h3 class="text-sm text-ttxt"><strong>Arrival:</strong></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedArrDate %></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedArrTime %></h3>
+        </div>
+
+        <div class="hidden md:flex flex-col basis-[40%] md:basis-[20%] md:pr-4">
+          <h3 class="text-sm text-ttxt"><strong>Return:</strong></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedRetDate %></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedRetTime %></h3>
+        </div>
+      </div>
+
+      <div class="flex flex-row md:hidden gap-6 md:items-center mt-6 px-2">
+        <div class="basis-[50%] md:pr-4 text-center">
+          <h3 class="text-sm text-ttxt"><strong>Arrival:</strong></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedArrDate %></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedArrTime %></h3>
+        </div>
+
+        <div class="basis-[50%] md:pr-4 text-center">
+          <h3 class="text-sm text-ttxt"><strong>Return:</strong></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedRetDate %></h3>
+          <h3 class="text-sm text-ttxt"><%= b.formattedRetTime %></h3>
+        </div>
+      </div>
+
+      <% if (b.hasMissingFlightInfo) { %>
+      <div
+        class="flex flex-row bg-yellow-100 rounded-xl overflow-hidden text-yellow-700 p-4 rounded my-6 text-sm"
+      >
+        <div class="relative flex">
+          <img
+            src="/img/icons/important-yl.svg"
+            alt="quote"
+            class="h-[20px] absolute top-[2px] left-[2px]"
+          />
+          <p class="mr-6 ml-[36px]">
+            Some flight details are missing for this booking. Please click “View
+            / Edit Booking” to add your flight details.
+          </p>
+        </div>
+      </div>
+      <% } %>
+
+      <div class="flex flex-col md:flex-row gap-6 md:items-end mt-10">
+        <div class="flex flex-row w-full md:w-[50%] order-2 md:order-1">
+          <a
+            href="/dashboard/booking/<%= b.bookinguuid %>"
+            class="w-full px-6 py-2 max-w-full md:max-w-[260px] bg-submitBg text-submitTxt font-semibold rounded-lg hover:bg-submitBgHvr transition text-center block"
+          >
+            View / Edit Booking
+          </a>
+        </div>
+        <div
+          class="flex flex-row w-full md:w-[50%] justify-center md:justify-end order-1 md:order-2"
+        >
+          <div
+            class="flex-shrink-0 md:max-w-[280px] text-sm text-btxt md:mr-4 mb-1"
+          >
+            <% if (b.discount) { %>
+            <div class="flex">
+              <div class="w-[55%] font-semibold text-xs xxs:text-base">
+                Original Price:
+              </div>
+              <div
+                class="w-[45%] text-red-600 font-semibold line-through text-right"
+              >
+                £<%= Number(b.originalAmount).toFixed(2) %>
+              </div>
+            </div>
+            <div class="flex">
+              <div class="w-[55%] font-semibold text-xs xxs:text-base">
+                You save:
+              </div>
+              <div class="w-[45%] text-green-600 font-semibold text-right">
+                £<%= Number(b.originalAmount - b.amount).toFixed(2) %>
+              </div>
+            </div>
+            <div class="flex">
+              <div class="w-[55%] font-semibold text-xs xxs:text-base">
+                Discount Applied:
+              </div>
+              <div class="w-[45%] font-semibold text-right">
+                <%= b.discount.code %>
+              </div>
+            </div>
+            <div class="flex">
+              <div
+                class="w-[55%] flex items-end text-xs xxs:text-base font-semibold text-ttlPr align-bottom"
+              >
+                Discounted Price:
+              </div>
+              <div
+                class="w-[45%] text-3xl font-semibold text-ttlPr text-right align-bottom leading-[1.0"
+              >
+                £<%= Number(b.amount).toFixed(2) %>
+              </div>
+            </div>
+            <% } else { %>
+            <div class="w-full flex justify-end items-end">
+              <div class="text-right">
+                <span
+                  class="text-[15px] font-semibold text-ttlPr align-bottom mr-1"
+                >
+                  Total Price:
+                </span>
+                <span
+                  class="text-[30px] font-semibold text-ttlPr align-bottom leading-[1.0]"
+                >
+                  £<%= Number(b.amount).toFixed(2) %>
+                </span>
+              </div>
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% }) %>
+    <% } else { %>
+    <p>NYou have no upcoming bookings.</p>
+    <% } %>
+
+    <h2 class="text-xl font-semibold mt-8 mb-4">Past Bookings</h2>
+    <div
+      class="relative bg-[#e3ecf7] w-full text-base font-body text-btxtConf rounded-lg overflow-hidden mb-8 p-6 pt-8"
+    >
+      <% if (pastBookings.length) { %>
+      <% pastBookings.forEach(b => { %>
+      <p class="mb-4"><%= b.arrDate %> — <%= b.carPark.name %></p>
+      <% }) %>
+      <% } else { %>
+      <p class="mb-4">You have no past bookings.</p>
+      <% } %>
+    </div>
+  </div>
+</section>

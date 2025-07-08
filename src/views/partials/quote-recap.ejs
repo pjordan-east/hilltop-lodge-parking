@@ -1,0 +1,180 @@
+<section class="p-4 px-8 xs:px-12 pt-0 bg-bgd">
+  <div
+    class="mb-6 px-4 pt-5 pb-6 bg-white rounded-2xl shadow-md max-w-[700px] lg:max-w-[1095px] mx-auto"
+  >
+    <div class="flex w-full items-start gap-4 px-2 sm:px-4">
+      <!-- Image column (fixed max width) -->
+      <div class="flex flex-1 smx:flex-shrink-0 smx:w-full smx:max-w-[100px]">
+        <img
+          class="rounded-lg w-full h-auto object-cover w-full mt-[6px] md:mt-0 max-w-[66px] xs:max-w-[74px] sm:max-w-[69px] md:max-w-[83px]"
+          src="<%= carParkImage %>"
+          alt="Car Park"
+        />
+      </div>
+
+      <!-- Car park name (flex-grow) -->
+      <div class="hidden smx:flex smx:flex-1 mt-1.5">
+        <p class="text-[17px] font-semibold text-ttxt max-w-[230px]">
+          <%= carParkName %>
+        </p>
+      </div>
+
+      <!-- Arrival/Return (flex-grow) -->
+      <div
+        class="hidden lg:flex lg:flex-col flex-1 space-y-1 text-btxt text-sm px-2 mt-[8px]"
+      >
+        <div class="flex w-full max-w-[320px]">
+          <div class="w-[10%]">
+            <img
+              src="/img/icons/arrow-g.svg"
+              alt="arrow"
+              class="w-[13px] mt-[4px]"
+            />
+          </div>
+          <div class="w-[45%] lg:w-[40%]"><%= formattedArrDate %></div>
+          <div class="w-[45%] lg:w-[25%]"><%= formattedArrTime %></div>
+          <div class="hidden lg:flex lg:w-[25%]"></div>
+        </div>
+        <div class="flex w-full max-w-[320px]">
+          <div class="w-[10%]">
+            <img
+              src="/img/icons/arrow-g.svg"
+              alt="arrow"
+              class="w-[13px] mt-[4px] -scale-x-100"
+            />
+          </div>
+          <div class="w-[45%] lg:w-[40%]"><%= formattedRetDate %></div>
+          <div class="w-[45%] lg:w-[25%]"><%= formattedRetTime %></div>
+          <div class="hidden lg:flex lg:w-[25%]">(<%= duration %> days)</div>
+        </div>
+        <div class="hidden">
+          <div class="w-[40%] font-semibold">Duration:</div>
+          <div class="w-[60%]"><%= duration %> days</div>
+        </div>
+      </div>
+
+      <!-- Price column (fixed max width) -->
+      <div
+        class="flex-shrink-0 w-full max-w-[130px] sm:max-w-[160px] text-sm text-btxt mt-[5px]"
+      >
+        <% if (discountAmount && discountCode) { %>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">Original Price:</div>
+          <div
+            class="w-[45%] text-red-600 font-semibold line-through text-right"
+          >
+            £<%= Number(totalBeforeDiscount).toFixed(2) %>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">You save:</div>
+          <div class="w-[45%] text-green-600 font-semibold text-right">
+            £<%= Number(discountAmount).toFixed(2) %>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="w-[55%] font-semibold">Discount Applied:</div>
+          <div class="w-[45%] font-semibold text-right">
+            <%= discountCode %>
+          </div>
+        </div>
+        <div class="flex">
+          <div
+            class="w-[55%] flex items-end text-base font-semibold text-ttlPr align-bottom"
+          >
+            Discounted Price:
+          </div>
+          <div
+            class="w-[45%] text-3xl font-semibold text-ttlPr text-right align-bottom leading-[1.0"
+          >
+            £<%= Number(amount).toFixed(2) %>
+          </div>
+        </div>
+        <% } else { %>
+        <div class="w-full flex justify-center items-end">
+          <div class="text-right">
+            <span
+              class="text-[15px] font-semibold text-ttlPr align-bottom mr-1"
+            >
+              Total Price:
+            </span>
+            <span
+              class="text-[30px] font-semibold text-ttlPr align-bottom leading-[1.0]"
+            >
+              £<%= Number(amount).toFixed(2) %>
+            </span>
+          </div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Chevron column -->
+      <div
+        class="flex flex-1 justify-end items-end lg:hidden max-w-[50px] sm:max-w-[70px] mt-[15px]"
+      >
+        <button
+          id="toggleDetailsBtn"
+          class="group w-[40px] h-[40px] rounded-full flex items-center justify-center transition duration-200 hover:bg-black hover:bg-opacity-10"
+          aria-expanded="false"
+        >
+          <img
+            src="/img/icons/chevron-d.svg"
+            alt="arrow"
+            id="chevronIcon"
+            class="w-[20px] transition-transform duration-300"
+          />
+        </button>
+      </div>
+    </div>
+    <div
+      id="quoteDetails"
+      class="flex flex-col sm:flex-row gap-2 sm:gap-4 overflow-hidden px-1 sm:px-5 max-h-0 transition-[max-height] duration-500 ease-in-out"
+    >
+      <div class="flex flex-1 mt-1.5 pt-4 pr-6 smx:hidden">
+        <p
+          class="text-[17px] leading-[25px] font-semibold text-ttxt sm:max-w-[230px]"
+        >
+          <%= carParkName %>
+        </p>
+      </div>
+
+      <div
+        class="flex flex-col flex-shrink-0 lg:hidden space-y-1.5 pt-0 sm:pt-4 w-[230px] text-btxt text-sm mt-[8px]"
+      >
+        <div class="flex w-full">
+          <div class="w-[15%]">
+            <img
+              src="/img/icons/arrow-g.svg"
+              alt="arrow"
+              class="w-[13px] mt-[4px]"
+            />
+          </div>
+          <div class="w-[60%]"><%= formattedArrDate %></div>
+          <div class="w-[25%] text-right"><%= formattedArrTime %></div>
+        </div>
+        <div class="flex w-full max-w-[320px]">
+          <div class="w-[15%]">
+            <img
+              src="/img/icons/arrow-g.svg"
+              alt="arrow"
+              class="w-[13px] mt-[4px] -scale-x-100"
+            />
+          </div>
+          <div class="w-[60%]"><%= formattedRetDate %></div>
+          <div class="w-[25%] text-right"><%= formattedRetTime %></div>
+        </div>
+        <div class="flex xs:hidden smx:flex w-full max-w-[320px]">
+          <div class="w-[15%]">
+            <img
+              src="/img/icons/duration.svg"
+              alt="arrow"
+              class="w-[13px] mt-[4px]"
+            />
+          </div>
+          <div class="w-[60%]"><%= duration %> days</div>
+          <div class="w-[25%] text-right"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

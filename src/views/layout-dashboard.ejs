@@ -1,0 +1,94 @@
+<% title = "Dashboard" %>
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title || 'Airport Parking' %></title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/img/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="shortcut icon" href="favicon.ico" />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/img/apple-touch-icon.png"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <% (stylesheets || []).forEach(function (href) { %>
+    <link rel="stylesheet" href="<%= href %>" />
+    <% }) %>
+    <%- include(
+      showMinHeader
+        ? 'partials/head-min'
+        : showLoggedInHeader
+          ? 'partials/head-logged-in'
+          : 'partials/head'
+    ) %>
+    <!-- Adobe Fonts -->
+    <link rel="stylesheet" href="https://use.typekit.net/fdc8qaq.css" />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="relative">
+      <div
+        class="absolute top-0 left-0 w-full h-[700px] z-0 bg-custom-fade pointer-events-none"
+      ></div>
+
+      <section class="relative z-10 p-12 px-8 pt-0 xs:px-12 md:p-12 md:pt-0">
+        <div
+          class="flex flex-col lg:flex-row gap-8 max-w-[700px] lg:max-w-[1100px] mx-auto pb-20"
+        >
+          <!-- ░░ LEFT COLUMN ░░ -->
+          <div class="flex flex-col gap-6 w-full lg:w-[30%]">
+            <!-- NAVIGATION PANEL -->
+            <%- include('partials/dashboard-nav') %>
+
+            <!-- INFO PANEL (DESKTOP)  ── Visible lg+ only -->
+            <section
+              class="hidden lg:flex flex-col bg-white rounded-xl border border-resPnlBrdr2 shadow-md w-full px-7 pt-10 pb-8"
+            >
+              <%- include('partials/dashboard-info') %>
+            </section>
+          </div>
+
+          <!-- ░░ RIGHT COLUMN ░░ (Dynamic Content) -->
+          <div class="w-full lg:w-[70%]">
+            <%- body %>
+
+            <!-- INFO PANEL (MOBILE)  ── Visible < lg only -->
+            <section
+              class="flex flex-col lg:hidden bg-white rounded-xl border border-resPnlBrdr2 shadow-md w-full px-7 pt-10 pb-8 mt-8"
+            >
+              <%- include('partials/dashboard-info') %>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+    <%- include('partials/footer') %>
+    <%- include('partials/footer-scripts') %>
+  </body>
+</html>

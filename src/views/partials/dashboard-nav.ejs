@@ -1,0 +1,41 @@
+<section class="bg-white rounded-xl border border-resPnlBrdr2 shadow-md p-3">
+  <nav class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1 p-4">
+    <a
+      href="/dashboard"
+      class="flex items-center p-[12px] text-base font-medium text-gray-700 hover:bg-[#f2f5ff] hover:rounded-lg <%= currentPath.startsWith('/dashboard') && currentPath !== '/dashboard/account' ? 'bg-[#f2f2f2] rounded-lg' : '' %>"
+    >
+      <img
+        src="/img/icons/cl-dashboard.svg"
+        alt="Dashboard"
+        class="w-6 h-6 mr-3"
+      />
+      Dashboard
+    </a>
+
+    <a
+      href="/dashboard/account"
+      class="flex items-center p-[12px] text-base font-medium text-gray-700 hover:bg-[#f2f5ff] hover:rounded-lg <%= currentPath.startsWith('/dashboard/account') ? 'bg-[#f2f2f2] rounded-lg' : '' %>"
+    >
+      <img src="/img/icons/cl-person.svg" alt="Account" class="w-6 h-6 mr-3" />
+      Account
+    </a>
+
+    <a
+      href="/dashboard/bookings"
+      class="hidden flex items-center p-[12px] text-base font-medium text-gray-700"
+    >
+      <img src="/img/icons/cl-gbp.svg" alt="Bookings" class="w-6 h-6 mr-3" />
+      Bookings
+    </a>
+
+    <form action="/logout" method="GET">
+      <button
+        type="submit"
+        class="flex items-center w-full p-[12px] text-base font-medium text-gray-700 hover:bg-[#f2f5ff] hover:rounded-lg"
+      >
+        <img src="/img/icons/cl-star.svg" alt="Logout" class="w-6 h-6 mr-3" />
+        Logout
+      </button>
+    </form>
+  </nav>
+</section>

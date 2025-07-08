@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Nebula Sans";
+  src: url("/fonts/NebulaSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+}
+@layer utilities {
+  .bg-overlay-xs {
+    background-image:
+      theme("backgroundImage.custom-fade"),
+      theme("backgroundImage.section-overlay-ext-3");
+  }
+  @media (min-width: 768px) {
+    .bg-overlay-md {
+      background-image:
+        theme("backgroundImage.custom-fade"),
+        theme("backgroundImage.section-overlay");
+    }
+  }
+  @media (min-width: 1024px) {
+    .bg-overlay-lg {
+      background-image:
+        theme("backgroundImage.custom-fade"),
+        theme("backgroundImage.section-overlay-ext");
+    }
+  }
+  @media (min-width: 1280px) {
+    .bg-overlay-xl {
+      background-image:
+        theme("backgroundImage.custom-fade"),
+        theme("backgroundImage.section-overlay-ext-2");
+    }
+  }
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

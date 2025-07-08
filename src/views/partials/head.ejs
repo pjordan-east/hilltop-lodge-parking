@@ -1,0 +1,66 @@
+<!-- Header -->
+<header class="py-3 px-6 md:py-6 bg-bgd">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+    <!-- Logo and Hamburger -->
+    <div class="flex items-center justify-between w-full md:w-auto">
+      <a href="/"
+        ><img src="/img/logo-g.svg" alt="Logo" class="h-12 md:h-16"
+      /></a>
+      <button
+        id="menuToggle"
+        class="md:hidden relative w-8 h-8 focus:outline-none"
+        aria-label="Toggle menu"
+      >
+        <span class="bar top-2"></span>
+        <span class="bar top-3.5"></span>
+        <span class="bar top-5"></span>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      id="mobileNav"
+      class="w-full overflow-hidden transition-all duration-500 ease-in-out md:block md:h-auto md:overflow-visible"
+    >
+      <ul
+        class="flex flex-col mt-10 md:mt-0 items-center justify-center md:flex-row md:items-center md:justify-end space-y-6 md:space-y-0 md:space-x-6 text-sm font-medium"
+      >
+        <li>
+          <a
+            href="/about-us"
+            class="font-body text-lg px-5 md:px-3 lg:px-5 py-2 text-link hover:text-linkHvr"
+            >About us</a
+          >
+        </li>
+        <li>
+          <a
+            href="/how-it-works"
+            class="font-body text-lg px-5 md:px-3 lg:px-5 py-2 text-link hover:text-linkHvr"
+            >How it works</a
+          >
+        </li>
+        <li>
+          <a
+            href="/directions"
+            class="font-body text-lg px-5 md:px-3 lg:px-5 py-2 text-link hover:text-linkHvr"
+            >Directions</a
+          >
+        </li>
+        <li>
+          <a
+            href="/faq"
+            class="font-body text-lg px-5 md:px-3 lg:px-5 py-2 text-link hover:text-linkHvr"
+            >FAQ</a
+          >
+        </li>
+        <li>
+          <a
+            href="/login"
+            class="font-body text-lg px-20 md:px-6 py-2 border rounded-md border-navBorder text-link hover:text-wTxt hover:bg-linkHvr transition hover:border-linkHvr transition"
+            >Login</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

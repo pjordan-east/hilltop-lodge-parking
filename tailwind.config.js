@@ -1,0 +1,100 @@
+import { link } from "joi";
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./src/views/**/*.ejs"],
+  theme: {
+    extend: {
+      backgroundImage: {
+        "custom-fade":
+          "linear-gradient(to bottom, #c4f3ff 0%, transparent 50%)",
+        "custom-fade-2": "linear-gradient(to top, #c4f3ff 0%, transparent 50%)",
+        "custom-fade-3":
+          "linear-gradient(to bottom, #ffe14c 0%, transparent 50%)",
+        "section-overlay": "url('/img/home/hl-line-1.svg')",
+        "section-overlay-ext": "url('/img/home/hl-line-1-ext.svg')",
+        "section-overlay-ext-2": "url('/img/home/hl-line-1-ext-2.svg')",
+        "section-overlay-ext-3": "url('/img/home/hl-line-1-ext-3.svg')",
+      },
+      backgroundSize: {
+        "full-width-auto-height": "100% auto",
+      },
+      backgroundPosition: {
+        bottom: "bottom",
+      },
+      borderRadius: {
+        "4xl": "3rem",
+      },
+      colors: {
+        bgd: "#c4f3ff",
+        bgd2: "#ffe14c",
+        ttxt: "#104754",
+        ttxtPanl: "#104754",
+        btxt: "#686868",
+        btxtPanl: "#242424",
+        btxtConf: "#000000",
+        cpanelGreen: "#f2f9d8",
+        cpanelBlue: "#daf8ff",
+        cpanelGray: "#f3f3f3",
+        errorBorder: "#d00202",
+        errorText: "#d00202",
+        faqClosed: "#fff8c2",
+        faqIcon: "#ffe14c",
+        faqOpen: "#fff3a1",
+        frmDivBrdr: "#dcdcdc",
+        label: "#244855",
+        inputBg: "#f6f8fa",
+        inputBorder: "#dfe1e7",
+        inputTxt: "#8c8c8c",
+        link: "#305961",
+        linkHvr: "#1E6AE1",
+        linkHvrBtm: "#facc15",
+        navBorder: "#305961",
+        panelTtl: "#2171ca",
+        panelTtlNxt: "#2171ca",
+        progressBar: "#264fa5",
+        progressTxt: "#929292",
+        progressPara: "#7a7a7a",
+        reQtBtn: "#4CD2F3",
+        rndIcon1: "#89bfcb",
+        rndIcon2: "#1885A1",
+        sbtxt: "#98bc00",
+        resPnlBrdr: "#eae9e9",
+        resPnlBrdr2: "#e5e5e5",
+        submitBg: "#d2f34c",
+        submitBgHvr: "#F3C14C",
+        submitTxt: "#244034",
+        ttlPr: "#2171ca",
+        ttlPrLbl: "#858585",
+        wTxt: "#ffffff",
+      },
+      fontFamily: {
+        headline: ['"geller-headline"', "serif"],
+        body: ["Lato", "sans-serif"],
+        nebula: ['"Nebula Sans"', "sans-serif"],
+      },
+      fontSize: {
+        "3.5xl": "2rem",
+        "6.5xl": "4rem",
+      },
+      height: {
+        530: "530px",
+      },
+      padding: {
+        "3vw": "3vw",
+        "5vw": "5vw",
+        "8vw": "8vw",
+        "12vw": "12vw",
+        19: "4.75rem",
+      },
+      screens: {
+        xs: "540px",
+        xxs: "400px",
+        xxxs: "360px",
+        smx: "690px",
+        mdx: "900px",
+      },
+    },
+  },
+  plugins: [],
+};

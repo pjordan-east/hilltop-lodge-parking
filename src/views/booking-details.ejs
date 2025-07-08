@@ -1,0 +1,613 @@
+<% title = "Booking Details" %>
+
+<!-- Gradient background layer -->
+<div class="relative">
+  <div
+    class="absolute top-0 left-0 w-full h-[900px] z-0 bg-custom-fade pointer-events-none"
+  ></div>
+
+  <!-- Main content -->
+  <section class="relative z-10 p-6 md:p-12 md:pt-0 md:pb-4">
+    <div class="max-w-[1100px] mx-auto">
+      <div
+        class="flex flex-col lg:flex-row md:gap-8 items-start max-w-[640px] lg:max-w-full mx-auto"
+      >
+        <!-- Left Column -->
+        <%- include('partials/quote-recap-old') %>
+
+        <!-- Right Column -->
+        <section class="w-full lg:w-[65%] bg-white rounded-xl shadow-md">
+          <div
+            class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+          >
+            Please enter your booking details:
+          </div>
+
+          <div class="p-6 pt-11 md:p-10 md:pt-14">
+            <form
+              id="detailsForm"
+              action="/booking/payment"
+              method="POST"
+              class="space-y-20"
+            >
+              <!-- Personal Details -->
+              <div>
+                <h2 class="text-xl font-semibold mb-8">Personal Details</h2>
+
+                <!-- Title -->
+                <div
+                  id="titleCont"
+                  class="flex flex-col md:flex-row md:items-center"
+                >
+                  <label
+                    for="title"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.title ? 'text-red-600' : 'text-btxt' %>"
+                    >Title<span class="text-red-600">*</span></label
+                  >
+                  <select
+                    id="title"
+                    name="title"
+                    class="w-full md:w-2/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  >
+                    <option value="">Select</option>
+                    <% const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Non-Binary']; %>
+                    <% titles.forEach(function(option) { -%>
+                    <% if (formData.title === option) { -%>
+                    <option value="<%= option %>" selected>
+                      <%= option %>
+                    </option>
+                    <% } else { -%>
+                    <option value="<%= option %>"><%= option %></option>
+                    <% } -%>
+                    <% }); -%>
+                  </select>
+                </div>
+                <% if (validationErrors?.title) { %>
+                <div
+                  id="titleMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.title %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Forename -->
+                <div
+                  id="firstNameCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="firstName"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.firstName ? 'text-red-600' : 'text-btxt' %>"
+                    >Forename<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.firstName ? formData.firstName : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.firstName) { %>
+                <div
+                  id="firstNameMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.firstName %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Surname -->
+                <div
+                  id="lastNameCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="lastName"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.lastName ? 'text-red-600' : 'text-btxt' %>"
+                    >Surname<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.lastName ? formData.lastName : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.lastName) { %>
+                <div
+                  id="lastNameMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.lastName %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Email -->
+                <div
+                  id="emailCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="email"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+                    >Email<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    class="w-full md:w-3/5 px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.email ? formData.email : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.email) { %>
+                <div
+                  id="emailMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.email %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Telephone -->
+                <div
+                  id="telephoneCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="telephone"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+                    >Telephone<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="telephone"
+                    name="telephone"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.telephone ? formData.telephone : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.telephone) { %>
+                <div
+                  id="telephoneMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.telephone %>
+                  </div>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Flight Details -->
+              <div class="border-t border-frmDivBrdr pt-16">
+                <h2 class="text-xl font-semibold mb-8">Flight Details</h2>
+
+                <div class="flex flex-col md:flex-row md:items-center">
+                  <label
+                    for="obTerminal"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                  >
+                    Outbound Terminal</label
+                  >
+                  <select
+                    id="obTerminal"
+                    name="obTerminal"
+                    class="w-full md:w-2/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  >
+                    <option value="">Select</option>
+                    <% const obTerminals = ['Gatwick North', 'Gatwick South']; %>
+                    <% obTerminals.forEach(function(option) { -%>
+                    <% if (formData.obTerminal === option) { -%>
+                    <option value="<%= option %>" selected>
+                      <%= option %>
+                    </option>
+                    <% } else { -%>
+                    <option value="<%= option %>"><%= option %></option>
+                    <% } -%>
+                    <% }); -%>
+                  </select>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-4">
+                  <label
+                    for="obFlightNo"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                    >Outbound Flight Number</label
+                  >
+                  <input
+                    id="obFlightNo"
+                    name="obFlightNo"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.obFlightNo ? formData.obFlightNo : '' %>"
+                  />
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-4">
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 flex items-center space-x-2">
+                    <input
+                      id="obFlightNoUnknown"
+                      type="checkbox"
+                      name="obFlightNoUnknown"
+                      class="h-4 w-4 text-primary border-gray-300 rounded"
+                    />
+                    <label
+                      for="obFlightNoUnknown"
+                      class="text-sm text-label text-btxt"
+                    >
+                      I don't know this yet – I'll add it later
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-12">
+                  <label
+                    for="ibTerminal"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                    >Inbound Terminal</label
+                  >
+                  <select
+                    id="ibTerminal"
+                    name="ibTerminal"
+                    class="w-full md:w-2/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  >
+                    <option value="">Select</option>
+                    <% const ibTerminals = ['Gatwick North', 'Gatwick South']; %>
+                    <% ibTerminals.forEach(function(option) { -%>
+                    <% if (formData.ibTerminal === option) { -%>
+                    <option value="<%= option %>" selected>
+                      <%= option %>
+                    </option>
+                    <% } else { -%>
+                    <option value="<%= option %>"><%= option %></option>
+                    <% } -%>
+                    <% }); -%>
+                  </select>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-4">
+                  <label
+                    for="ibFlightNo"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                    >Inbound Flight Number</label
+                  >
+                  <input
+                    id="ibFlightNo"
+                    name="ibFlightNo"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.ibFlightNo ? formData.ibFlightNo : '' %>"
+                  />
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-4">
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 flex items-center space-x-2">
+                    <input
+                      id="ibFlightNoUnknown"
+                      type="checkbox"
+                      name="ibFlightNoUnknown"
+                      class="h-4 w-4 text-primary border-gray-300 rounded"
+                    />
+                    <label
+                      for="ibFlightNoUnknown"
+                      class="text-sm text-label text-btxt"
+                    >
+                      I don't know this yet – I'll add it later
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vehicle Details -->
+              <div class="border-t border-frmDivBrdr pt-16">
+                <h2 class="text-xl font-semibold mb-8">Vehicle Details</h2>
+                <div
+                  id="vRegistrationCont"
+                  class="flex flex-col md:flex-row md:items-center"
+                >
+                  <label
+                    for="vRegistration"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.vRegistration ? 'text-red-600' : 'text-btxt' %>"
+                    >Vehicle Registration<span class="text-red-600"
+                      >*</span
+                    ></label
+                  >
+                  <input
+                    id="vRegistration"
+                    name="vRegistration"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.vRegistration ? formData.vRegistration : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.vRegistration) { %>
+                <div
+                  id="vRegistrationMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.vRegistration %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="vManufacturerCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="vManufacturer"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.vManufacturer ? 'text-red-600' : 'text-btxt' %>"
+                    >Vehicle Manufacturer<span class="text-red-600"
+                      >*</span
+                    ></label
+                  >
+                  <input
+                    id="vManufacturer"
+                    name="vManufacturer"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.vManufacturer ? formData.vManufacturer : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.vManufacturer) { %>
+                <div
+                  id="vManufacturereMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.vManufacturer %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="vModelCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="vModel"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.vModel ? 'text-red-600' : 'text-btxt' %>"
+                    >Vehicle Model<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="vModel"
+                    name="vModel"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.vModel ? formData.vModel : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.vModel) { %>
+                <div
+                  id="vModelMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.vModel %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="vColorCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="vColor"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.vColor ? 'text-red-600' : 'text-btxt' %>"
+                    >Vehicle Colour<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="vColor"
+                    name="vColor"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.vColor ? formData.vColor : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.vColor) { %>
+                <div
+                  id="vColorMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.vColor %>
+                  </div>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Billing Address -->
+              <div class="border-t border-frmDivBrdr pt-16">
+                <h2 class="text-xl font-semibold mb-8">Billing Address</h2>
+
+                <div
+                  id="addrLine1Cont"
+                  class="flex flex-col md:flex-row md:items-center"
+                >
+                  <label
+                    for="addrLine1"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.addrLine1 ? 'text-red-600' : 'text-btxt' %>"
+                    >Address Line 1<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="addrLine1"
+                    name="addrLine1"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine1 ? formData.addrLine1 : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.addrLine1) { %>
+                <div
+                  id="addrLine1Msg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.addrLine1 %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="addrLine2Cont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="addrLine2"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                    >Address Line 2</label
+                  >
+                  <input
+                    id="addrLine2"
+                    name="addrLine2"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine2 ? formData.addrLine2 : '' %>"
+                  />
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center mt-4">
+                  <label
+                    for="addrLine3"
+                    class="md:w-2/5 text-label font-medium text-btxt mb-1 md:mb-0 pr-4"
+                    >Address Line 3</label
+                  >
+                  <input
+                    id="addrLine3"
+                    name="addrLine3"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine3 ? formData.addrLine3 : '' %>"
+                  />
+                </div>
+
+                <div
+                  id="townCityCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="townCity"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.townCity ? 'text-red-600' : 'text-btxt' %>"
+                    >Town<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="townCity"
+                    name="townCity"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.townCity ? formData.townCity : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.townCity) { %>
+                <div
+                  id="townCityMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.townCity %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="regionCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="region"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.region ? 'text-red-600' : 'text-btxt' %>"
+                    >County<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="region"
+                    name="region"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.region ? formData.region : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.region) { %>
+                <div
+                  id="regionMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.region %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="postcodeCont"
+                  class="flex flex-col md:flex-row md:items-center mt-4"
+                >
+                  <label
+                    for="postcode"
+                    class="md:w-2/5 text-label font-medium mb-1 md:mb-0 pr-4 <%= validationErrors?.postcode ? 'text-red-600' : 'text-btxt' %>"
+                    >Postcode<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="postcode"
+                    name="postcode"
+                    type="text"
+                    class="w-full md:w-3/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.postcode ? formData.postcode : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.postcode) { %>
+                <div
+                  id="postcodeMsg"
+                  class="flex flex-col md:flex-row md:items-center mb-t scroll-target"
+                >
+                  <div class="md:w-2/5"></div>
+                  <div class="md:w-3/5 text-red-600 text-sm mt-1">
+                    <%= validationErrors.postcode %>
+                  </div>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Submit -->
+              <div class="pt-6 text-right mt-4">
+                <button
+                  type="submit"
+                  class="w-full md:w-3/5 px-6 py-3 bg-submitBg text-submitTxt font-semibold rounded-lg hover:bg-submitBgHvr transition"
+                >
+                  Continue to Payment
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>

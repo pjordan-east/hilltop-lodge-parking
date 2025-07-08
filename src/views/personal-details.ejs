@@ -1,0 +1,531 @@
+<% title = "Booking Details" %>
+
+<%- include('partials/quote-recap') %>
+
+<div class="relative">
+  <div
+    class="absolute top-0 left-0 w-full h-[700px] z-0 bg-custom-fade pointer-events-none"
+  ></div>
+
+  <!-- Main content -->
+  <section
+    class="relative z-10 p-12 px-8 pt-0 xs:px-12 md:p-12 md:pt-0 md:pb-4"
+  >
+    <div class="max-w-[1100px] mx-auto">
+      <div
+        class="flex flex-col lg:flex-row gap-8 items-start max-w-[700px] lg:max-w-full mx-auto"
+      >
+        <!-- Left Column (Progress) -->
+        <div class="w-full lg:w-[40%] order-1 lg:order-2">
+          <section
+            class="h-[205px] w-full bg-white rounded-xl border border-resPnlBrdr2 shadow-md"
+          >
+            <div
+              class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+            >
+              Booking - 25% complete:
+            </div>
+
+            <div
+              class="w-full max-w-[74%] xs:max-w-[80%] mdx:max-w-[84%] mx-auto lg:max-w-[78%] mt-[71px] relative mt-1"
+            >
+              <div class="ml-[-3px]">
+                <div
+                  class="hidden xxxs:flex absolute top-[-12px] left-0 w-full text-xs font-medium text-gray-700 items-end"
+                >
+                  <div
+                    class="opacity-90 absolute left-0 -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Quote
+                  </div>
+                  <div
+                    class="absolute left-[25%] -translate-x-1/2 text-center text-btxt text-progressBar w-max font-bold"
+                  >
+                    Personal<br />Details
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[50%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Travel<br />Details
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[75%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Payment
+                  </div>
+                  <div
+                    class="opacity-90 absolute left-[100%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    Booking
+                  </div>
+                </div>
+
+                <!-- Progress track -->
+                <div class="relative h-3 bg-gray-200 rounded-full">
+                  <!-- Fill -->
+                  <div
+                    class="absolute top-0 left-0 h-3 bg-progressBar rounded-full transition-all duration-300"
+                    style="width: 27%"
+                  ></div>
+
+                  <!-- Markers -->
+                  <div
+                    class="absolute top-1/2 left-0 transform -translate-y-1/2 w-3 h-3 bg-progressBar border-2 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[25%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-progressBar border-2 border-progressBar rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[50%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-500 border-4 border-gray-200 rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[75%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-500 border-4 border-gray-200 rounded-full"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-[100%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gray-500 border-4 border-gray-200 rounded-full"
+                  ></div>
+                </div>
+
+                <!-- Labels -->
+                <div
+                  class="hidden xxxs:flex absolute top-12 xxxs:top-6 left-0 w-full text-xs font-medium text-gray-700"
+                >
+                  <div
+                    class="opacity-90 absolute left-0 -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img src="/img/icons/cl-tick.svg" alt="quote" class="h-6" />
+                  </div>
+                  <div
+                    class="absolute left-[25%] -translate-x-1/2 text-center text-btxt text-progressBar w-max font-bold"
+                  >
+                    <img
+                      src="/img/icons/cl-person.svg"
+                      alt="quote"
+                      class="h-6"
+                    />
+                  </div>
+                  <div
+                    class="opacity-40 absolute left-[50%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img
+                      src="/img/icons/cl-car-blk.svg"
+                      alt="quote"
+                      class="h-6"
+                    />
+                  </div>
+                  <div
+                    class="opacity-40 absolute left-[75%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img
+                      src="/img/icons/cl-gbp-blk.svg"
+                      alt="quote"
+                      class="h-6"
+                    />
+                  </div>
+                  <div
+                    class="opacity-40 absolute left-[100%] -translate-x-1/2 text-center text-btxt text-progressTxt w-max"
+                  >
+                    <img
+                      src="/img/icons/cl-star-blk.svg"
+                      alt="quote"
+                      class="h-6"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="hidden lg:flex flex-col relative w-full lg:px-6 pt-12 pb-8 mt-8 rounded-xl bg-white border border-resPnlBrdr2 shadow-md"
+          >
+            <div class="flex items-center mb-6">
+              <img
+                src="/img/icons/cl-person.svg"
+                alt="quote"
+                class="h-8 mr-[16px] absolute top-[47px] left-[26px]"
+              />
+              <h2 class="text-xl font-semibold ml-12 mr-8">Personal Details</h2>
+            </div>
+            <p
+              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
+            >
+              Please provide your contact details, and address. We’ll use this
+              information to confirm your booking and keep you updated along the
+              way.
+            </p>
+            <p
+              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
+            >
+              Your details are held securely, used solely for this purpose, and
+              never shared with anyone else.
+            </p>
+          </section>
+        </div>
+
+        <!-- Right Column (Booking Form) -->
+        <section
+          class="w-full mb-28 lg:w-[60%] bg-white rounded-xl border border-resPnlBrdr2 shadow-md order-2 lg:order-1"
+        >
+          <div
+            class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+          >
+            Please enter your personal details:
+          </div>
+          <div class="p-8">
+            <form
+              id="personalDetailsForm"
+              action="/booking/personal-details"
+              method="POST"
+              class="space-y-20"
+            >
+              <!-- Personal Details -->
+              <div>
+                <h2 class="hidden lg:flex text-xl font-semibold mb-8">
+                  Your Contact Details
+                </h2>
+
+                <div class="relative flex lg:hidden items-center mb-8">
+                  <img
+                    src="/img/icons/cl-person.svg"
+                    alt="quote"
+                    class="h-8 mr-[16px] absolute top-[-1px] left-[3px]"
+                  />
+                  <h2 class="text-xl font-semibold ml-12 mr-8">
+                    Your Contact Details
+                  </h2>
+                </div>
+
+                <!-- Title -->
+                <div
+                  id="titleCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start"
+                >
+                  <label
+                    for="title"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.title ? 'text-red-600' : 'text-btxt' %>"
+                    >Title<span class="text-red-600">*</span></label
+                  >
+                  <select
+                    id="title"
+                    name="title"
+                    class="w-full md:w-2/5 px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  >
+                    <option value="">Select</option>
+                    <% const titles = ['Mr', 'Mrs', 'Ms', 'Miss', 'Non-Binary']; %>
+                    <% titles.forEach(function(option) { -%>
+                    <% if (formData.title === option) { -%>
+                    <option value="<%= option %>" selected>
+                      <%= option %>
+                    </option>
+                    <% } else { -%>
+                    <option value="<%= option %>"><%= option %></option>
+                    <% } -%>
+                    <% }); -%>
+                  </select>
+                </div>
+                <% if (validationErrors?.title) { %>
+                <div
+                  id="titleMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.title %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Forename -->
+                <div
+                  id="firstNameCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="firstName"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.firstName ? 'text-red-600' : 'text-btxt' %>"
+                    >Forename<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.firstName ? formData.firstName : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.firstName) { %>
+                <div
+                  id="firstNameMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.firstName %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Surname -->
+                <div
+                  id="lastNameCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="lastName"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.lastName ? 'text-red-600' : 'text-btxt' %>"
+                    >Surname<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.lastName ? formData.lastName : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.lastName) { %>
+                <div
+                  id="lastNameMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.lastName %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Email -->
+                <div
+                  id="emailCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="email"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+                    >Email<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.email ? formData.email : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.email) { %>
+                <div
+                  id="emailMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.email %>
+                  </div>
+                </div>
+                <% } %>
+
+                <!-- Telephone -->
+                <div
+                  id="telephoneCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="telephone"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+                    >Telephone<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="telephone"
+                    name="telephone"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.telephone ? formData.telephone : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.telephone) { %>
+                <div
+                  id="telephoneMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.telephone %>
+                  </div>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Billing Address -->
+              <div class="border-t border-frmDivBrdr pt-16">
+                <h2 class="text-xl font-semibold mb-8">Your Address</h2>
+
+                <div
+                  id="addrLine1Cont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center"
+                >
+                  <label
+                    for="addrLine1"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.addrLine1 ? 'text-red-600' : 'text-btxt' %>"
+                    >Address Line 1<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="addrLine1"
+                    name="addrLine1"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine1 ? formData.addrLine1 : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.addrLine1) { %>
+                <div
+                  id="addrLine1Msg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.addrLine1 %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="addrLine2Cont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="addrLine2"
+                    class="md:w-2/5 lg:w-full text-label font-medium text-btxt mb-1 md:mb-0 lg:mb-1.5 pr-4"
+                    >Address Line 2</label
+                  >
+                  <input
+                    id="addrLine2"
+                    name="addrLine2"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine2 ? formData.addrLine2 : '' %>"
+                  />
+                </div>
+
+                <div
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="addrLine3"
+                    class="md:w-2/5 lg:w-full text-label font-medium text-btxt mb-1 md:mb-0 lg:mb-1.5 pr-4"
+                    >Address Line 3</label
+                  >
+                  <input
+                    id="addrLine3"
+                    name="addrLine3"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.addrLine3 ? formData.addrLine3 : '' %>"
+                  />
+                </div>
+
+                <div
+                  id="townCityCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="townCity"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.townCity ? 'text-red-600' : 'text-btxt' %>"
+                    >Town<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="townCity"
+                    name="townCity"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.townCity ? formData.townCity : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.townCity) { %>
+                <div
+                  id="townCityMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.townCity %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="regionCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="region"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.region ? 'text-red-600' : 'text-btxt' %>"
+                    >County<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="region"
+                    name="region"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.region ? formData.region : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.region) { %>
+                <div
+                  id="regionMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.region %>
+                  </div>
+                </div>
+                <% } %>
+
+                <div
+                  id="postcodeCont"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="postcode"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.postcode ? 'text-red-600' : 'text-btxt' %>"
+                    >Postcode<span class="text-red-600">*</span></label
+                  >
+                  <input
+                    id="postcode"
+                    name="postcode"
+                    type="text"
+                    class="w-full md:w-3/5 lg:w-full px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                    value="<%= formData.postcode ? formData.postcode : '' %>"
+                  />
+                </div>
+                <% if (validationErrors?.postcode) { %>
+                <div
+                  id="postcodeMsg"
+                  class="flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mb-t scroll-target"
+                >
+                  <div class="md:w-2/5 lg:w-full"></div>
+                  <div class="md:w-3/5 lg:w-full text-red-600 text-sm mt-1">
+                    <%= validationErrors.postcode %>
+                  </div>
+                </div>
+                <% } %>
+              </div>
+
+              <!-- Submit -->
+              <div class="pt-6 text-right mt-4">
+                <button
+                  type="submit"
+                  class="w-full md:w-3/5 px-6 py-3 bg-submitBg text-submitTxt font-semibold rounded-lg hover:bg-submitBgHvr transition"
+                >
+                  Continue to Travel Details
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>

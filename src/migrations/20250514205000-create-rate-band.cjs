@@ -1,0 +1,50 @@
+"use strict";
+/** @type {import('sequelize-cli').Migration} */
+module.exports = {
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable("RateBands", {
+      id: {
+        allowNull: false,
+        autoIncrement: true,
+        primaryKey: true,
+        type: Sequelize.INTEGER,
+      },
+      carParkId: {
+        type: Sequelize.INTEGER,
+        references: {
+          model: "CarParks",
+          key: "id",
+        },
+        allowNull: false,
+        // onDelete RESTRICT is implied automatically
+      },
+      carParkCode: {
+        type: Sequelize.STRING(20),
+        allowNull: false,
+      },
+      startDate: {
+        type: Sequelize.DATE,
+        allowNull: false,
+      },
+      endDate: {
+        type: Sequelize.DATE,
+        allowNull: false,
+      },
+      rateBand: {
+        type: Sequelize.STRING(10),
+        allowNull: false,
+      },
+      createdAt: {
+        allowNull: false,
+        type: Sequelize.DATE,
+      },
+      updatedAt: {
+        allowNull: false,
+        type: Sequelize.DATE,
+      },
+    });
+  },
+  async down(queryInterface, Sequelize) {
+    await queryInterface.dropTable("RateBands");
+  },
+};
