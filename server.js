@@ -23,8 +23,8 @@ async function startServer() {
     await sequelize.authenticate();
     console.log("✅ Database connected successfully.");
 
-    app.listen(PORT, () => {
-      console.log(`🚀 Server is running at http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`🚀 Server is running at http://0.0.0.0:${PORT}`);
     });
   } catch (err) {
     console.error("❌ Failed to connect to the database:", err.message);
