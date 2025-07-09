@@ -1,8 +1,12 @@
 import dotenv from "dotenv";
+
+const envFile =
+  process.env.NODE_ENV === "production" ? ".env.production" : ".env";
+dotenv.config({ path: envFile });
+
 import app from "./app.js";
 import { sequelize } from "./src/models/index.js";
 
-dotenv.config();
 const PORT = process.env.PORT || 3000;
 
 async function startServer() {
