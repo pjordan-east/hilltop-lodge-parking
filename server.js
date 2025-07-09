@@ -1,8 +1,15 @@
 import dotenv from "dotenv";
+import fs from "fs";
 
+// Load the appropriate .env file
 const envFile =
   process.env.NODE_ENV === "production" ? ".env.production" : ".env";
-dotenv.config({ path: envFile });
+if (fs.existsSync(envFile)) {
+  dotenv.config({ path: envFile });
+  console.log(`✅ Loaded environment variables from ${envFile}`);
+} else {
+  console.error(`❌ Environment file ${envFile} not found`);
+}
 
 import app from "./app.js";
 import { sequelize } from "./src/models/index.js";
