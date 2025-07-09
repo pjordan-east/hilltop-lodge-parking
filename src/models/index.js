@@ -1,4 +1,3 @@
-// src/models/index.js
 import fs from "fs";
 import path from "path";
 import Sequelize from "sequelize";
@@ -6,7 +5,16 @@ import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import configFile from "../../config/config.js";
 
-dotenv.config();
+// 👇 Load .env file explicitly, respecting DOTENV_CONFIG_PATH
+const envFile =
+  process.env.DOTENV_CONFIG_PATH ||
+  (process.env.NODE_ENV === "production" ? ".env.production" : ".env");
+if (fs.existsSync(envFile)) {
+  dotenv.config({ path: envFile });
+  console.log(`✅ Loaded environment variables from ${envFile}`);
+} else {
+  console.warn(`⚠️ Environment file ${envFile} not found`);
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,7 +33,7 @@ if (config.use_env_variable) {
     config.database,
     config.username,
     config.password,
-    config
+    config,
   );
 }
 
@@ -37,7 +45,7 @@ const files = fs
       file.indexOf(".") !== 0 &&
       file !== basename &&
       file.endsWith(".js") &&
-      !file.endsWith(".test.js")
+      !file.endsWith(".test.js"),
   );
 
 for (const file of files) {
