@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <% if (process.env.NODE_ENV === 'production') { %>
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -15,6 +16,7 @@
 
       gtag("config", "G-TP8LV4NDD3");
     </script>
+    <% } %>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
