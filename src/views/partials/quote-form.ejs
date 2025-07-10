@@ -7,6 +7,42 @@
     class="absolute top-[-37px] right-[-56px] -translate-x-1/2 h-[76px] z-100 rotate-[10deg]"
   />
   <form id="quoteForm" method="POST" action="/booking/result">
+    <div class="flex flex-col md:flex-row md:gap-[5%]">
+  <div class="w-full md:basis-[50%] mb-4">
+    <label class="block text-sm font-medium text-label mb-2">Arrival Date</label>
+    <div class="relative w-full">
+      <input
+        id="arrDate"
+        name="arrDate"
+        type="text"
+        readonly
+        class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+        value="<%= locals.formData ? formData.arrDate : '' %>"
+      />
+      <i class="fa-solid fa-calendar absolute right-3 top-[10px] text-base text-inputTxt pointer-events-none"></i>
+    </div>
+  </div>
+
+  <div class="w-full md:basis-[45%] mb-4">
+    <label class="block text-sm font-medium text-label mb-2">Arrival Time</label>
+    <div class="flex gap-2">
+      <select class="flex-1 min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt" name="arrHour">
+        <option value="">--</option>
+        <% arrHourOptions.forEach(function(option) { %>
+          <option value="<%= option.value %>" <%= formData.arrHour === option.value ? 'selected' : '' %>><%= option.label %></option>
+        <% }); %>
+      </select>
+      <select class="flex-1 min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt" name="arrMinute">
+        <option value="">--</option>
+        <% arrMinuteOptions.forEach(function(option) { %>
+          <option value="<%= option.value %>" <%= formData.arrMinute === option.value ? 'selected' : '' %>><%= option.label %></option>
+        <% }); %>
+      </select>
+    </div>
+  </div>
+</div>
+
+
     <div class="flex flex-col lg:flex-row md:gap-[5%]">
       <div class="w-full md:basis-[50%]">
         <label class="block text-sm text-label font-body mb-2 ml-0.5">

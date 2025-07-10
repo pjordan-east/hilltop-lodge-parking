@@ -1222,6 +1222,10 @@ video {
   min-width: 90px;
 }
 
+.min-w-0 {
+  min-width: 0px;
+}
+
 .max-w-3xl {
   max-width: 48rem;
 }
