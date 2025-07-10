@@ -151,6 +151,10 @@
 
       flatpickr(arrDateInput, {
         dateFormat: "Y-m-d",
+        onReady: () => {
+          arrDateInput.classList.add("w-full");
+          arrDateInput.style.width = "100%";
+        },
         onChange: (selectedDates) => {
           if (selectedDates.length > 0 && !userSelectedRetDate) {
             const arrDate = selectedDates[0];
