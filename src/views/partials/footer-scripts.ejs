@@ -146,6 +146,11 @@
     if (arrDateInput && retDateInput && typeof flatpickr !== "undefined") {
       const retPicker = flatpickr(retDateInput, {
         dateFormat: "Y-m-d",
+        disableMobile: true, // ✅ this is the missing line
+        onReady: () => {
+          retDateInput.removeAttribute("style");
+          retDateInput.classList.add("w-full", "max-w-full");
+        },
         onChange: () => (userSelectedRetDate = true),
       });
 
