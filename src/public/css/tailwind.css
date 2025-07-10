@@ -2589,6 +2589,11 @@ video {
   width: 1rem;
 }
 
+.before\:min-w-\[16px\]::before {
+  content: var(--tw-content);
+  min-width: 16px;
+}
+
 .before\:bg-\[url\(\'\/img\/icons\/tick\.svg\'\)\]::before {
   content: var(--tw-content);
   background-image: url('/img/icons/tick.svg');
