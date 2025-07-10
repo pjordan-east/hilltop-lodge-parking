@@ -152,8 +152,12 @@
       flatpickr(arrDateInput, {
         dateFormat: "Y-m-d",
         onReady: () => {
-          arrDateInput.classList.add("w-full");
-          arrDateInput.style.width = "100%";
+          // Remove any inline styles flatpickr might have injected
+          arrDateInput.removeAttribute("style");
+
+          // Force Tailwind styles again
+          arrDateInput.classList.remove("flatpickr-input"); // optional, but can help
+          arrDateInput.classList.add("w-full", "max-w-full");
         },
         onChange: (selectedDates) => {
           if (selectedDates.length > 0 && !userSelectedRetDate) {
