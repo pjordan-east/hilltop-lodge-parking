@@ -74,11 +74,7 @@ export default {
       fontFamily: {
         headline: ['"geller-headline"', "serif"],
         body: ["Lato", "sans-serif"],
-        nebula: ['"Nebula Sans"', "sans-serif"],
         fraunces: ['"Fraunces"', "sans-serif"],
-        caprasimo: ['"Caprasimo"', "sans-serif"],
-        orelegaOne: ['"Orelega One"', "sans-serif"],
-        youngSerif: ['"Young Serif"', "sans-serif"],
       },
       fontSize: {
         "3.5xl": "2rem",

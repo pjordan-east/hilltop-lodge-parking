@@ -816,10 +816,6 @@ video {
   margin-left: 3rem;
 }
 
-.ml-2 {
-  margin-left: 0.5rem;
-}
-
 .ml-\[-3px\] {
   margin-left: -3px;
 }
@@ -2105,6 +2101,10 @@ video {
   padding-top: 10px;
 }
 
+.pt-\[5\.5rem\] {
+  padding-top: 5.5rem;
+}
+
 .text-left {
   text-align: left;
 }
@@ -2125,28 +2125,12 @@ video {
   font-family: Lato, sans-serif;
 }
 
-.font-headline {
-  font-family: "geller-headline", serif;
-}
-
-.font-nebula {
-  font-family: "Nebula Sans", sans-serif;
-}
-
-.font-caprasimo {
-  font-family: "Caprasimo", sans-serif;
-}
-
 .font-fraunces {
   font-family: "Fraunces", sans-serif;
 }
 
-.font-orelegaOne {
-  font-family: "Orelega One", sans-serif;
-}
-
-.font-youngSerif {
-  font-family: "Young Serif", sans-serif;
+.font-headline {
+  font-family: "geller-headline", serif;
 }
 
 .text-2xl {
@@ -2185,6 +2169,14 @@ video {
   font-size: 17px;
 }
 
+.text-\[2\.25rem\] {
+  font-size: 2.25rem;
+}
+
+.text-\[2\.5rem\] {
+  font-size: 2.5rem;
+}
+
 .text-\[22px\] {
   font-size: 22px;
 }
@@ -2193,8 +2185,16 @@ video {
   font-size: 30px;
 }
 
-.text-\[42px\] {
-  font-size: 42px;
+.text-\[33px\] {
+  font-size: 33px;
+}
+
+.text-\[34px\] {
+  font-size: 34px;
+}
+
+.text-\[39px\] {
+  font-size: 39px;
 }
 
 .text-base {
@@ -2222,22 +2222,6 @@ video {
   line-height: 1rem;
 }
 
-.text-\[39px\] {
-  font-size: 39px;
-}
-
-.text-\[34px\] {
-  font-size: 34px;
-}
-
-.text-\[2\.5rem\] {
-  font-size: 2.5rem;
-}
-
-.text-\[2\.25rem\] {
-  font-size: 2.25rem;
-}
-
 .font-bold {
   font-weight: 700;
 }
@@ -2262,8 +2246,8 @@ video {
   font-style: italic;
 }
 
-.leading-8 {
-  line-height: 2rem;
+.leading-10 {
+  line-height: 2.5rem;
 }
 
 .leading-\[1\.0\] {
@@ -2278,38 +2262,29 @@ video {
   line-height: 36px;
 }
 
-.leading-\[48px\] {
-  line-height: 48px;
+.leading-\[40px\] {
+  line-height: 40px;
 }
 
-.leading-snug {
-  line-height: 1.375;
+.leading-\[44px\] {
+  line-height: 44px;
 }
 
 .leading-\[47px\] {
   line-height: 47px;
 }
 
-.leading-\[40px\] {
-  line-height: 40px;
-}
-
-.leading-10 {
-  line-height: 2.5rem;
-}
-
 .leading-\[49px\] {
   line-height: 49px;
+}
+
+.leading-snug {
+  line-height: 1.375;
 }
 
 .text-\[\#222\] {
   --tw-text-opacity: 1;
   color: rgb(34 34 34 / var(--tw-text-opacity));
-}
-
-.text-\[\#244034\] {
-  --tw-text-opacity: 1;
-  color: rgb(36 64 52 / var(--tw-text-opacity));
 }
 
 .text-\[\#333\] {
@@ -3300,11 +3275,6 @@ video {
     text-align: right;
   }
 
-  .md\:text-2xl {
-    font-size: 1.5rem;
-    line-height: 2rem;
-  }
-
   .md\:text-4xl {
     font-size: 2.25rem;
     line-height: 2.5rem;
@@ -3329,13 +3299,14 @@ video {
     line-height: 1.75rem;
   }
 
+  .md\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
   .md\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-
-  .md\:text-\[45px\] {
-    font-size: 45px;
   }
 
   .md\:leading-9 {
@@ -3344,14 +3315,6 @@ video {
 
   .md\:leading-\[1\.75\] {
     line-height: 1.75;
-  }
-
-  .md\:leading-\[50px\] {
-    line-height: 50px;
-  }
-
-  .md\:leading-10 {
-    line-height: 2.5rem;
   }
 }
 
@@ -3427,13 +3390,13 @@ video {
     line-height: 1;
   }
 
+  .mdx\:text-\[44px\] {
+    font-size: 44px;
+  }
+
   .mdx\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-
-  .mdx\:text-\[44px\] {
-    font-size: 44px;
   }
 
   .mdx\:leading-\[1\.15\] {
@@ -3494,10 +3457,6 @@ video {
 
   .lg\:mb-80 {
     margin-bottom: 20rem;
-  }
-
-  .lg\:ml-0 {
-    margin-left: 0px;
   }
 
   .lg\:ml-1 {
@@ -3779,6 +3738,18 @@ video {
     line-height: 1;
   }
 
+  .lg\:text-\[2\.5rem\] {
+    font-size: 2.5rem;
+  }
+
+  .lg\:text-\[2\.75rem\] {
+    font-size: 2.75rem;
+  }
+
+  .lg\:text-\[40px\] {
+    font-size: 40px;
+  }
+
   .lg\:text-base {
     font-size: 1rem;
     line-height: 1.5rem;
@@ -3787,27 +3758,6 @@ video {
   .lg\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-
-  .lg\:text-\[45px\] {
-    font-size: 45px;
-  }
-
-  .lg\:text-\[40px\] {
-    font-size: 40px;
-  }
-
-  .lg\:text-\[2\.5rem\] {
-    font-size: 2.5rem;
-  }
-
-  .lg\:text-lg {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-  }
-
-  .lg\:text-\[2\.125rem\] {
-    font-size: 2.125rem;
   }
 
   .lg\:leading-\[50px\] {
@@ -3860,15 +3810,6 @@ video {
 
   .xl\:text-\[14px\] {
     font-size: 14px;
-  }
-
-  .xl\:text-xl {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-  }
-
-  .xl\:leading-9 {
-    line-height: 2.25rem;
   }
 
   @media (min-width: 1280px) {
