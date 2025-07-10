@@ -98,22 +98,26 @@
       }, 8000);
     }
 
-    // === Quote Edit Toggle ===
     const colM = document.getElementById("col-m");
     const colL = document.getElementById("col-l");
     const colR = document.getElementById("col-r");
     const editBtn = document.getElementById("editQuoteBtn");
     const quoteEditForm = document.getElementById("quoteEditForm");
+    const editLabel = document.getElementById("editLabel");
+    const cancelIcon = document.getElementById("cancelIcon");
 
     let isOpen = false;
 
     if (editBtn && quoteEditForm) {
       editBtn.addEventListener("click", () => {
         isOpen = !isOpen;
+
+        // Expand or collapse the quote edit form
         quoteEditForm.style.maxHeight = isOpen
           ? `${quoteEditForm.scrollHeight}px`
           : "0";
 
+        // Responsive column adjustments
         colM.classList.toggle("xs:flex", !isOpen);
         colM.classList.toggle("xxxs:flex", isOpen);
 
@@ -123,6 +127,7 @@
         colR.classList.toggle("xxxs:basis-[30%]", !isOpen);
         colR.classList.toggle("xxxs:basis-[10%]", isOpen);
 
+        // Button styling changes
         editBtn.classList.toggle("bg-reQtBtn", !isOpen);
         editBtn.classList.toggle("hover:bg-submitBgHvr", !isOpen);
         editBtn.classList.toggle("w-full", !isOpen);
@@ -131,9 +136,21 @@
         editBtn.classList.toggle("hover:bg-red-700", isOpen);
         editBtn.classList.toggle("w-[40px]", isOpen);
 
-        editBtn.innerHTML = isOpen
-          ? `<span class="text-white transition duration-300 ease-in-out">✖</span>`
-          : `Edit Quote`;
+        // For screen reader behaviour
+        editLabel.setAttribute("aria-hidden", isOpen);
+        cancelIcon.setAttribute("aria-hidden", !isOpen);
+
+        // Toggle content visibility instead of replacing HTML
+        if (isOpen) {
+          editLabel.classList.add("hidden");
+          cancelIcon.classList.remove("hidden");
+        } else {
+          editLabel.classList.remove("hidden");
+          cancelIcon.classList.add("hidden");
+        }
+
+        // Accessibility
+        editBtn.setAttribute("aria-expanded", isOpen);
       });
     }
 

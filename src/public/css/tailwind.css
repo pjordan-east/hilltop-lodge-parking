@@ -568,6 +568,10 @@ video {
   pointer-events: none;
 }
 
+.collapse {
+  visibility: collapse;
+}
+
 .fixed {
   position: fixed;
 }
@@ -1232,6 +1236,10 @@ video {
 
 .min-w-0 {
   min-width: 0px;
+}
+
+.min-w-8 {
+  min-width: 2rem;
 }
 
 .max-w-3xl {
@@ -2670,6 +2678,11 @@ video {
 }
 
 .hover\:text-wTxt:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
+
+.hover\:text-white:hover {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
 }
