@@ -1076,6 +1076,10 @@ video {
   height: 100%;
 }
 
+.h-\[42px\] {
+  height: 42px;
+}
+
 .max-h-0 {
   max-height: 0px;
 }
