@@ -10,6 +10,19 @@
     wrapper.style.maxHeight = needed;
   };
 
+  window.addEventListener("pageshow", () => {
+    // Remove any lingering spinners from all submit buttons
+    document.querySelectorAll("button .spinner").forEach((spinner) => {
+      spinner.remove();
+    });
+
+    // Re-enable buttons in case they were disabled
+    document.querySelectorAll("button:disabled").forEach((button) => {
+      button.disabled = false;
+      button.classList.remove("opacity-50", "cursor-not-allowed");
+    });
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     // === Helpers ===
     const setStyles = (el, styles) => {
@@ -69,6 +82,25 @@
       toggle.addEventListener("click", () => (open ? closeMenu() : openMenu()));
       window.addEventListener("resize", updateNavOnResize);
     }
+
+    // === Button spinner ===
+    function showButtonSpinner(event) {
+      const button = event.submitter;
+      if (!button) return;
+
+      // Prevent double spinners if clicked multiple times
+      if (button.querySelector(".spinner")) return;
+
+      // Create spinner element
+      const spinner = document.createElement("span");
+      spinner.className =
+        "spinner ml-2 inline-block w-4 h-4 border-2 border-[#244034] border-t-transparent rounded-full animate-spin";
+      button.appendChild(spinner);
+    }
+
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", showButtonSpinner);
+    });
 
     // === Quote Carousel ===
     const carousel = document.getElementById("quoteCarousel");
