@@ -3394,6 +3394,10 @@ video {
     font-size: 44px;
   }
 
+  .md\:font-medium {
+    font-weight: 500;
+  }
+
   .md\:leading-9 {
     line-height: 2.25rem;
   }
