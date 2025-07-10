@@ -2298,6 +2298,10 @@ video {
   line-height: 2.5rem;
 }
 
+.leading-\[49px\] {
+  line-height: 49px;
+}
+
 .text-\[\#222\] {
   --tw-text-opacity: 1;
   color: rgb(34 34 34 / var(--tw-text-opacity));
@@ -3345,6 +3349,10 @@ video {
   .md\:leading-\[50px\] {
     line-height: 50px;
   }
+
+  .md\:leading-10 {
+    line-height: 2.5rem;
+  }
 }
 
 @media (min-width: 900px) {
@@ -3791,6 +3799,15 @@ video {
 
   .lg\:text-\[2\.5rem\] {
     font-size: 2.5rem;
+  }
+
+  .lg\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .lg\:text-\[2\.125rem\] {
+    font-size: 2.125rem;
   }
 
   .lg\:leading-\[50px\] {
