@@ -2513,6 +2513,14 @@ video {
   line-height: 2.5rem;
 }
 
+.leading-\[36px\] {
+  line-height: 36px;
+}
+
+.leading-\[54px\] {
+  line-height: 54px;
+}
+
 .text-\[\#222\] {
   --tw-text-opacity: 1;
   color: rgb(34 34 34 / var(--tw-text-opacity));
