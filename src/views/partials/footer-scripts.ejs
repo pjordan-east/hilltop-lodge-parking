@@ -368,6 +368,9 @@
 
         if (hasError) {
           e.preventDefault();
+          document.querySelectorAll("button .spinner").forEach((spinner) => {
+            spinner.remove();
+          });
           resizeQuoteEditForm();
         }
       });
@@ -490,6 +493,9 @@
 
         if (hasError) {
           e.preventDefault();
+          document.querySelectorAll("button .spinner").forEach((spinner) => {
+            spinner.remove();
+          });
           const firstCont = document.getElementById(`${firstErrorId}Cont`);
           if (firstCont) {
             const rect = firstCont.getBoundingClientRect();
@@ -597,6 +603,9 @@
 
         if (hasError) {
           e.preventDefault();
+          document.querySelectorAll("button .spinner").forEach((spinner) => {
+            spinner.remove();
+          });
           const firstCont = document.getElementById(`${firstErrorId}Cont`);
           if (firstCont) {
             const rect = firstCont.getBoundingClientRect();
@@ -694,6 +703,9 @@
 
         if (hasError) {
           e.preventDefault();
+          document.querySelectorAll("button .spinner").forEach((spinner) => {
+            spinner.remove();
+          });
           const firstCont = document.getElementById(`${firstErrorId}Cont`);
           if (firstCont) {
             const rect = firstCont.getBoundingClientRect();
@@ -805,6 +817,9 @@
 
       if (hasError) {
         e.preventDefault();
+        document.querySelectorAll("button .spinner").forEach((spinner) => {
+          spinner.remove();
+        });
       }
     });
   }
