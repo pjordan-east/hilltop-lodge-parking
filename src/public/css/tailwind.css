@@ -944,10 +944,6 @@ video {
   margin-top: 8px;
 }
 
-.mb-3\.5 {
-  margin-bottom: 0.875rem;
-}
-
 .block {
   display: block;
 }
@@ -2137,6 +2133,22 @@ video {
   font-family: "Nebula Sans", sans-serif;
 }
 
+.font-caprasimo {
+  font-family: "Caprasimo", sans-serif;
+}
+
+.font-fraunces {
+  font-family: "Fraunces", sans-serif;
+}
+
+.font-orelegaOne {
+  font-family: "Orelega One", sans-serif;
+}
+
+.font-youngSerif {
+  font-family: "Young Serif", sans-serif;
+}
+
 .text-2xl {
   font-size: 1.5rem;
   line-height: 2rem;
@@ -2181,8 +2193,8 @@ video {
   font-size: 30px;
 }
 
-.text-\[40px\] {
-  font-size: 40px;
+.text-\[42px\] {
+  font-size: 42px;
 }
 
 .text-base {
@@ -2250,8 +2262,8 @@ video {
   line-height: 36px;
 }
 
-.leading-\[54px\] {
-  line-height: 54px;
+.leading-\[48px\] {
+  line-height: 48px;
 }
 
 .leading-snug {
@@ -2298,9 +2310,9 @@ video {
   color: rgb(36 36 36 / var(--tw-text-opacity));
 }
 
-.text-btxtTtl {
+.text-btxtTtlG {
   --tw-text-opacity: 1;
-  color: rgb(0 0 0 / var(--tw-text-opacity));
+  color: rgb(36 36 36 / var(--tw-text-opacity));
 }
 
 .text-errorText {
@@ -2396,11 +2408,6 @@ video {
 .text-yellow-700 {
   --tw-text-opacity: 1;
   color: rgb(161 98 7 / var(--tw-text-opacity));
-}
-
-.text-btxtTtlG {
-  --tw-text-opacity: 1;
-  color: rgb(36 36 36 / var(--tw-text-opacity));
 }
 
 .line-through {
