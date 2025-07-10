@@ -2222,6 +2222,10 @@ video {
   line-height: 1rem;
 }
 
+.text-\[38px\] {
+  font-size: 38px;
+}
+
 .font-bold {
   font-weight: 700;
 }
@@ -2280,6 +2284,10 @@ video {
 
 .leading-snug {
   line-height: 1.375;
+}
+
+.leading-\[50px\] {
+  line-height: 50px;
 }
 
 .text-\[\#222\] {
@@ -3309,12 +3317,20 @@ video {
     line-height: 1.75rem;
   }
 
+  .md\:text-\[44px\] {
+    font-size: 44px;
+  }
+
   .md\:leading-9 {
     line-height: 2.25rem;
   }
 
   .md\:leading-\[1\.75\] {
     line-height: 1.75;
+  }
+
+  .md\:leading-\[54px\] {
+    line-height: 54px;
   }
 }
 
@@ -3722,6 +3738,10 @@ video {
 
   .lg\:pt-4 {
     padding-top: 1rem;
+  }
+
+  .lg\:pt-20 {
+    padding-top: 5rem;
   }
 
   .lg\:text-left {
