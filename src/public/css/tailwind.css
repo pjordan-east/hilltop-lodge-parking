@@ -3437,6 +3437,11 @@ video {
     line-height: 1.75rem;
   }
 
+  .mdx\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
   .mdx\:leading-\[1\.15\] {
     line-height: 1.15;
   }
@@ -3800,6 +3805,11 @@ video {
   .lg\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
+  }
+
+  .lg\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 
   .lg\:leading-\[50px\] {
