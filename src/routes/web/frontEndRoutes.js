@@ -52,8 +52,8 @@ const defaultStylesheets = isProduction
   : ["/css/tailwind.css", "/css/global.css"];
 
 const homepageStylesheets = isProduction
-  ? [...defaultStylesheets, "/css/airbnb.css"]
-  : [...defaultStylesheets, "/css/airbnb.min.css"];
+  ? [...defaultStylesheets, "/css/airbnb.min.css"]
+  : [...defaultStylesheets, "/css/airbnb.css"];
 
 const timeOptionVars = (selected = {}) => ({
   arrHourOptions: getHourOptions(selected.arrHour),
