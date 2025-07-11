@@ -30,18 +30,24 @@
 
     <!-- Right Section -->
     <div id="col-r" class="w-full xxxs:basis-[30%] flex justify-end">
+      <!-- Closed State Button -->
       <button
-        id="editQuoteBtn"
+        id="editQuoteBtnClosed"
         type="button"
         aria-expanded="false"
-        class="bg-reQtBtn hover:bg-submitBgHvr hover:text-submitTxt font-semibold text-lg h-[40px] px-4 py-2 rounded-md transition w-full flex items-center justify-center gap-2"
+        class="edit-btn-closed bg-reQtBtn hover:bg-submitBgHvr hover:text-submitTxt font-semibold text-lg h-[40px] px-4 py-2 rounded-md transition w-full flex items-center justify-center gap-2"
       >
-        <span id="editLabel">Edit Quote</span>
-        <span
-          id="cancelIcon"
-          class="hidden text-white transition-transform duration-300"
-          >X</span
-        >
+        <span>Edit Quote</span>
+      </button>
+
+      <!-- Open State Button -->
+      <button
+        id="editQuoteBtnOpen"
+        type="button"
+        aria-expanded="true"
+        class="edit-btn-open bg-red-600 hover:bg-red-700 text-white font-semibold text-lg h-[40px] px-4 py-2 rounded-md transition w-[40px] flex items-center justify-center hidden"
+      >
+        <span class="text-xl leading-none">X</span>
       </button>
     </div>
   </div>

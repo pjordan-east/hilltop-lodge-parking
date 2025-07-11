@@ -143,8 +143,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let isOpen = false;
 
-  if (editBtn && quoteEditForm) {
-    editBtn.addEventListener("click", () => {
+  const editBtnClosed = document.getElementById("editQuoteBtnClosed");
+  const editBtnOpen = document.getElementById("editQuoteBtnOpen");
+
+  if (editBtnClosed && editBtnOpen && quoteEditForm) {
+    const toggleEditForm = () => {
       isOpen = !isOpen;
 
       // Expand or collapse the quote edit form
@@ -162,31 +165,13 @@ document.addEventListener("DOMContentLoaded", () => {
       colR.classList.toggle("xxxs:basis-[30%]", !isOpen);
       colR.classList.toggle("xxxs:basis-[10%]", isOpen);
 
-      // Button styling changes
-      editBtn.classList.toggle("bg-reQtBtn", !isOpen);
-      editBtn.classList.toggle("hover:bg-submitBgHvr", !isOpen);
-      editBtn.classList.toggle("w-full", !isOpen);
+      // Toggle visibility using Tailwind's hidden class
+      editBtnClosed.classList.toggle("hidden", isOpen);
+      editBtnOpen.classList.toggle("hidden", !isOpen);
+    };
 
-      editBtn.classList.toggle("bg-red-600", isOpen);
-      editBtn.classList.toggle("hover:bg-red-700", isOpen);
-      editBtn.classList.toggle("w-[40px]", isOpen);
-
-      // For screen reader behaviour
-      editLabel.setAttribute("aria-hidden", isOpen);
-      cancelIcon.setAttribute("aria-hidden", !isOpen);
-
-      // Toggle content visibility instead of replacing HTML
-      if (isOpen) {
-        editLabel.classList.add("hidden");
-        cancelIcon.classList.remove("hidden");
-      } else {
-        editLabel.classList.remove("hidden");
-        cancelIcon.classList.add("hidden");
-      }
-
-      // Accessibility
-      editBtn.setAttribute("aria-expanded", isOpen);
-    });
+    editBtnClosed.addEventListener("click", toggleEditForm);
+    editBtnOpen.addEventListener("click", toggleEditForm);
   }
 
   // === Flatpickr Date Handling ===
