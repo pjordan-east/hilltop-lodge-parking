@@ -67,8 +67,6 @@ router.get("/", (req, res) => {
 
 // GET /faq
 router.get("/faq", (req, res) => {
-  let x = a;
-
   res.render("faq", {
     formData: {},
     validationErrors: {},
