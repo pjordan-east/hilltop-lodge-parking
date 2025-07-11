@@ -32,7 +32,7 @@ const errorHandling = (err, req, res, next) => {
     `;
 
     sendGeneralEmail(
-      "philip@hilltoplodgeparking.com",
+      "phil@hilltoplodgeparking.com",
       "🚨 500 Server Error",
       errorDetails,
     ).catch((emailErr) => {
