@@ -83,7 +83,7 @@ app.use("/api/dc", discountCodeRoutes);
 app.use("/api/bk", bookingRoutes);
 
 // Health check route
-app.get("/health-off", (req, res) => {
+app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
