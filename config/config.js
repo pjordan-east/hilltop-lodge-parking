@@ -1,6 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 const { DATABASE_URL } = process.env;
 
 export default {

@@ -7,11 +7,7 @@ import {
 import db, { sequelize } from "../models/index.js";
 import { v4 as uuidv4 } from "uuid";
 import { Op, where, fn, col } from "sequelize";
-import dotenv from "dotenv";
-
 import { sendZeroResultsEmail } from "./emailService.js";
-
-dotenv.config();
 
 const { Quote } = db;
 

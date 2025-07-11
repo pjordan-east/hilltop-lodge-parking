@@ -1,7 +1,9 @@
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
-  service: "Gmail", // or use SMTP config
+  host: process.env.EMAIL_HOST,
+  port: parseInt(process.env.EMAIL_PORT, 10),
+  secure: true,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
@@ -119,11 +121,7 @@ export const sendConfirmationEmail = async ({
     `;
   }
 
-  const mailOptions = {
-    from: process.env.EMAIL_USER,
-    to,
-    subject: "Your Hilltop Lodge Parking Booking",
-    html: `<body style="margin: 0 !important; padding: 0 !important; background-color:#c4f3ff;">
+  const htmlBody = `<body style="margin: 0 !important; padding: 0 !important; background-color:#c4f3ff;">
           <div class="document" role="article" aria-roledescription="email" aria-label="" lang="" dir="ltr" style="background-color:#c4f3ff; line-height: 100%; font-size:medium; font-size:max(16px, 1rem);">
             <!--[if gte mso 9]>
             <v:background xmlns:v="urn:schemas-microsoft-com:vml" fill="t" if="variable.bodyBackgroundImage.value">
@@ -914,10 +912,38 @@ export const sendConfirmationEmail = async ({
               </tbody>
             </table>
         </div>
-      </body>`,
+      </body>`;
+
+  const mailOptions = {
+    from: process.env.EMAIL_FROM,
+    to,
+    subject: "Your Hilltop Lodge Parking Booking",
+    html: htmlBody,
   };
 
-  await transporter.sendMail(mailOptions);
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log(`Email sent to ${to}. Message ID: ${info.messageId}`);
+  } catch (error) {
+    console.error("Email send error:", error);
+
+    try {
+      await transporter.sendMail({
+        from: process.env.EMAIL_FROM,
+        to: "philip@hilltoplodgeparking.com",
+        subject: "[ALERT] Email Send Failure",
+        html: `
+          <p><strong>Failed to send email to:</strong> ${to}</p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Error:</strong> ${error.message}</p>
+          <pre style="background: #f3f3f3; padding: 10px;">${error.stack}</pre>
+        `,
+      });
+      console.log("Failure alert sent to philip@hilltoplodgeparking.com");
+    } catch (alertError) {
+      console.error("Failed to send failure alert:", alertError);
+    }
+  }
 };
 
 export const sendZeroResultsEmail = async ({
@@ -931,14 +957,16 @@ export const sendZeroResultsEmail = async ({
   duration,
   extra = {},
 }) => {
+  const isProd = process.env.NODE_ENV === "production";
   const mailOptions = {
-    from: process.env.EMAIL_USER,
+    from: process.env.EMAIL_FROM,
     to: "phil@hilltoplodgeparking.com",
-    subject: "ZERO RESULTS QUOTE RETURNED TO USER",
+    subject: "ZERO RESULTS QUOTE RETURNED TO USER - PROD? - " + isProd,
     html: `
       <h2>Zero-Results Quote Alert</h2>
       <p>A user requested a quote but received <strong>zero results</strong>.</p>
       <ul>
+        <li><strong>Quote PROD:</strong> ${isProd}</li>
         <li><strong>Quote UUID:</strong> ${quoteUuid}</li>
         <li><strong>Arrival:</strong> ${arrDate} ${arrTime}</li>
         <li><strong>Return:</strong> ${retDate} ${retTime}</li>
@@ -953,4 +981,18 @@ export const sendZeroResultsEmail = async ({
   };
 
   await transporter.sendMail(mailOptions);
+};
+
+export const sendGeneralEmail = async (to, subject, html) => {
+  const mailOptions = {
+    from: process.env.EMAIL_FROM,
+    to,
+    subject,
+    html,
+  };
+  try {
+    await transporter.sendMail(mailOptions);
+  } catch (error) {
+    console.error("Error sending email alert:", error);
+  }
 };

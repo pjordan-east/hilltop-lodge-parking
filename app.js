@@ -1,6 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 import cors from "cors";
 import path from "path";
 import ejs from "ejs";
@@ -86,7 +83,7 @@ app.use("/api/dc", discountCodeRoutes);
 app.use("/api/bk", bookingRoutes);
 
 // Health check route
-app.get("/health", (req, res) => {
+app.get("/health-off", (req, res) => {
   res.json({ status: "ok" });
 });
 

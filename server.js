@@ -13,8 +13,6 @@ if (fs.existsSync(envFile)) {
   console.error(`❌ Environment file ${envFile} not found`);
 }
 
-console.log("Loaded ENV:", process.env);
-
 import app from "./app.js";
 import { sequelize } from "./src/models/index.js";
 
