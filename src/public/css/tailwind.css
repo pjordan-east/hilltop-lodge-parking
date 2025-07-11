@@ -568,10 +568,6 @@ video {
   pointer-events: none;
 }
 
-.collapse {
-  visibility: collapse;
-}
-
 .fixed {
   position: fixed;
 }
@@ -1432,16 +1428,8 @@ video {
   animation: spin 1s linear infinite;
 }
 
-.cursor-not-allowed {
-  cursor: not-allowed;
-}
-
 .cursor-pointer {
   cursor: pointer;
-}
-
-.resize {
-  resize: both;
 }
 
 .grid-cols-1 {
@@ -1679,11 +1667,6 @@ video {
   border-color: rgb(199 199 199 / var(--tw-border-opacity));
 }
 
-.border-errorBorder {
-  --tw-border-opacity: 1;
-  border-color: rgb(208 2 2 / var(--tw-border-opacity));
-}
-
 .border-frmDivBrdr {
   --tw-border-opacity: 1;
   border-color: rgb(220 220 220 / var(--tw-border-opacity));
@@ -1832,11 +1815,6 @@ video {
   background-color: rgb(76 210 243 / var(--tw-bg-opacity));
 }
 
-.bg-red-600 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(220 38 38 / var(--tw-bg-opacity));
-}
-
 .bg-rndIcon1 {
   --tw-bg-opacity: 1;
   background-color: rgb(137 191 203 / var(--tw-bg-opacity));
@@ -1850,11 +1828,6 @@ video {
 .bg-submitBg {
   --tw-bg-opacity: 1;
   background-color: rgb(210 243 76 / var(--tw-bg-opacity));
-}
-
-.bg-ttxt {
-  --tw-bg-opacity: 1;
-  background-color: rgb(16 71 84 / var(--tw-bg-opacity));
 }
 
 .bg-white {
@@ -2281,10 +2254,6 @@ video {
   font-weight: 600;
 }
 
-.uppercase {
-  text-transform: uppercase;
-}
-
 .italic {
   font-style: italic;
 }
@@ -2367,11 +2336,6 @@ video {
 .text-btxtTtlG {
   --tw-text-opacity: 1;
   color: rgb(36 36 36 / var(--tw-text-opacity));
-}
-
-.text-errorText {
-  --tw-text-opacity: 1;
-  color: rgb(208 2 2 / var(--tw-text-opacity));
 }
 
 .text-gray-700 {
@@ -2652,11 +2616,6 @@ video {
   background-color: rgb(30 106 225 / var(--tw-bg-opacity));
 }
 
-.hover\:bg-red-700:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(185 28 28 / var(--tw-bg-opacity));
-}
-
 .hover\:bg-submitBgHvr:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(243 193 76 / var(--tw-bg-opacity));
@@ -2710,20 +2669,12 @@ video {
     display: flex;
   }
 
-  .xxxs\:basis-\[10\%\] {
-    flex-basis: 10%;
-  }
-
   .xxxs\:basis-\[30\%\] {
     flex-basis: 30%;
   }
 
   .xxxs\:basis-\[70\%\] {
     flex-basis: 70%;
-  }
-
-  .xxxs\:basis-\[90\%\] {
-    flex-basis: 90%;
   }
 }
 

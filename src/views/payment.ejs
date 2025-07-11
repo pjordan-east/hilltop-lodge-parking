@@ -191,8 +191,15 @@
               const stripe = Stripe("<%= publishableKey %>");
               const checkoutButton = document.getElementById("checkout-button");
 
-              checkoutButton.addEventListener("click", () => {
-                document.getElementById("loading").style.display = "block";
+              checkoutButton.addEventListener("click", function () {
+                if (this.classList.contains("loading")) return;
+
+                this.classList.add("loading");
+
+                const spinner = document.createElement("span");
+                spinner.className =
+                  "ml-2 inline-block w-4 h-4 border-2 border-[#244034] border-t-transparent rounded-full animate-spin";
+                this.appendChild(spinner);
 
                 stripe
                   .redirectToCheckout({
@@ -201,7 +208,8 @@
                   .then(function (result) {
                     if (result.error) {
                       alert(result.error.message);
-                      document.getElementById("loading").style.display = "none";
+                      this.classList.remove("loading"); // optional cleanup
+                      // Also remove the spinner if needed
                     }
                   });
               });

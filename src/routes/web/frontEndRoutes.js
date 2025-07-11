@@ -45,8 +45,15 @@ const setCookie = (res, name, value) => {
   });
 };
 
-const defaultStylesheets = ["/css/tailwind.css", "/css/global.css"];
-const homepageStylesheets = [...defaultStylesheets, "/css/airbnb.css"];
+const isProduction = process.env.NODE_ENV === "production";
+
+const defaultStylesheets = isProduction
+  ? ["/css/tailwind.css", "/css/global.min.css"]
+  : ["/css/tailwind.css", "/css/global.css"];
+
+const homepageStylesheets = isProduction
+  ? [...defaultStylesheets, "/css/airbnb.css"]
+  : [...defaultStylesheets, "/css/airbnb.min.css"];
 
 const timeOptionVars = (selected = {}) => ({
   arrHourOptions: getHourOptions(selected.arrHour),
