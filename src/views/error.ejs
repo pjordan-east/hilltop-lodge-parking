@@ -1,0 +1,36 @@
+<% title = "Error" %>
+
+<div class="relative">
+  <div
+    class="absolute inset-0 h-[700px] bg-custom-fade pointer-events-none"
+  ></div>
+
+  <section
+    class="relative z-10 min-h-[80vh] flex items-center justify-center p-8 xs:px-12"
+  >
+    <div class="w-full max-w-md bg-white rounded-xl shadow-md mb-44">
+      <div
+        class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
+      >
+        Error
+      </div>
+      <div class="bg-white p-6">
+        <h1 class="font-body hidden lg:flex text-2xl font-semibold mb-8">
+          Oops! Something went wrong.
+        </h1>
+        <p class="font-body text-base text-progressPara mb-8">
+          We're sorry. Our system has had a funny moment. Our engineers have
+          been automatically informed and will already be looking into it.
+        </p>
+        <p class="font-body text-base text-progressPara mb-8">
+          You might find that simply reloading this page in your browser will
+          fix it.
+        </p>
+
+        <% if (errorMessage) { %>
+        <div class="mb-4 text-red-600 text-base"><%= errorMessage %></div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</div>

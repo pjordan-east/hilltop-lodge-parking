@@ -3,14 +3,25 @@ import { sendGeneralEmail } from "../services/emailService.js";
 const errorHandling = (err, req, res, next) => {
   console.error(err.stack);
 
-  res.status(500).json({
-    status: 500,
-    message: "Something went wrong",
-    error: err.message,
-  });
+  const isProd = process.env.NODE_ENV === "production";
 
-  // Only send alert if running in production
-  if (process.env.NODE_ENV === "production") {
+  if (req.accepts("html")) {
+    res.status(500).render("error", {
+      errorMessage: isProd ? null : err.message,
+      stylesheets: ["/css/tailwind.css", "/css/global.css"],
+      title: "Something went wrong",
+    });
+  } else if (req.accepts("json")) {
+    res.status(500).json({
+      status: 500,
+      message: "Something went wrong",
+      error: err.message,
+    });
+  } else {
+    res.status(500).type("txt").send("Internal Server Error");
+  }
+
+  if (isProd) {
     const errorDetails = `
       <p><strong>500 Error occurred</strong></p>
       <p><strong>URL:</strong> ${req.originalUrl}</p>
