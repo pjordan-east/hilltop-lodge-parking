@@ -10,3 +10,4 @@ npm-debug.log
 
 # Build artifacts (optional if generated locally)
 src/public/css/output.css
+src/public/css/tailwind.css
