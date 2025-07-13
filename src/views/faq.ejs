@@ -428,48 +428,4 @@
   </div>
 </section>
 
-<section
-  class="relative z-10 bg-white rounded-t-4xl mt-[-3rem] px-8 xs:px-12 lg:px-24 pt-16 lg:pt-20 pb-28 text-center"
->
-  <div class="max-w-[1280px] mx-auto">
-    <div class="flex flex-col items-center gap-4">
-      <!-- Icons -->
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-0 lg:gap-9">
-        <!-- Top Row: Credit Cards -->
-        <div class="flex flex-wrap justify-center gap-6 lg:gap-9">
-          <img
-            src="/img/home/visa.svg"
-            alt="Visa"
-            class="h-16 sm:h-20 w-auto"
-          />
-          <img
-            src="/img/home/mastercard.svg"
-            alt="Mastercard"
-            class="h-16 sm:h-20 w-auto"
-          />
-          <img
-            src="/img/home/amex.svg"
-            alt="American Express"
-            class="h-16 sm:h-20 w-auto"
-          />
-        </div>
-        <!-- Bottom Row: Stripe (only moves to new line on mobile) -->
-        <div class="w-full flex justify-center lg:w-auto">
-          <img
-            src="/img/home/stripe.svg"
-            alt="Stripe"
-            class="h-16 sm:h-20 w-auto mt-4 lg:mt-0"
-          />
-        </div>
-      </div>
-
-      <!-- Reassurance Text -->
-      <p class="text-base text-btxt max-w-xl px-8 sm:px-24 lg:px-12">
-        All payments are processed through Stripe, one of the world’s most
-        trusted and secure payment platforms. Your card details are encrypted to
-        the highest industry standards, and you're fully covered by our flexible
-        refund policy.
-      </p>
-    </div>
-  </div>
-</section>
+<%- include('partials/payment-options', { bgColor: '#FFFFFF' }) %>
