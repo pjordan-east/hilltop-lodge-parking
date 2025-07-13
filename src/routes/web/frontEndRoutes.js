@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import { parseISO, isAfter } from "date-fns";
 
 import requireLogin from "../../middleware/requireLogin.js";
+import validateContactUsForm from "../../middleware/contactUsFormValidator.js";
 import validateGetQuote from "../../middleware/getQuoteInputValidator.js";
 import validatePersonalDetails from "../../middleware/personalDetailsInputValidator.js";
 import validateTravelDetails from "../../middleware/travelDetailsInputValidator.js";
@@ -28,6 +29,7 @@ import {
 import { isEmpty } from "../../utils/dataUtils.js";
 import { formatDates } from "../../utils/formatDates.js";
 import { formatTimes } from "../../utils/formatTimes.js";
+import { sendGeneralEmail } from "../../services/emailService.js";
 import { ensureBookingFinalised } from "../../utils/bookingUtils.js";
 import { getHourOptions, getMinuteOptions } from "../../utils/timeOptions.js";
 
@@ -72,9 +74,9 @@ router.get("/", (req, res) => {
   });
 });
 
-// GET /faq
-router.get("/faq", (req, res) => {
-  res.render("faq", {
+// GET /about-us
+router.get("/about-us", (req, res) => {
+  res.render("about-us", {
     formData: {},
     validationErrors: {},
     stylesheets: homepageStylesheets,
@@ -92,17 +94,7 @@ router.get("/how-it-works", (req, res) => {
   });
 });
 
-// GET /about-us
-router.get("/about-us", (req, res) => {
-  res.render("about-us", {
-    formData: {},
-    validationErrors: {},
-    stylesheets: homepageStylesheets,
-    ...timeOptionVars(),
-  });
-});
-
-// GET /about-us
+// GET /directions
 router.get("/directions", (req, res) => {
   res.render("directions", {
     formData: {},
@@ -110,6 +102,83 @@ router.get("/directions", (req, res) => {
     stylesheets: homepageStylesheets,
     ...timeOptionVars(),
   });
+});
+
+// GET /faq
+router.get("/faq", (req, res) => {
+  res.render("faq", {
+    formData: {},
+    validationErrors: {},
+    stylesheets: homepageStylesheets,
+    ...timeOptionVars(),
+  });
+});
+
+// GET /contact-us
+router.get("/contact-us", (req, res) => {
+  res.render("contact-us", {
+    formData: {},
+    validationErrors: {},
+    stylesheets: homepageStylesheets,
+    successMessage: null,
+    ...timeOptionVars(),
+  });
+});
+
+// GET /sitemap
+router.get("/sitemap", (req, res) => {
+  res.render("sitemap", {
+    formData: {},
+    validationErrors: {},
+    stylesheets: homepageStylesheets,
+    ...timeOptionVars(),
+  });
+});
+
+// POST /contact-us
+router.post("/contact-us", validateContactUsForm, async (req, res) => {
+  const formData = req.body;
+
+  if (req.validationErrors) {
+    return res.render("contact-us", {
+      formData,
+      validationErrors: req.validationErrors,
+      successMessage: null,
+      stylesheets: homepageStylesheets,
+    });
+  }
+
+  try {
+    await sendGeneralEmail(
+      "phil@hilltoplodgeparking.com",
+      `Contact Form: ${formData.subject}`,
+      `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${formData.name}</p>
+        <p><strong>Email:</strong> ${formData.email}</p>
+        <p><strong>Subject:</strong> ${formData.subject}</p>
+        <p><strong>Message:</strong><br>${formData.message.replace(/\n/g, "<br>")}</p>
+      `,
+    );
+
+    res.render("contact-us", {
+      formData: {},
+      successMessage: "Thank you for contacting us. We'll be in touch shortly.",
+      validationErrors: {},
+      ...timeOptionVars(),
+      stylesheets: homepageStylesheets,
+    });
+  } catch (err) {
+    console.error("Error sending contact email:", err);
+    res.render("contact-us", {
+      formData,
+      errorMessage: "Something went wrong. Please try again later.",
+      validationErrors: {},
+      ...timeOptionVars(),
+      successMessage: null,
+      stylesheets: homepageStylesheets,
+    });
+  }
 });
 
 // POST /booking/result

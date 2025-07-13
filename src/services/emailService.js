@@ -984,6 +984,11 @@ export const sendZeroResultsEmail = async ({
 };
 
 export const sendGeneralEmail = async (to, subject, html) => {
+  console.log("sendGeneralEmail...");
+  console.log("to: ", to);
+  console.log("subject: ", subject);
+  console.log("html: ", html);
+
   const mailOptions = {
     from: process.env.EMAIL_FROM,
     to,

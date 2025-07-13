@@ -95,13 +95,18 @@ document.addEventListener("DOMContentLoaded", () => {
     button.disabled = true;
   }
 
-  // Attach only to forms, not to toggle or navigation buttons
+  // Attach to all forms
   document.querySelectorAll("form").forEach((form) => {
     form.addEventListener("submit", (event) => {
       const button = event.submitter;
-      if (button && button.tagName === "BUTTON" && form.contains(button)) {
-        addSpinnerToButton(button);
-      }
+
+      // Defer to the next tick so validation handlers run first
+      requestAnimationFrame(() => {
+        const isValid = !form.querySelector(".border-errorBorder");
+        if (isValid && button && button.tagName === "BUTTON") {
+          addSpinnerToButton(button);
+        }
+      });
     });
   });
 
@@ -210,6 +215,94 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // === Contact Form Validation ===
+  const contactForm = document.getElementById("contactForm");
+
+  if (contactForm) {
+    console.log("✅ contactForm script attached");
+
+    contactForm.addEventListener("submit", function (e) {
+      console.log("🚀 Form submitted");
+
+      let hasError = false;
+      let firstErrorId = null;
+
+      const requiredFields = ["name", "email", "subject", "message"];
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      // === Reset all error states
+      requiredFields.forEach((id) => {
+        const input = document.getElementById(id);
+        const label = document.querySelector(`label[for="${id}"]`);
+        const msg = document.getElementById(`${id}Msg`);
+
+        console.log(`🔄 Resetting field: ${id}`);
+
+        input?.classList.remove("border-errorBorder");
+        input?.classList.add("border-inputBorder");
+        label?.classList.remove("text-errorText");
+
+        if (msg) {
+          msg.remove();
+        }
+      });
+
+      // === Validate each field
+      requiredFields.forEach((id) => {
+        const input = document.getElementById(id);
+        const label = document.querySelector(`label[for="${id}"]`);
+        const value = input?.value.trim() || "";
+        let errorMessage = "";
+
+        if (!value) {
+          errorMessage = `Please enter your ${label.textContent.replace("*", "").trim().toLowerCase()}`;
+        } else if (id === "email" && !emailPattern.test(value)) {
+          errorMessage = "Please enter a valid email address";
+        } else if (id === "message" && value.length < 10) {
+          errorMessage = "Message must be at least 10 characters";
+        }
+
+        if (errorMessage) {
+          console.log(`❌ Validation failed on: ${id}`);
+          hasError = true;
+          if (!firstErrorId) firstErrorId = id;
+
+          input?.classList.remove("border-inputBorder");
+          input?.classList.add("border-errorBorder");
+          label?.classList.add("text-errorText");
+
+          const error = document.createElement("div");
+          error.id = `${id}Msg`;
+          error.className =
+            "w-full md:ml-[40%] lg:ml-0 text-sm text-errorText mt-1";
+          error.textContent = errorMessage;
+
+          const container = input.closest(".form-row");
+          container?.appendChild(error);
+        } else {
+          console.log(`✅ Passed validation: ${id}`);
+        }
+      });
+
+      if (hasError) {
+        console.log("🛑 Preventing form submission");
+        e.preventDefault();
+        document
+          .querySelectorAll("button .spinner")
+          .forEach((spinner) => spinner.remove());
+
+        const firstCont = document.getElementById(firstErrorId);
+        if (firstCont) {
+          const offset =
+            firstCont.getBoundingClientRect().top + window.scrollY - 100;
+          window.scrollTo({ top: offset, behavior: "smooth" });
+        }
+      } else {
+        console.log("✅ No validation errors — form will submit");
+      }
+    });
+  }
+
   // === Quote Form Validation ===
   const quoteForm = document.getElementById("quoteForm");
 
@@ -219,38 +312,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const resetField = (id) => {
         const input = document.getElementById(id);
-        const label = document.querySelector(`label[for="${id}"]`);
         input?.classList.remove("border-errorBorder");
         input?.classList.add("border-inputBorder");
-        label?.classList.remove("text-errorText");
 
-        // Remove sibling errors for inputs
-        const nextEl = input?.nextElementSibling;
-        if (nextEl?.classList.contains("input-error")) {
-          nextEl.remove();
-        }
+        const errorMsg = document.getElementById(`${id}Msg`);
+        if (errorMsg) errorMsg.remove();
       };
 
       const showFieldError = (id, message) => {
         const input = document.getElementById(id);
-        const label = document.querySelector(`label[for="${id}"]`);
         input.classList.remove("border-inputBorder");
         input.classList.add("border-errorBorder");
-        label?.classList.add("text-errorText");
 
         const errorEl = document.createElement("div");
-        errorEl.className = "input-error text-sm text-errorText mt-1";
+        errorEl.id = `${id}Msg`;
+        errorEl.className = "input-error text-sm text-red-600 mt-1";
         errorEl.textContent = message;
-        input.insertAdjacentElement("afterend", errorEl);
+
+        const wrapper = input.closest(".form-row");
+        wrapper?.appendChild(errorEl);
       };
 
-      // Hide any back-end error messages
-      ["arrDateMsg", "arrTimeMsg", "retDateMsg", "retTimeMsg"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add("hidden");
-      });
-
-      // Reset everything
+      // Reset fields
       [
         "arrDate",
         "arrHour",
@@ -260,21 +343,21 @@ document.addEventListener("DOMContentLoaded", () => {
         "retMinute",
       ].forEach(resetField);
 
-      // Remove block errors
+      // Remove existing time-related error blocks
       document
         .querySelectorAll(
           "#arrTimeCont .input-error, #retTimeCont .input-error",
         )
         .forEach((el) => el.remove());
 
-      // Arrival Date
+      // === Arrival Date ===
       const arrDate = document.getElementById("arrDate");
       if (!arrDate.value.trim()) {
         hasError = true;
         showFieldError("arrDate", "Please enter your arrival date");
       }
 
-      // Arrival Time
+      // === Arrival Time ===
       const arrHour = document.getElementById("arrHour");
       const arrMinute = document.getElementById("arrMinute");
       const arrTimeCont = document.getElementById("arrTimeCont");
@@ -292,19 +375,19 @@ document.addEventListener("DOMContentLoaded", () => {
           );
 
         const error = document.createElement("div");
-        error.className = "input-error text-sm text-errorText mt-1";
+        error.className = "input-error text-sm text-red-600 mt-1";
         error.textContent = "Please select an arrival time";
         arrTimeCont.appendChild(error);
       }
 
-      // Return Date
+      // === Return Date ===
       const retDate = document.getElementById("retDate");
       if (!retDate.value.trim()) {
         hasError = true;
         showFieldError("retDate", "Please enter your return date");
       }
 
-      // Return Time
+      // === Return Time ===
       const retHour = document.getElementById("retHour");
       const retMinute = document.getElementById("retMinute");
       const retTimeCont = document.getElementById("retTimeCont");
@@ -322,21 +405,19 @@ document.addEventListener("DOMContentLoaded", () => {
           );
 
         const error = document.createElement("div");
-        error.className = "input-error text-sm text-errorText mt-1";
+        error.className = "input-error text-sm text-red-600 mt-1";
         error.textContent = "Please select a return time";
         retTimeCont.appendChild(error);
       }
 
+      // === Date logic ===
       if (arrDate.value && retDate.value) {
         const arr = new Date(arrDate.value);
         const ret = new Date(retDate.value);
-
-        // Set both dates to midnight for a clean date-only comparison
         arr.setHours(0, 0, 0, 0);
         ret.setHours(0, 0, 0, 0);
 
         const diffInDays = (ret - arr) / (1000 * 60 * 60 * 24);
-
         if (diffInDays < 1) {
           hasError = true;
           showFieldError(
@@ -348,10 +429,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (hasError) {
         e.preventDefault();
-        document.querySelectorAll("button .spinner").forEach((spinner) => {
-          spinner.remove();
-        });
-        resizeQuoteEditForm();
+        document
+          .querySelectorAll("button .spinner")
+          .forEach((spinner) => spinner.remove());
+        if (typeof resizeQuoteEditForm === "function") resizeQuoteEditForm();
       }
     });
   }
@@ -491,6 +572,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // === Personal details Form Validation ===
   if (personalDetailsForm) {
     personalDetailsForm.addEventListener("submit", function (e) {
+      console.log("personalDetailsForm...");
+
       let hasError = false;
       let firstErrorId = null;
 

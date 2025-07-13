@@ -51,6 +51,7 @@ export default {
         inputTxt: "#8c8c8c",
         link: "#305961",
         linkHvr: "#1E6AE1",
+        linkHvrBdy: "#ff9900",
         linkHvrBtm: "#facc15",
         navBorder: "#305961",
         panelTtl: "#2171ca",
