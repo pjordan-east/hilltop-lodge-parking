@@ -11,3 +11,7 @@ npm-debug.log
 # Build artifacts (optional if generated locally)
 src/public/css/output.css
 src/public/css/tailwind.css
+src/public/css/airbnb.min.css
+src/public/css/global.min.css
+src/public/js/scripts.min.js
+src/public/js/main.min.js
