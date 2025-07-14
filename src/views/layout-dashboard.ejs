@@ -89,6 +89,11 @@
       </section>
     </div>
     <%- include('partials/footer') %>
-    <%- include('partials/footer-scripts') %>
+    <script src="/js/flatpickr.min.js" defer></script>
+    <% if (process.env.NODE_ENV === 'production') { %>
+    <script src="/js/scripts.min.js" defer></script>
+    <% } else { %>
+    <script src="/js/scripts.js" defer></script>
+    <% } %>
   </body>
 </html>

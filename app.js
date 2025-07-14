@@ -31,9 +31,12 @@ const { Pool } = pkg;
 
 const pgPool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  ssl:
+    process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: false }
+      : false,
 });
 
-// Middleware
 app.use(
   session({
     store: new PgSession({
@@ -44,8 +47,8 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-      secure: false,
+      maxAge: 1000 * 60 * 60 * 24 * 7,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
     },
   }),
