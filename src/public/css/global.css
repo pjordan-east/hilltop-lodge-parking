@@ -40,3 +40,10 @@ input.flatpickr-input {
   padding-right: 2.5rem !important;
   max-width: 100% !important;
 }
+
+.top-minus-6 {
+  top: -6px;
+}
+.top-minus-8 {
+  top: -8px;
+}

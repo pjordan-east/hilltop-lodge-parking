@@ -307,33 +307,111 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteForm = document.getElementById("quoteForm");
 
   if (quoteForm) {
+    const inputFields = [
+      { id: "arrDate", type: "input" },
+      { id: "retDate", type: "input" },
+      { id: "arrHour", type: "change" },
+      { id: "arrMinute", type: "change" },
+      { id: "retHour", type: "change" },
+      { id: "retMinute", type: "change" },
+    ];
+
+    const resetField = (id) => {
+      const input = document.getElementById(id);
+      if (!input) return;
+
+      input.classList.remove("border-errorBorder");
+      input.classList.add("border-inputBorderGform");
+
+      const errorMsg = document.getElementById(`${id}Msg`);
+      if (errorMsg) errorMsg.remove();
+
+      const cont = input.closest(".form-row");
+      const next = cont?.nextElementSibling;
+      if (next && next.classList.contains("custom-error-box")) {
+        next.remove();
+      }
+
+      const label = document.querySelector(`label[for="${id}"]`);
+      if (label) {
+        label.classList.remove("text-errorText");
+      }
+    };
+
+    // === Real-time field cleanup ===
+    inputFields.forEach(({ id, type }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      el.addEventListener(type, () => {
+        const val = el.value.trim();
+        if (!val) return;
+
+        if (id === "arrHour" || id === "arrMinute") {
+          const hour = document.getElementById("arrHour")?.value.trim();
+          const minute = document.getElementById("arrMinute")?.value.trim();
+          if (hour && minute) {
+            resetField("arrHour");
+            resetField("arrMinute");
+          }
+        } else if (id === "retHour" || id === "retMinute") {
+          const hour = document.getElementById("retHour")?.value.trim();
+          const minute = document.getElementById("retMinute")?.value.trim();
+          if (hour && minute) {
+            resetField("retHour");
+            resetField("retMinute");
+          }
+        } else {
+          resetField(id);
+        }
+      });
+    });
+
     quoteForm.addEventListener("submit", function (e) {
       let hasError = false;
 
-      const resetField = (id) => {
-        const input = document.getElementById(id);
-        input?.classList.remove("border-errorBorder");
-        input?.classList.add("border-inputBorder");
+      const showFieldError = (ids, message) => {
+        const idList = Array.isArray(ids) ? ids : [ids];
 
-        const errorMsg = document.getElementById(`${id}Msg`);
-        if (errorMsg) errorMsg.remove();
+        idList.forEach((id) => {
+          const input = document.getElementById(id);
+          const label = document.querySelector(`label[for="${id}"]`);
+
+          if (input) {
+            input.classList.remove("border-inputBorderGform");
+            input.classList.add("border", "border-errorBorder");
+          }
+
+          if (label) {
+            label.classList.add("text-errorText");
+          }
+
+          if (id === idList[0]) {
+            const cont = input?.closest(".form-row");
+            if (!cont) return;
+
+            const existing = cont.nextElementSibling;
+            if (existing && existing.classList.contains("custom-error-box")) {
+              existing.remove();
+            }
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "custom-error-box mt-[10px] relative z-10";
+            wrapper.innerHTML = `
+            <div class="absolute top-minus-6 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-white z-10"></div>
+            <div class="absolute top-minus-8 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-300 z-9"></div>
+            <div class="bg-white border border-gray-300 rounded-md shadow-md px-3 py-2 text-sm flex items-start">
+              <span class="mr-[6px] pt-[4px] text-red-700 text-[12px] leading-none">
+                <i class="fas fa-times-circle align-top"></i>
+              </span>
+              <span class="font-body text-[#6c6c6c]">${message}</span>
+            </div>`;
+            cont.insertAdjacentElement("afterend", wrapper);
+          }
+        });
       };
 
-      const showFieldError = (id, message) => {
-        const input = document.getElementById(id);
-        input.classList.remove("border-inputBorder");
-        input.classList.add("border-errorBorder");
-
-        const errorEl = document.createElement("div");
-        errorEl.id = `${id}Msg`;
-        errorEl.className = "input-error text-sm text-red-600 mt-1";
-        errorEl.textContent = message;
-
-        const wrapper = input.closest(".form-row");
-        wrapper?.appendChild(errorEl);
-      };
-
-      // Reset fields
+      // === Reset all fields
       [
         "arrDate",
         "arrHour",
@@ -343,74 +421,40 @@ document.addEventListener("DOMContentLoaded", () => {
         "retMinute",
       ].forEach(resetField);
 
-      // Remove existing time-related error blocks
-      document
-        .querySelectorAll(
-          "#arrTimeCont .input-error, #retTimeCont .input-error",
-        )
-        .forEach((el) => el.remove());
-
-      // === Arrival Date ===
+      // === Arrival Date
       const arrDate = document.getElementById("arrDate");
       if (!arrDate.value.trim()) {
         hasError = true;
         showFieldError("arrDate", "Please enter your arrival date");
       }
 
-      // === Arrival Time ===
+      // === Arrival Time
       const arrHour = document.getElementById("arrHour");
       const arrMinute = document.getElementById("arrMinute");
-      const arrTimeCont = document.getElementById("arrTimeCont");
-
-      const arrHourEmpty = !arrHour.value.trim();
-      const arrMinuteEmpty = !arrMinute.value.trim();
-      if (arrHourEmpty || arrMinuteEmpty) {
+      if (!arrHour.value.trim() || !arrMinute.value.trim()) {
         hasError = true;
-        if (arrHourEmpty)
-          arrHour.classList.replace("border-inputBorder", "border-errorBorder");
-        if (arrMinuteEmpty)
-          arrMinute.classList.replace(
-            "border-inputBorder",
-            "border-errorBorder",
-          );
-
-        const error = document.createElement("div");
-        error.className = "input-error text-sm text-red-600 mt-1";
-        error.textContent = "Please select an arrival time";
-        arrTimeCont.appendChild(error);
+        showFieldError(
+          ["arrHour", "arrMinute"],
+          "Please select an arrival time",
+        );
       }
 
-      // === Return Date ===
+      // === Return Date
       const retDate = document.getElementById("retDate");
       if (!retDate.value.trim()) {
         hasError = true;
         showFieldError("retDate", "Please enter your return date");
       }
 
-      // === Return Time ===
+      // === Return Time
       const retHour = document.getElementById("retHour");
       const retMinute = document.getElementById("retMinute");
-      const retTimeCont = document.getElementById("retTimeCont");
-
-      const retHourEmpty = !retHour.value.trim();
-      const retMinuteEmpty = !retMinute.value.trim();
-      if (retHourEmpty || retMinuteEmpty) {
+      if (!retHour.value.trim() || !retMinute.value.trim()) {
         hasError = true;
-        if (retHourEmpty)
-          retHour.classList.replace("border-inputBorder", "border-errorBorder");
-        if (retMinuteEmpty)
-          retMinute.classList.replace(
-            "border-inputBorder",
-            "border-errorBorder",
-          );
-
-        const error = document.createElement("div");
-        error.className = "input-error text-sm text-red-600 mt-1";
-        error.textContent = "Please select a return time";
-        retTimeCont.appendChild(error);
+        showFieldError(["retHour", "retMinute"], "Please select a return time");
       }
 
-      // === Date logic ===
+      // === Date logic check
       if (arrDate.value && retDate.value) {
         const arr = new Date(arrDate.value);
         const ret = new Date(retDate.value);
@@ -437,21 +481,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (quoteEditForm) {
-    let resizeTimeout;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        if (isOpen) {
-          resizeQuoteEditForm();
-        }
-      }, 100);
-    });
-  }
-
+  // === Details Form Validation ===
   const detailsForm = document.getElementById("detailsForm");
 
-  // === Details Form Validation ===
   if (detailsForm) {
     detailsForm.addEventListener("submit", function (e) {
       let hasError = false;
@@ -567,69 +599,107 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // === Personal Details Form Validation ===
   const personalDetailsForm = document.getElementById("personalDetailsForm");
 
-  // === Personal details Form Validation ===
   if (personalDetailsForm) {
-    personalDetailsForm.addEventListener("submit", function (e) {
-      console.log("personalDetailsForm...");
+    const requiredFields = [
+      "title",
+      "firstName",
+      "lastName",
+      "email",
+      "telephone",
+      "addrLine1",
+      "townCity",
+      "region",
+      "postcode",
+    ];
 
+    const resetField = (id) => {
+      const input = document.getElementById(id);
+      const label = document.querySelector(`label[for="${id}"]`);
+      const cont = document.getElementById(`${id}Cont`);
+
+      input?.classList.remove("border-errorBorder");
+      input?.classList.add("border-inputBorder");
+      label?.classList.remove("text-errorText");
+
+      const nextEl = cont?.nextElementSibling;
+      if (nextEl && nextEl.classList.contains("custom-error-box")) {
+        nextEl.remove();
+      }
+    };
+
+    const showFieldError = (id, message) => {
+      const input = document.getElementById(id);
+      const label = document.querySelector(`label[for="${id}"]`);
+      const cont = document.getElementById(`${id}Cont`);
+
+      if (!input || !cont) return;
+
+      input.classList.remove("border-inputBorder");
+      input.classList.add("border-errorBorder");
+      label?.classList.add("text-errorText");
+
+      // Remove existing error box
+      const existing = cont.nextElementSibling;
+      if (existing && existing.classList.contains("custom-error-box")) {
+        existing.remove();
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "custom-error-box mt-3 relative inline-block";
+
+      const triangleWhite = document.createElement("div");
+      triangleWhite.className =
+        "absolute top-minus-6 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-white z-10";
+
+      const triangleBorder = document.createElement("div");
+      triangleBorder.className =
+        "absolute top-minus-8 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-300 z-9";
+
+      const box = document.createElement("div");
+      box.className =
+        "inline-flex bg-white border border-gray-300 rounded-md shadow-md px-3 py-2 text-sm items-start";
+
+      const icon = document.createElement("span");
+      icon.className =
+        "mr-[6px] pt-[4px] text-red-700 text-[12px] leading-none";
+      icon.innerHTML = '<i class="fas fa-times-circle align-top"></i>';
+
+      const msg = document.createElement("span");
+      msg.className = "font-body";
+      msg.style.color = "#6c6c6c";
+      msg.innerText = message;
+
+      box.appendChild(icon);
+      box.appendChild(msg);
+
+      wrapper.appendChild(triangleWhite);
+      wrapper.appendChild(triangleBorder);
+      wrapper.appendChild(box);
+
+      cont.insertAdjacentElement("afterend", wrapper);
+    };
+
+    // === Real-time field cleanup ===
+    requiredFields.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const eventType = el.tagName === "SELECT" ? "change" : "input";
+
+      el.addEventListener(eventType, () => {
+        if (el.value.trim()) {
+          resetField(id);
+        }
+      });
+    });
+
+    // === Submit handler ===
+    personalDetailsForm.addEventListener("submit", function (e) {
       let hasError = false;
       let firstErrorId = null;
-
-      const requiredFields = [
-        "title",
-        "firstName",
-        "lastName",
-        "email",
-        "telephone",
-        "addrLine1",
-        "townCity",
-        "region",
-        "postcode",
-      ];
-
-      const resetField = (id) => {
-        const input = document.getElementById(id);
-        const label = document.querySelector(`label[for="${id}"]`);
-        input?.classList.remove("border-errorBorder");
-        input?.classList.add("border-inputBorder");
-        label?.classList.remove("text-errorText");
-
-        const cont = document.getElementById(`${id}Cont`);
-        const nextEl = cont?.nextElementSibling;
-
-        if (nextEl && nextEl.classList.contains("error-wrapper")) {
-          nextEl.remove();
-        }
-      };
-
-      const showFieldError = (id, message) => {
-        const input = document.getElementById(id);
-        const label = document.querySelector(`label[for="${id}"]`);
-        const cont = document.getElementById(`${id}Cont`);
-
-        input?.classList.remove("border-inputBorder");
-        input?.classList.add("border-errorBorder");
-        label?.classList.add("text-errorText");
-
-        const wrapper = document.createElement("div");
-        wrapper.className =
-          "error-wrapper flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mt-1";
-
-        const spacer = document.createElement("div");
-        spacer.className = "hidden md:flex md:w-2/5 lg:w-full";
-
-        const messageBox = document.createElement("div");
-        messageBox.className =
-          "w-full md:w-3/5 lg:w-full text-sm text-errorText";
-        messageBox.textContent = message;
-
-        wrapper.appendChild(spacer);
-        wrapper.appendChild(messageBox);
-
-        cont?.insertAdjacentElement("afterend", wrapper);
-      };
 
       // Hide any back-end error messages
       [
@@ -666,6 +736,144 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (hasError) {
         e.preventDefault();
+
+        document.querySelectorAll("button .spinner").forEach((spinner) => {
+          spinner.remove();
+        });
+
+        const firstCont = document.getElementById(`${firstErrorId}Cont`);
+        if (firstCont) {
+          const rect = firstCont.getBoundingClientRect();
+          const offset = window.scrollY + rect.top - 100;
+          window.scrollTo({ top: offset, behavior: "smooth" });
+        }
+      }
+    });
+  }
+
+  // === Travel Details Form Validation ===
+  const travelDetailsForm = document.getElementById("travelDetailsForm");
+
+  if (travelDetailsForm) {
+    const requiredFields = [
+      "vRegistration",
+      "vManufacturer",
+      "vModel",
+      "vColor",
+    ];
+
+    // === Reset error styles and remove custom error box ===
+    const resetField = (id) => {
+      const input = document.getElementById(id);
+      const label = document.querySelector(`label[for="${id}"]`);
+      const cont = document.getElementById(`${id}Cont`);
+
+      input?.classList.remove("border-errorBorder");
+      input?.classList.add("border-inputBorder");
+      label?.classList.remove("text-errorText");
+
+      const nextEl = cont?.nextElementSibling;
+      if (nextEl && nextEl.classList.contains("custom-error-box")) {
+        nextEl.remove();
+      }
+    };
+
+    // === Create and display custom error box ===
+    const showFieldError = (id, message) => {
+      const input = document.getElementById(id);
+      const label = document.querySelector(`label[for="${id}"]`);
+      const cont = document.getElementById(`${id}Cont`);
+
+      if (!input || !cont) return;
+
+      input.classList.remove("border-inputBorder");
+      input.classList.add("border-errorBorder");
+      label?.classList.add("text-errorText");
+
+      const existing = cont.nextElementSibling;
+      if (existing && existing.classList.contains("custom-error-box")) {
+        existing.remove();
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "custom-error-box mt-3 relative inline-block";
+
+      const triangleWhite = document.createElement("div");
+      triangleWhite.className =
+        "absolute top-minus-6 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-white z-10";
+
+      const triangleBorder = document.createElement("div");
+      triangleBorder.className =
+        "absolute top-minus-8 left-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-gray-300 z-9";
+
+      const box = document.createElement("div");
+      box.className =
+        "inline-flex bg-white border border-gray-300 rounded-md shadow-md px-3 py-2 text-sm items-start";
+
+      const icon = document.createElement("span");
+      icon.className =
+        "mr-[6px] pt-[4px] text-red-700 text-[12px] leading-none";
+      icon.innerHTML = '<i class="fas fa-times-circle align-top"></i>';
+
+      const msg = document.createElement("span");
+      msg.className = "font-body";
+      msg.style.color = "#6c6c6c";
+      msg.innerText = message;
+
+      box.appendChild(icon);
+      box.appendChild(msg);
+      wrapper.appendChild(triangleWhite);
+      wrapper.appendChild(triangleBorder);
+      wrapper.appendChild(box);
+
+      cont.insertAdjacentElement("afterend", wrapper);
+    };
+
+    // === Live validation cleanup ===
+    requiredFields.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      el.addEventListener("input", () => {
+        if (el.value.trim()) resetField(id);
+      });
+    });
+
+    travelDetailsForm.addEventListener("submit", function (e) {
+      let hasError = false;
+      let firstErrorId = null;
+
+      // Hide back-end errors
+      [
+        "vRegistrationMsg",
+        "vManufacturereMsg",
+        "vModelMsg",
+        "vColorMsg",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+
+      // Reset field styles and errors
+      requiredFields.forEach(resetField);
+
+      // Validate required fields
+      requiredFields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) {
+          hasError = true;
+          if (!firstErrorId) firstErrorId = id;
+
+          const label = document.querySelector(`label[for="${id}"]`);
+          const fieldName =
+            label?.textContent?.replace("*", "").trim() || "This field";
+
+          showFieldError(id, `Please enter your ${fieldName.toLowerCase()}`);
+        }
+      });
+
+      if (hasError) {
+        e.preventDefault();
         document.querySelectorAll("button .spinner").forEach((spinner) => {
           spinner.remove();
         });
@@ -679,20 +887,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const travelDetailsForm = document.getElementById("travelDetailsForm");
+  // === Create Account Form Validation ===
+  const createAccountForm = document.getElementById("createAccountForm");
 
-  // === Details Form Validation ===
-  if (travelDetailsForm) {
-    travelDetailsForm.addEventListener("submit", function (e) {
+  if (createAccountForm) {
+    createAccountForm.addEventListener("submit", function (e) {
       let hasError = false;
       let firstErrorId = null;
 
-      const requiredFields = [
-        "vRegistration",
-        "vManufacturer",
-        "vModel",
-        "vColor",
-      ];
+      const requiredFields = ["password", "confirmPassword"];
+      const passwordInput = document.getElementById("password");
+      const confirmPasswordInput = document.getElementById("confirmPassword");
 
       const resetField = (id) => {
         const input = document.getElementById(id);
@@ -703,7 +908,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const cont = document.getElementById(`${id}Cont`);
         const nextEl = cont?.nextElementSibling;
-
         if (nextEl && nextEl.classList.contains("error-wrapper")) {
           nextEl.remove();
         }
@@ -737,12 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       // Hide any back-end error messages
-      [
-        "vRegistrationMsg",
-        "vManufacturereMsg",
-        "vModelMsg",
-        "vColorMsg",
-      ].forEach((id) => {
+      ["passwordMsg", "confirmPasswordMsg"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       });
@@ -764,179 +963,92 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
+      // === Additional password validation ===
+      const passwordVal = passwordInput?.value || "";
+      const confirmPasswordVal = confirmPasswordInput?.value || "";
+
+      const pwPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+      if (passwordVal && !pwPattern.test(passwordVal)) {
+        hasError = true;
+        showFieldError(
+          "password",
+          "Password must be at least 8 characters long and include 1 number and 1 uppercase letter.",
+        );
+      }
+
+      if (
+        passwordVal &&
+        confirmPasswordVal &&
+        passwordVal !== confirmPasswordVal
+      ) {
+        hasError = true;
+        showFieldError("confirmPassword", "Passwords do not match.");
+      }
+
       if (hasError) {
         e.preventDefault();
         document.querySelectorAll("button .spinner").forEach((spinner) => {
           spinner.remove();
         });
-        const firstCont = document.getElementById(`${firstErrorId}Cont`);
-        if (firstCont) {
-          const rect = firstCont.getBoundingClientRect();
-          const offset = window.scrollY + rect.top - 100;
-          window.scrollTo({ top: offset, behavior: "smooth" });
+      }
+    });
+  }
+
+  // === FAQ Accordion ===
+  document.addEventListener("DOMContentLoaded", function () {
+    const faqItems = document.querySelectorAll("#faqContainer .faq-item");
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-question");
+      const answer = item.querySelector(".faq-answer");
+      const icon = button.querySelector("span:last-child");
+      const title = button.querySelector(".faq-title");
+
+      button.addEventListener("click", () => {
+        const isOpen =
+          answer.style.maxHeight && answer.style.maxHeight !== "0px";
+
+        if (isOpen) {
+          answer.style.maxHeight = "0px";
+          icon.textContent = "+";
+          title.classList.remove("font-semibold");
+          title.classList.add("font-normal");
+        } else {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          icon.textContent = "–";
+          title.classList.remove("font-normal");
+          title.classList.add("font-semibold");
         }
+      });
+    });
+  });
+
+  const toggleBtn = document.getElementById("toggleDetailsBtn");
+  const chevronIcon = document.getElementById("chevronIcon");
+  const detailsSection = document.getElementById("quoteDetails");
+
+  if (toggleBtn && chevronIcon && detailsSection) {
+    let isOpen = false;
+
+    toggleBtn.addEventListener("click", () => {
+      isOpen = !isOpen;
+
+      toggleBtn.setAttribute("aria-expanded", isOpen);
+
+      if (isOpen) {
+        detailsSection.style.maxHeight = detailsSection.scrollHeight + "px";
+        chevronIcon.style.transform = "rotate(180deg)";
+      } else {
+        detailsSection.style.maxHeight = "0px";
+        chevronIcon.style.transform = "rotate(0deg)";
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (isOpen) {
+        detailsSection.style.maxHeight = detailsSection.scrollHeight + "px";
       }
     });
   }
 });
-
-const createAccountForm = document.getElementById("createAccountForm");
-
-if (createAccountForm) {
-  createAccountForm.addEventListener("submit", function (e) {
-    let hasError = false;
-    let firstErrorId = null;
-
-    const requiredFields = ["password", "confirmPassword"];
-    const passwordInput = document.getElementById("password");
-    const confirmPasswordInput = document.getElementById("confirmPassword");
-
-    const resetField = (id) => {
-      const input = document.getElementById(id);
-      const label = document.querySelector(`label[for="${id}"]`);
-      input?.classList.remove("border-errorBorder");
-      input?.classList.add("border-inputBorder");
-      label?.classList.remove("text-errorText");
-
-      const cont = document.getElementById(`${id}Cont`);
-      const nextEl = cont?.nextElementSibling;
-      if (nextEl && nextEl.classList.contains("error-wrapper")) {
-        nextEl.remove();
-      }
-    };
-
-    const showFieldError = (id, message) => {
-      const input = document.getElementById(id);
-      const label = document.querySelector(`label[for="${id}"]`);
-      const cont = document.getElementById(`${id}Cont`);
-
-      input?.classList.remove("border-inputBorder");
-      input?.classList.add("border-errorBorder");
-      label?.classList.add("text-errorText");
-
-      const wrapper = document.createElement("div");
-      wrapper.className =
-        "error-wrapper flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start mt-1";
-
-      const spacer = document.createElement("div");
-      spacer.className = "hidden md:flex md:w-2/5 lg:w-full";
-
-      const messageBox = document.createElement("div");
-      messageBox.className = "w-full md:w-3/5 lg:w-full text-sm text-errorText";
-      messageBox.textContent = message;
-
-      wrapper.appendChild(spacer);
-      wrapper.appendChild(messageBox);
-
-      cont?.insertAdjacentElement("afterend", wrapper);
-    };
-
-    // Hide any back-end error messages
-    ["passwordMsg", "confirmPasswordMsg"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("hidden");
-    });
-
-    // Reset all fields
-    requiredFields.forEach(resetField);
-
-    // Validate each required field
-    requiredFields.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && !el.value.trim()) {
-        hasError = true;
-        if (!firstErrorId) firstErrorId = id;
-
-        const label = document.querySelector(`label[for="${id}"]`);
-        const fieldName =
-          label?.textContent?.replace("*", "").trim() || "This field";
-        showFieldError(id, `Please enter your ${fieldName.toLowerCase()}`);
-      }
-    });
-
-    // === Additional password validation ===
-    const passwordVal = passwordInput?.value || "";
-    const confirmPasswordVal = confirmPasswordInput?.value || "";
-
-    const pwPattern = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
-
-    if (passwordVal && !pwPattern.test(passwordVal)) {
-      hasError = true;
-      showFieldError(
-        "password",
-        "Password must be at least 8 characters long and include 1 number and 1 uppercase letter.",
-      );
-    }
-
-    if (
-      passwordVal &&
-      confirmPasswordVal &&
-      passwordVal !== confirmPasswordVal
-    ) {
-      hasError = true;
-      showFieldError("confirmPassword", "Passwords do not match.");
-    }
-
-    if (hasError) {
-      e.preventDefault();
-      document.querySelectorAll("button .spinner").forEach((spinner) => {
-        spinner.remove();
-      });
-    }
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const faqItems = document.querySelectorAll("#faqContainer .faq-item");
-
-  faqItems.forEach((item) => {
-    const button = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-    const icon = button.querySelector("span:last-child");
-    const title = button.querySelector(".faq-title");
-
-    button.addEventListener("click", () => {
-      const isOpen = answer.style.maxHeight && answer.style.maxHeight !== "0px";
-
-      if (isOpen) {
-        answer.style.maxHeight = "0px";
-        icon.textContent = "+";
-        title.classList.remove("font-semibold");
-        title.classList.add("font-normal");
-      } else {
-        answer.style.maxHeight = answer.scrollHeight + "px";
-        icon.textContent = "–";
-        title.classList.remove("font-normal");
-        title.classList.add("font-semibold");
-      }
-    });
-  });
-});
-
-const toggleBtn = document.getElementById("toggleDetailsBtn");
-const chevronIcon = document.getElementById("chevronIcon");
-const detailsSection = document.getElementById("quoteDetails");
-
-if (toggleBtn && chevronIcon && detailsSection) {
-  let isOpen = false;
-
-  toggleBtn.addEventListener("click", () => {
-    isOpen = !isOpen;
-
-    toggleBtn.setAttribute("aria-expanded", isOpen);
-
-    if (isOpen) {
-      detailsSection.style.maxHeight = detailsSection.scrollHeight + "px";
-      chevronIcon.style.transform = "rotate(180deg)";
-    } else {
-      detailsSection.style.maxHeight = "0px";
-      chevronIcon.style.transform = "rotate(0deg)";
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    if (isOpen) {
-      detailsSection.style.maxHeight = detailsSection.scrollHeight + "px";
-    }
-  });
-}

@@ -66,18 +66,21 @@
             >
               Arrival Date
             </label>
-            <div class="relative w-full">
-              <input
-                id="arrDate"
-                name="arrDate"
-                type="date"
-                class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                value="<%= locals.formData ? formData.arrDate : '' %>"
-                required
-              />
-              <i
-                class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
-              ></i>
+
+            <div class="form-row">
+              <div class="relative w-full">
+                <input
+                  id="arrDate"
+                  name="arrDate"
+                  type="date"
+                  class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  value="<%= locals.formData ? formData.arrDate : '' %>"
+                  required
+                />
+                <i
+                  class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
+                ></i>
+              </div>
             </div>
           </div>
 
@@ -87,39 +90,41 @@
               class="block text-base mdx:text-sm text-label font-body mb-2 ml-0.5"
               >Arrival Time</label
             >
-            <div class="flex gap-2">
-              <select
-                id="arrHour"
-                name="arrHour"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                required
-              >
-                <option disabled hidden value="" selected>--</option>
-                <% arrHourOptions.forEach(opt => { %>
-                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
-                <%- `
-                <option value="${opt.value}" ${selectedAttr}>
-                  ${opt.label}
-                </option>
-                ` %>
-                <% }) %>
-              </select>
-              <select
-                id="arrMinute"
-                name="arrMinute"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                required
-              >
-                <option disabled hidden value="" selected>--</option>
-                <% arrMinuteOptions.forEach(opt => { %>
-                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
-                <%- `
-                <option value="${opt.value}" ${selectedAttr}>
-                  ${opt.label}
-                </option>
-                ` %>
-                <% }) %>
-              </select>
+            <div class="form-row">
+              <div class="flex gap-2">
+                <select
+                  id="arrHour"
+                  name="arrHour"
+                  class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  required
+                >
+                  <option disabled hidden value="" selected>--</option>
+                  <% arrHourOptions.forEach(opt => { %>
+                  <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                  <%- `
+                  <option value="${opt.value}" ${selectedAttr}>
+                    ${opt.label}
+                  </option>
+                  ` %>
+                  <% }) %>
+                </select>
+                <select
+                  id="arrMinute"
+                  name="arrMinute"
+                  class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  required
+                >
+                  <option disabled hidden value="" selected>--</option>
+                  <% arrMinuteOptions.forEach(opt => { %>
+                  <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                  <%- `
+                  <option value="${opt.value}" ${selectedAttr}>
+                    ${opt.label}
+                  </option>
+                  ` %>
+                  <% }) %>
+                </select>
+              </div>
             </div>
           </div>
         </div>
@@ -133,18 +138,20 @@
             >
               Return Date
             </label>
-            <div class="relative w-full">
-              <input
-                id="retDate"
-                name="retDate"
-                type="date"
-                class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                value="<%= locals.formData ? formData.retDate : '' %>"
-                required
-              />
-              <i
-                class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
-              ></i>
+            <div class="form-row">
+              <div class="relative w-full">
+                <input
+                  id="retDate"
+                  name="retDate"
+                  type="date"
+                  class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  value="<%= locals.formData ? formData.retDate : '' %>"
+                  required
+                />
+                <i
+                  class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base cursor-pointer"
+                ></i>
+              </div>
             </div>
           </div>
 
@@ -154,39 +161,41 @@
               class="block text-base mdx:text-sm text-label font-body mb-2 ml-0.5"
               >Return Time</label
             >
-            <div class="flex gap-2">
-              <select
-                id="retHour"
-                name="retHour"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                required
-              >
-                <option disabled hidden value="" selected>--</option>
-                <% retHourOptions.forEach(opt => { %>
-                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
-                <%- `
-                <option value="${opt.value}" ${selectedAttr}>
-                  ${opt.label}
-                </option>
-                ` %>
-                <% }) %>
-              </select>
-              <select
-                id="retMinute"
-                name="retMinute"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-                required
-              >
-                <option disabled hidden value="" selected>--</option>
-                <% retMinuteOptions.forEach(opt => { %>
-                <% const selectedAttr = opt.selected ? ' selected' : ''; %>
-                <%- `
-                <option value="${opt.value}" ${selectedAttr}>
-                  ${opt.label}
-                </option>
-                ` %>
-                <% }) %>
-              </select>
+            <div class="form-row">
+              <div class="flex gap-2">
+                <select
+                  id="retHour"
+                  name="retHour"
+                  class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  required
+                >
+                  <option disabled hidden value="" selected>--</option>
+                  <% retHourOptions.forEach(opt => { %>
+                  <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                  <%- `
+                  <option value="${opt.value}" ${selectedAttr}>
+                    ${opt.label}
+                  </option>
+                  ` %>
+                  <% }) %>
+                </select>
+                <select
+                  id="retMinute"
+                  name="retMinute"
+                  class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+                  required
+                >
+                  <option disabled hidden value="" selected>--</option>
+                  <% retMinuteOptions.forEach(opt => { %>
+                  <% const selectedAttr = opt.selected ? ' selected' : ''; %>
+                  <%- `
+                  <option value="${opt.value}" ${selectedAttr}>
+                    ${opt.label}
+                  </option>
+                  ` %>
+                  <% }) %>
+                </select>
+              </div>
             </div>
           </div>
         </div>

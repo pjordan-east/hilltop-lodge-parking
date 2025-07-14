@@ -56,7 +56,7 @@
   <body>
     <main><%- body %></main>
     <%- include('partials/footer') %>
-    <script src="/js/flatpickr.min.js"></script>
+    <script src="/js/flatpickr.min.js" defer></script>
     <% if (process.env.NODE_ENV === 'production') { %>
     <script src="/js/scripts.min.js" defer></script>
     <% } else { %>

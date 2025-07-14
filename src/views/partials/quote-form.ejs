@@ -15,19 +15,21 @@
           Arrival Date
         </label>
 
-        <div class="relative w-full cursor-pointer">
-          <input
-            id="arrDate"
-            name="arrDate"
-            type="text"
-            class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            value="<%= locals.formData ? formData.arrDate : '' %>"
-            required
-            readonly
-          />
-          <i
-            class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base pointer-events-none"
-          ></i>
+        <div class="form-row">
+          <div class="relative w-full cursor-pointer">
+            <input
+              id="arrDate"
+              name="arrDate"
+              type="text"
+              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              value="<%= locals.formData ? formData.arrDate : '' %>"
+              required
+              readonly
+            />
+            <i
+              class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base pointer-events-none"
+            ></i>
+          </div>
         </div>
       </div>
 
@@ -46,39 +48,41 @@
           Arrival Time
         </label>
         <div class="relative w-full">
-          <div class="flex gap-2">
-            <select
-              id="arrHour"
-              name="arrHour"
-              class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            >
-              <option value="">--</option>
-              <% arrHourOptions.forEach(function(option) { -%>
-              <% if (formData.arrHour === option.value) { -%>
-              <option value="<%= option.value %>" selected>
-                <%= option.label %>
-              </option>
-              <% } else { -%>
-              <option value="<%= option.value %>"><%= option.label %></option>
-              <% } -%>
-              <% }); -%>
-            </select>
-            <select
-              id="arrMinute"
-              name="arrMinute"
-              class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            >
-              <option disabled hidden value="" selected>--</option>
-              <% arrMinuteOptions.forEach(function(option) { -%>
-              <% if (formData.arrMinute === option.value) { -%>
-              <option value="<%= option.value %>" selected>
-                <%= option.label %>
-              </option>
-              <% } else { -%>
-              <option value="<%= option.value %>"><%= option.label %></option>
-              <% } -%>
-              <% }); -%>
-            </select>
+          <div class="form-row">
+            <div class="flex gap-2">
+              <select
+                id="arrHour"
+                name="arrHour"
+                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              >
+                <option value="">--</option>
+                <% arrHourOptions.forEach(function(option) { -%>
+                <% if (formData.arrHour === option.value) { -%>
+                <option value="<%= option.value %>" selected>
+                  <%= option.label %>
+                </option>
+                <% } else { -%>
+                <option value="<%= option.value %>"><%= option.label %></option>
+                <% } -%>
+                <% }); -%>
+              </select>
+              <select
+                id="arrMinute"
+                name="arrMinute"
+                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              >
+                <option disabled hidden value="" selected>--</option>
+                <% arrMinuteOptions.forEach(function(option) { -%>
+                <% if (formData.arrMinute === option.value) { -%>
+                <option value="<%= option.value %>" selected>
+                  <%= option.label %>
+                </option>
+                <% } else { -%>
+                <option value="<%= option.value %>"><%= option.label %></option>
+                <% } -%>
+                <% }); -%>
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -109,18 +113,20 @@
           Return Date
         </label>
 
-        <div class="relative w-full cursor-pointer">
-          <input
-            id="retDate"
-            name="retDate"
-            type="text"
-            class="w-full px-3 py-2 pr-10 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            value="<%= locals.formData ? formData.retDate : '' %>"
-            required
-          />
-          <i
-            class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base pointer-events-none"
-          ></i>
+        <div class="form-row">
+          <div class="relative w-full cursor-pointer">
+            <input
+              id="retDate"
+              name="retDate"
+              type="text"
+              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              value="<%= locals.formData ? formData.retDate : '' %>"
+              required
+            />
+            <i
+              class="fa-solid fa-calendar text-inputTxt absolute right-3 top-[10px] text-base pointer-events-none"
+            ></i>
+          </div>
         </div>
       </div>
 
@@ -139,39 +145,41 @@
           Return Time
         </label>
         <div class="relative w-full">
-          <div class="flex gap-2">
-            <select
-              id="retHour"
-              name="retHour"
-              class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            >
-              <option value="">--</option>
-              <% retHourOptions.forEach(function(option) { -%>
-              <% if (formData.retHour === option.value) { -%>
-              <option value="<%= option.value %>" selected>
-                <%= option.label %>
-              </option>
-              <% } else { -%>
-              <option value="<%= option.value %>"><%= option.label %></option>
-              <% } -%>
-              <% }); -%>
-            </select>
-            <select
-              id="retMinute"
-              name="retMinute"
-              class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
-            >
-              <option value="">--</option>
-              <% retMinuteOptions.forEach(function(option) { -%>
-              <% if (formData.retMinute === option.value) { -%>
-              <option value="<%= option.value %>" selected>
-                <%= option.label %>
-              </option>
-              <% } else { -%>
-              <option value="<%= option.value %>"><%= option.label %></option>
-              <% } -%>
-              <% }); -%>
-            </select>
+          <div class="form-row">
+            <div class="flex gap-2">
+              <select
+                id="retHour"
+                name="retHour"
+                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              >
+                <option value="">--</option>
+                <% retHourOptions.forEach(function(option) { -%>
+                <% if (formData.retHour === option.value) { -%>
+                <option value="<%= option.value %>" selected>
+                  <%= option.label %>
+                </option>
+                <% } else { -%>
+                <option value="<%= option.value %>"><%= option.label %></option>
+                <% } -%>
+                <% }); -%>
+              </select>
+              <select
+                id="retMinute"
+                name="retMinute"
+                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              >
+                <option value="">--</option>
+                <% retMinuteOptions.forEach(function(option) { -%>
+                <% if (formData.retMinute === option.value) { -%>
+                <option value="<%= option.value %>" selected>
+                  <%= option.label %>
+                </option>
+                <% } else { -%>
+                <option value="<%= option.value %>"><%= option.label %></option>
+                <% } -%>
+                <% }); -%>
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -204,7 +212,7 @@
         id="discountCode"
         name="discountCode"
         placeholder="Optional"
-        class="w-full px-3 py-2 rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
+        class="w-full h-[42px] px-3 py-2 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
         value="<%= locals.formData ? formData.discountCode : '' %>"
       />
     </div>
