@@ -1,5 +1,5 @@
 <div
-  class="relative bg-[#0d6a82] p-6 rounded-3xl shadow-2xl lg:mx-auto max-w-[450px]"
+  class="relative bg-[#0d6a82] mdx:bg-white p-6 rounded-3xl shadow-2xl mdx:border mdx:border-inputBorder lg:mx-auto max-w-[450px]"
 >
   <img
     src="/img/icons/free-valet-3.svg"
@@ -10,7 +10,7 @@
     <div class="flex flex-col lg:flex-row md:gap-[5%]">
       <div class="w-full md:basis-[50%]">
         <label
-          class="block text-base text-white mdx:text-sm text-label font-body mb-2 ml-0.5"
+          class="block text-base text-white mdx:text-label mdx:text-sm font-body mb-2 ml-0.5"
         >
           Arrival Date
         </label>
@@ -21,7 +21,7 @@
               id="arrDate"
               name="arrDate"
               type="text"
-              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               value="<%= locals.formData ? formData.arrDate : '' %>"
               required
               readonly
@@ -43,7 +43,7 @@
 
       <div id="arrTimeCont" class="w-full md:basis-[45%]">
         <label
-          class="block text-base text-white mdx:text-sm text-label font-body mt-4 lg:mt-0 mb-2 ml-0.5"
+          class="block text-base text-white mdx:text-sm mdx:text-label font-body mt-4 lg:mt-0 mb-2 ml-0.5"
         >
           Arrival Time
         </label>
@@ -53,7 +53,7 @@
               <select
                 id="arrHour"
                 name="arrHour"
-                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               >
                 <option value="">--</option>
                 <% arrHourOptions.forEach(function(option) { -%>
@@ -69,7 +69,7 @@
               <select
                 id="arrMinute"
                 name="arrMinute"
-                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+                class="basis-1/2 h-[42px] min-w-0 px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               >
                 <option disabled hidden value="" selected>--</option>
                 <% arrMinuteOptions.forEach(function(option) { -%>
@@ -108,7 +108,7 @@
     <div class="flex flex-col lg:flex-row md:gap-[5%] mt-4">
       <div class="w-full md:basis-[50%]">
         <label
-          class="block text-base text-white mdx:text-sm text-label font-body mb-2 ml-0.5"
+          class="block text-base text-white mdx:text-sm mdx:text-label font-body mb-2 ml-0.5"
         >
           Return Date
         </label>
@@ -119,7 +119,7 @@
               id="retDate"
               name="retDate"
               type="text"
-              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+              class="w-full h-[42px] px-3 py-2 pr-10 rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               value="<%= locals.formData ? formData.retDate : '' %>"
               required
             />
@@ -140,7 +140,7 @@
 
       <div id="retTimeCont" class="w-full md:basis-[45%]">
         <label
-          class="block text-base text-white mdx:text-sm text-label font-body mt-4 lg:mt-0 mb-2 ml-0.5"
+          class="block text-base text-white mdx:text-sm mdx:text-label font-body mt-4 lg:mt-0 mb-2 ml-0.5"
         >
           Return Time
         </label>
@@ -150,7 +150,7 @@
               <select
                 id="retHour"
                 name="retHour"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               >
                 <option value="">--</option>
                 <% retHourOptions.forEach(function(option) { -%>
@@ -166,7 +166,7 @@
               <select
                 id="retMinute"
                 name="retMinute"
-                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+                class="basis-1/2 h-[42px] px-3 pt-2.5 pb-[9px] rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
               >
                 <option value="">--</option>
                 <% retMinuteOptions.forEach(function(option) { -%>
@@ -204,7 +204,7 @@
 
     <div>
       <label
-        class="block text-base text-white mdx:text-sm text-label font-body mt-4 mb-2 ml-0.5"
+        class="block text-base text-white mdx:text-sm mdx:text-label font-body mt-4 mb-2 ml-0.5"
         >Discount Code</label
       >
       <input
@@ -212,7 +212,7 @@
         id="discountCode"
         name="discountCode"
         placeholder="Optional"
-        class="w-full h-[42px] px-3 py-2 rounded-lg border border-inputBorderGform bg-inputBg text-inputTxt"
+        class="w-full h-[42px] px-3 py-2 rounded-lg border border-inputBorderGform mdx:border-inputBorderDk bg-inputBg text-inputTxt"
         value="<%= locals.formData ? formData.discountCode : '' %>"
       />
     </div>
