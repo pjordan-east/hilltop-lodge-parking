@@ -121,10 +121,7 @@ export const sendConfirmationEmail = async ({
     `;
   }
 
-  const isProd = process.env.NODE_ENV === "production";
-  const domain = isProd
-    ? "https://hilltoplodgeparking.com"
-    : "http://localhost:5001";
+  const domain = "https://hilltoplodgeparking.com";
 
   const htmlBody = `<body style="margin: 0 !important; padding: 0 !important; background-color:#c4f3ff;">
           <div class="document" role="article" aria-roledescription="email" aria-label="" lang="" dir="ltr" style="background-color:#c4f3ff; line-height: 100%; font-size:medium; font-size:max(16px, 1rem);">
