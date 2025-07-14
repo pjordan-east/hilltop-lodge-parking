@@ -125,6 +125,26 @@ router.get("/contact-us", (req, res) => {
   });
 });
 
+// GET /privacy policy
+router.get("/privacy-policy", (req, res) => {
+  res.render("privacy-policy", {
+    formData: {},
+    validationErrors: {},
+    stylesheets: homepageStylesheets,
+    ...timeOptionVars(),
+  });
+});
+
+// GET /terms & conditions
+router.get("/terms-conditions", (req, res) => {
+  res.render("terms-conditions", {
+    formData: {},
+    validationErrors: {},
+    stylesheets: homepageStylesheets,
+    ...timeOptionVars(),
+  });
+});
+
 // GET /sitemap
 router.get("/sitemap", (req, res) => {
   res.render("sitemap", {

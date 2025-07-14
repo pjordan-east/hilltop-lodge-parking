@@ -121,6 +121,11 @@ export const sendConfirmationEmail = async ({
     `;
   }
 
+  const isProd = process.env.NODE_ENV === "production";
+  const domain = isProd
+    ? "https://hilltoplodgeparking.com"
+    : "http://localhost:5001";
+
   const htmlBody = `<body style="margin: 0 !important; padding: 0 !important; background-color:#c4f3ff;">
           <div class="document" role="article" aria-roledescription="email" aria-label="" lang="" dir="ltr" style="background-color:#c4f3ff; line-height: 100%; font-size:medium; font-size:max(16px, 1rem);">
             <!--[if gte mso 9]>
@@ -158,7 +163,7 @@ export const sendConfirmationEmail = async ({
                                                               <tbody>
                                                                   <tr>
                                                                     <td class="col mobile-center" align="left" width="250">
-                                                                        <img src="https://storage.mlcdn.com/account_image/1650077/YUc3ugqqCdtewOfbSo0F15Bk9bwruit4Ep4v4B1E.png" border="0" alt="" width="131.63636363636363" class="logo" style="max-width: 131.63636363636363px; display: inline-block;">
+                                                                        <img src="${domain}/img/emails/logo-g.png" border="0" alt="" width="131.63636363636363" class="logo" style="max-width: 131.63636363636363px; display: inline-block;">
                                                                     </td>
                                                                     <td class="col" width="40" height="30" style="line-height: 30px;"></td>
                                                                     <td class="col mobile-center" align="right" width="250">
@@ -167,17 +172,17 @@ export const sendConfirmationEmail = async ({
                                                                               <tr>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 5px 0 0;">
                                                                                     <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                    <img src="https://assets.mlcdn.com/ml/images/icons/default/default/black/facebook.png" width="20" alt="facebook">
+                                                                                    <img src="${domain}/img/emails/facebook.png" width="20" alt="facebook">
                                                                                     </a>
                                                                                 </td>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 5px;">
                                                                                     <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                    <img src="https://assets.mlcdn.com/ml/images/icons/default/default/black/x.png" width="20" alt="x">
+                                                                                    <img src="${domain}/img/emails/x.png" width="20" alt="x">
                                                                                     </a>
                                                                                 </td>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 0 0 5px;">
                                                                                     <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                    <img src="https://assets.mlcdn.com/ml/images/icons/default/default/black/instagram.png" width="20" alt="instagram">
+                                                                                    <img src="${domain}/img/emails/instagram.png" width="20" alt="instagram">
                                                                                     </a>
                                                                                 </td>
                                                                               </tr>
@@ -864,17 +869,17 @@ export const sendConfirmationEmail = async ({
                                                                                           <tr>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 5px 0 0;">
                                                                                                 <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                                <img src="https://assets.mlcdn.com/ml/images/icons/default/round/white/facebook.png" width="18" alt="facebook">
+                                                                                                <img src="${domain}/img/emails/facebook-c.png" width="18" alt="facebook">
                                                                                                 </a>
                                                                                             </td>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 5px;">
                                                                                                 <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                                <img src="https://assets.mlcdn.com/ml/images/icons/default/round/white/x.png" width="18" alt="x">
+                                                                                                <img src="${domain}/img/emails/x-c.png" width="18" alt="x">
                                                                                                 </a>
                                                                                             </td>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 0 0 5px;">
                                                                                                 <a href="https://" target="blank" style="text-decoration: none;">
-                                                                                                <img src="https://assets.mlcdn.com/ml/images/icons/default/round/white/instagram.png" width="18" alt="instagram">
+                                                                                                <img src="${domain}/img/emails/instagram-c.png" width="18" alt="instagram">
                                                                                                 </a>
                                                                                             </td>
                                                                                           </tr>

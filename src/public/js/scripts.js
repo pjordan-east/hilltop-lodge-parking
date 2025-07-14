@@ -26,6 +26,25 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.assign(el.style, styles);
   };
 
+  // === Cookies Consent ===
+  const banner = document.getElementById("cookieBanner");
+  const acceptBtn = document.getElementById("acceptCookies");
+
+  if (banner && acceptBtn) {
+    const consent = localStorage.getItem("cookie_consent");
+
+    if (!consent || consent !== "accepted") {
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+    }
+
+    acceptBtn.addEventListener("click", () => {
+      localStorage.setItem("cookie_consent", "accepted");
+      banner.classList.remove("flex");
+      banner.classList.add("hidden");
+    });
+  }
+
   // === Mobile Nav Toggle ===
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("mobileNav");
