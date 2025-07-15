@@ -740,9 +740,16 @@ router.post("/create-account", async (req, res) => {
     );
 
     req.session.userId = tokenRecord.userId;
-    console.log("Session after setting userId:", req.session);
 
-    res.redirect("/dashboard");
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error:", err);
+        return res.status(500).send("Session error. Please try again.");
+      }
+
+      console.log("Session saved successfully:", req.session);
+      res.redirect("/dashboard");
+    });
   } catch (err) {
     console.error("Error setting password:", err);
     res.status(500).send("An error occurred. Please try again later.");
@@ -778,7 +785,20 @@ router.post("/login", async (req, res) => {
 
     // Success ➜ establish session
     req.session.userId = user.id;
-    res.redirect("/dashboard");
+
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error on login:", err);
+        return res.status(500).render("login", {
+          formData: { email },
+          errorMessage: "Session error. Please try again.",
+          stylesheets: defaultStylesheets,
+        });
+      }
+
+      console.log("Session saved on login:", req.session);
+      res.redirect("/dashboard");
+    });
   } catch (err) {
     console.error("Login error:", err);
     res.status(500).render("login", {
