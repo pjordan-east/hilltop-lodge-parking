@@ -46,9 +46,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       maxAge: 1000 * 60 * 60 * 24 * 7,
-      secure: process.env.NODE_ENV === "production",
+      secure: false,
       sameSite: "lax",
-      httpOnly: true,
     },
   }),
 );
@@ -87,6 +86,13 @@ app.use("/api/bk", bookingRoutes);
 // Health check route
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get("/debug-session", (req, res) => {
+  res.json({
+    userId: req.session.userId,
+    session: req.session,
+  });
 });
 
 // Global 404 handler
