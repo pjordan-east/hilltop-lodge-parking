@@ -1015,31 +1015,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // === FAQ Accordion ===
-  document.addEventListener("DOMContentLoaded", function () {
-    const faqItems = document.querySelectorAll("#faqContainer .faq-item");
+  const faqItems = document.querySelectorAll("#faqContainer .faq-item");
 
-    faqItems.forEach((item) => {
-      const button = item.querySelector(".faq-question");
-      const answer = item.querySelector(".faq-answer");
-      const icon = button.querySelector("span:last-child");
-      const title = button.querySelector(".faq-title");
+  faqItems.forEach((item) => {
+    const button = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+    const icon = button.querySelector("span:last-child");
+    const title = button.querySelector(".faq-title");
 
-      button.addEventListener("click", () => {
-        const isOpen =
-          answer.style.maxHeight && answer.style.maxHeight !== "0px";
+    button.addEventListener("click", () => {
+      const isOpen = answer.style.maxHeight && answer.style.maxHeight !== "0px";
 
-        if (isOpen) {
-          answer.style.maxHeight = "0px";
-          icon.textContent = "+";
-          title.classList.remove("font-semibold");
-          title.classList.add("font-normal");
-        } else {
-          answer.style.maxHeight = answer.scrollHeight + "px";
-          icon.textContent = "–";
-          title.classList.remove("font-normal");
-          title.classList.add("font-semibold");
-        }
-      });
+      if (isOpen) {
+        answer.style.maxHeight = "0px";
+        icon.textContent = "+";
+        title.classList.remove("font-semibold");
+        title.classList.add("font-normal");
+      } else {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        icon.textContent = "–";
+        title.classList.remove("font-normal");
+        title.classList.add("font-semibold");
+      }
     });
   });
 
