@@ -60,11 +60,16 @@ app.set("views", path.join(__dirname, "src/views"));
 app.set("layout", "layout");
 
 // Serve static files - css, js
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "src/public")));
+
+// Inject current URL into template for page-specific filtering
+app.use((req, res, next) => {
+  res.locals.currentUrl = req.originalUrl;
+  next();
+});
 
 // Web Routes
 app.use("/", frontendRoutes);
-app.use(express.static("src/public"));
 
 // Health check route
 app.get("/health", (req, res) => {

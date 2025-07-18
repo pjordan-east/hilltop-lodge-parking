@@ -681,6 +681,7 @@ router.get("/payment-success", async (req, res) => {
       amount: booking.amount,
       totalBeforeDiscount: booking.originalAmount,
       discountAmount: booking.originalAmount - booking.amount,
+      currentUrl: req.originalUrl,
       stylesheets: defaultStylesheets,
     });
   } catch (err) {

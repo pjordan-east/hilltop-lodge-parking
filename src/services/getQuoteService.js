@@ -52,6 +52,7 @@ export const getQuoteService = async (
   );
 
   const formattedArrDate = new Date(arrDate).toISOString().split("T")[0];
+  const formattedRetDate = new Date(retDate).toISOString().split("T")[0];
   const quoteUuid = uuidv4();
 
   let finalResults = [];
@@ -143,6 +144,7 @@ export const getQuoteService = async (
   if (!overlapsTooHigh) {
     const replacements = {
       formattedArrDate,
+      formattedRetDate,
       bookingDuration: duration,
     };
 
@@ -163,7 +165,10 @@ export const getQuoteService = async (
       SELECT DISTINCT ON (rb."carParkCode")
       rb.*
       FROM "RateBands" rb
-      WHERE :formattedArrDate BETWEEN rb."startDate" AND rb."endDate"
+      WHERE (
+        :formattedArrDate BETWEEN rb."startDate" AND rb."endDate"
+        OR :formattedRetDate BETWEEN rb."startDate" AND rb."endDate"
+      )
       ORDER BY rb."carParkCode", rb."id" DESC
   ) rb ON cp."carParkCode" = rb."carParkCode"
   LEFT JOIN "OverageRates" orate 

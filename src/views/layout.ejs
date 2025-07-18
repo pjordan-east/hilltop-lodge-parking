@@ -31,6 +31,25 @@
     </script>
     <% } %>
 
+    <% if (process.env.NODE_ENV === 'production' && currentUrl.includes('/payment-success')) { %>
+    <!-- Google tag (gtag.js) event -->
+    <script>
+      gtag("event", "manual_event_PURCHASE", {
+        transaction_id: "<%= bookingId %>",
+        value: "<%= amount %>",
+        currency: "GBP",
+        items: [
+          {
+            item_id: "<%= booking.carPark.carParkCode %>",
+            item_name: "<%= booking.carPark.name %>",
+            price: "<%= amount %>",
+            quantity: 1,
+          },
+        ],
+      });
+    </script>
+    <% } %>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= title || 'Airport Parking' %></title>
