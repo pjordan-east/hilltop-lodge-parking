@@ -445,6 +445,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!arrDate.value.trim()) {
         hasError = true;
         showFieldError("arrDate", "Please enter your arrival date");
+      } else {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const arr = new Date(arrDate.value);
+        arr.setHours(0, 0, 0, 0);
+
+        if (arr < today) {
+          hasError = true;
+          showFieldError("arrDate", "Arrival date cannot be in the past");
+        }
       }
 
       // === Arrival Time

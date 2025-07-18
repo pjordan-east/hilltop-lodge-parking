@@ -544,7 +544,7 @@ export const sendConfirmationEmail = async ({
                                                       </tr>
                                                       <tr>
                                                         <td class="row" style="padding: 0 50px;">
-                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Arrival - Gatwick North Terminal:</h1>
+                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Arrival (Drop-off) - Gatwick North Terminal:</h1>
                                                         </td>
                                                       </tr>
                                                   </tbody>
@@ -566,27 +566,32 @@ export const sendConfirmationEmail = async ({
                                                       </tr>
                                                       <tr>
                                                         <td class="row" style="padding: 0 50px;">
-                                                            <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 0; margin-bottom: 20px;">If you are flying from Gatwick North terminal please follow the drop-off instructions below:</p>
-                                                            <table class="container ml-48 ml-default-border" width="100%" bgcolor="#ffffff" align="center" border="0" cellspacing="0" cellpadding="0" style="border-radius:15px; border-collapse: separate!important; overflow: hidden; background-color:#f5f5f5; padding: 20px; ">
-                                                              <tbody>
-                                                                  <tr>
-                                                                    <td>
-                                                                        <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
-                                                                          <li style="margin-bottom: 10px;">Follow signs to the North Terminal Drop-Off zone.</li>
-                                                                          <li style="margin-bottom: 10px;">Stay in the right-hand lane as you approach the drop-off area.</li>
-                                                                          <li style="margin-bottom: 10px;">Pull up in the Approved Operator bays where our driver will meet you.</li>
-                                                                          <li style="margin-bottom: 10px;">Have your booking reference and ID ready for verification.</li>
-                                                                          <li style="margin-bottom: 10px;">Ensure your belongings are removed before handing over your keys.</li>
-                                                                        </ul>
-                                                                    </td>
-                                                                  </tr>
-                                                              </tbody>
-                                                            </table>
-                                                            </ul>
+                                                          <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 0; margin-bottom: 20px;">If you are flying from Gatwick North terminal please follow the drop-off instructions below:</p>
+                                                          <table class="container ml-48 ml-default-border" width="100%" bgcolor="#ffffff" align="center" border="0" cellspacing="0" cellpadding="0" style="border-radius:15px; border-collapse: separate!important; overflow: hidden; background-color:#f5f5f5; padding: 20px; ">
+                                                            <tbody>
+                                                                <tr>
+                                                                  <td>
+                                                                      <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
+                                                                        <li style="margin-bottom: 10px;">Firstly, please call us on 01234 567 890 when you are around 10 minutes away from Gatwick Airport so we can inform your driver.</li>
+                                                                        <li style="margin-bottom: 10px;">Exit the M23 at junction 9.</li>
+                                                                        <li style="margin-bottom: 10px;">At the first roundabout (J9a), go straight ahead towards the North Terminal.</li>
+                                                                        <li style="margin-bottom: 10px;">At the next roundabout, take the first exit signposted North Terminal.</li>
+                                                                        <li style="margin-bottom: 10px;">Move into the left‑hand lane and approach the entrance barriers to the Short Stay car parks (Car Park 5 & 6), which will be directly ahead.</li>
+                                                                        <li style="margin-bottom: 10px;">Take your ticket and keep it safe. You will need to hand it to your driver.</li>
+                                                                        <li style="margin-bottom: 10px;">Follow the detailed instructions we gave you when you called us to find your personal parking spot.</li>
+                                                                        <li style="margin-bottom: 10px;">Once you are parked up call us on 01234 567 890 to confirm that you have parked.</li>
+                                                                        <li style="margin-bottom: 10px;">Your driver will be with you in a couple of minutes to carry out the vehicle inspection and take your keys.</li>
+                                                                      </ul>
+                                                                  </td>
+                                                                </tr>
+                                                            </tbody>
+                                                          </table>
                                                         </td>
                                                       </tr>
                                                       <tr>
-                                                        <td height="20" style="line-height: 20px;"></td>
+                                                        <td class="row">
+                                                          <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 30px; margin-bottom: 20px; padding-left: 60px; padding-right: 60px;"><b>If you have any problems during drop-off, please call us on 01234 567 890.</b></p>
+                                                        </td>
                                                       </tr>
                                                   </tbody>
                                                 </table>
@@ -607,7 +612,7 @@ export const sendConfirmationEmail = async ({
                                                       </tr>
                                                       <tr>
                                                         <td class="row" style="padding: 0 50px;">
-                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Arrival - Gatwick South Terminal:</h1>
+                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Arrival (Drop-off) - Gatwick South Terminal:</h1>
                                                         </td>
                                                       </tr>
                                                   </tbody>
@@ -634,13 +639,18 @@ export const sendConfirmationEmail = async ({
                                                               <tbody>
                                                                   <tr>
                                                                     <td>
-                                                                        <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
-                                                                          <li style="margin-bottom: 10px;">Follow signs to the South Terminal Drop-Off zone.</li>
-                                                                          <li style="margin-bottom: 10px;">Stay in the right-hand lane as you approach the drop-off area.</li>
-                                                                          <li style="margin-bottom: 10px;">Pull up in the Approved Operator bays where our driver will meet you.</li>
-                                                                          <li style="margin-bottom: 10px;">Have your booking reference and ID ready for verification.</li>
-                                                                          <li style="margin-bottom: 10px;">Ensure your belongings are removed before handing over your keys.</li>
-                                                                        </ul>
+                                                                      <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
+                                                                        <li style="margin-bottom: 10px;">Firstly, please call us on 01234 567 890 when you are around 10 minutes away from Gatwick Airport so we can inform your driver.</li>
+                                                                        <li style="margin-bottom: 10px;">Exit the M23 at junction 9.</li>
+                                                                        <li style="margin-bottom: 10px;">At the first roundabout (J9a), turn left into the filter lane and follow signs for the South Terminal.</li>
+                                                                        <li style="margin-bottom: 10px;">Once you merge onto the South Terminal access road, move into the right-hand lane and follow signs for "Short Stay" Car Parks.</li>
+                                                                        <li style="margin-bottom: 10px;">Pass Hilton South Terminal, then take the third turning on the right into Car Parks 1, 2, or 3 (Short Stay South).</li>
+                                                                        <li style="margin-bottom: 10px;">You’ll immediately see the entrance barriers to Short Stay Car Parks 1–3 (South) directly ahead.</li>
+                                                                        <li style="margin-bottom: 10px;">Take your ticket and keep it safe. You will need to hand it to your driver.</li>
+                                                                        <li style="margin-bottom: 10px;">Follow the detailed instructions we gave you when you called us to find your personal parking spot.</li>
+                                                                        <li style="margin-bottom: 10px;">Once you are parked up call us on 01234 567 890 to confirm that you have parked.</li>
+                                                                        <li style="margin-bottom: 10px;">Your driver will be with you in a couple of minutes to carry out the vehicle inspection and take your keys.</li>
+                                                                      </ul>
                                                                     </td>
                                                                   </tr>
                                                               </tbody>
@@ -649,7 +659,9 @@ export const sendConfirmationEmail = async ({
                                                         </td>
                                                       </tr>
                                                       <tr>
-                                                        <td height="20" style="line-height: 20px;"></td>
+                                                        <td class="row">
+                                                          <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 30px; margin-bottom: 20px; padding-left: 60px; padding-right: 60px;"><b>If you have any problems during drop-off, please call us on 01234 567 890.</b></p>
+                                                        </td>
                                                       </tr>
                                                   </tbody>
                                                 </table>
@@ -670,7 +682,7 @@ export const sendConfirmationEmail = async ({
                                                       </tr>
                                                       <tr>
                                                         <td class="row" style="padding: 0 50px;">
-                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Return - Gatwick North Terminal:</h1>
+                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Return (Pick-up) - Gatwick North Terminal:</h1>
                                                         </td>
                                                       </tr>
                                                   </tbody>
@@ -698,16 +710,21 @@ export const sendConfirmationEmail = async ({
                                                                   <tr>
                                                                     <td>
                                                                         <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
-                                                                          <li style="margin-bottom: 10px;">Follow signs to the North Terminal Drop-Off zone.</li>
-                                                                          <li style="margin-bottom: 10px;">Stay in the right-hand lane as you approach the drop-off area.</li>
-                                                                          <li style="margin-bottom: 10px;">Pull up in the Approved Operator bays where our driver will meet you.</li>
-                                                                          <li style="margin-bottom: 10px;">Have your booking reference and ID ready for verification.</li>
-                                                                          <li style="margin-bottom: 10px;">Ensure your belongings are removed before handing over your keys.</li>
+                                                                          <li style="margin-bottom: 10px;">After your flight has landed please call us on 01234 567 890 when you get to baggage reclaim. We will give you detailed instructions on where to go to pickup your car.</li>
+                                                                          <li style="margin-bottom: 10px;">Once you have picked up your bags, exit the baggage hall on the ground floor and follow the signs for "Way Out", "Car Parks" or "Short Stay".</li>
+                                                                          <li style="margin-bottom: 10px;">Turn left when you reach the main arrivals corridor. You’ll see clearly marked overhead signs directing you to Car Park 5 & 6 (Short Stay North).</li>
+                                                                          <li style="margin-bottom: 10px;">Proceed along the covered walkway, going past the terminal exit turnstiles, until you reach the short-stay par-park.</li>
+                                                                          <li style="margin-bottom: 10px;">Follow the detailed directions that we gave you when you called us from baggage reclaim.</li>
                                                                         </ul>
                                                                     </td>
                                                                   </tr>
                                                               </tbody>
                                                             </table>
+                                                        </td>
+                                                      </tr>
+                                                      <tr>
+                                                        <td class="row">
+                                                          <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 30px; margin-bottom: 0; padding-left: 60px; padding-right: 60px;"><b>If you have any problems during pick-up, please call us on 01234 567 890.</b></p>
                                                         </td>
                                                       </tr>
                                                       <tr>
@@ -732,7 +749,7 @@ export const sendConfirmationEmail = async ({
                                                       </tr>
                                                       <tr>
                                                         <td class="row" style="padding: 0 50px;">
-                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Return - Gatwick South Terminal:</h1>
+                                                            <h1 style="font-family: 'Inter', sans-serif; color: #104754; font-size: 24px; line-height: 125%; font-weight: bold; font-style: normal; text-decoration: none; ;margin-bottom: 10px; margin-bottom: 0;">Return (Pick-up) - Gatwick South Terminal:</h1>
                                                         </td>
                                                       </tr>
                                                   </tbody>
@@ -760,11 +777,10 @@ export const sendConfirmationEmail = async ({
                                                                   <tr>
                                                                     <td>
                                                                         <ul style="padding-left: 20px; margin: 15px 0 0 0; font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%;">
-                                                                          <li style="margin-bottom: 10px;">Follow signs to the South Terminal Drop-Off zone.</li>
-                                                                          <li style="margin-bottom: 10px;">Stay in the right-hand lane as you approach the drop-off area.</li>
-                                                                          <li style="margin-bottom: 10px;">Pull up in the Approved Operator bays where our driver will meet you.</li>
-                                                                          <li style="margin-bottom: 10px;">Have your booking reference and ID ready for verification.</li>
-                                                                          <li style="margin-bottom: 10px;">Ensure your belongings are removed before handing over your keys.</li>
+                                                                          <li style="margin-bottom: 10px;">After your flight has landed please call us on 01234 567 890 when you get to baggage reclaim. We will give you detailed instructions on where to go to pickup your car.</li>
+                                                                          <li style="margin-bottom: 10px;">After collecting your luggage and passing customs, follow the yellow signs for "Long & Short Stay car parks" and "All car parks".</li>
+                                                                          <li style="margin-bottom: 10px;">Head straight across the covered forecourt and over Westway (you’ll see clear directional signs), toward the Short Stay South Car Parks 1, 2, and 3.</li>
+                                                                          <li style="margin-bottom: 10px;">Follow the detailed directions that we gave you when you called us from baggage reclaim.</li>
                                                                         </ul>
                                                                     </td>
                                                                   </tr>
@@ -774,7 +790,9 @@ export const sendConfirmationEmail = async ({
                                                         </td>
                                                       </tr>
                                                       <tr>
-                                                        <td height="20" style="line-height: 20px;"></td>
+                                                        <td class="row">
+                                                          <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 30px; margin-bottom: 20px; padding-left: 60px; padding-right: 60px;"><b>If you have any problems during pick-up, please call us on 01234 567 890.</b></p>
+                                                        </td>
                                                       </tr>
                                                   </tbody>
                                                 </table>
@@ -819,7 +837,8 @@ export const sendConfirmationEmail = async ({
                                                         <td class="row" style="padding: 0 50px;">
                                                             <p style="font-family: 'Inter', sans-serif; color: #515856; font-size: 17px; line-height: 165%; margin-top: 0; margin-bottom: 0;">No problem — just let us know at least 24 hours before your booked start time and we’ll issue a full refund.<br><br>
                                                               If you cancel within 24 hours of your start time, or if no notice is given, we’re unable to refund your booking in line with our terms and conditions.<br><br>
-                                                              Please note: we’re also unable to issue a refund for partially used bookings.
+                                                              Please note: we’re also unable to issue a refund for partially used bookings.<br><br>
+                                                              Please contact us at <a href="mailto:info@hilltoplodgeparking.com">info@hilltoplodgeparking.com</a> or on 01234 567 890 to cancel.
                                                             </p>
                                                         </td>
                                                       </tr>
@@ -932,7 +951,7 @@ export const sendConfirmationEmail = async ({
     try {
       await transporter.sendMail({
         from: process.env.EMAIL_FROM,
-        to: "philip@hilltoplodgeparking.com",
+        to: "phil@hilltoplodgeparking.com",
         subject: "[ALERT] Email Send Failure",
         html: `
           <p><strong>Failed to send email to:</strong> ${to}</p>
@@ -941,7 +960,7 @@ export const sendConfirmationEmail = async ({
           <pre style="background: #f3f3f3; padding: 10px;">${error.stack}</pre>
         `,
       });
-      console.log("Failure alert sent to philip@hilltoplodgeparking.com");
+      console.log("Failure alert sent to phil@hilltoplodgeparking.com");
     } catch (alertError) {
       console.error("Failed to send failure alert:", alertError);
     }

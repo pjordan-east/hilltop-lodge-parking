@@ -148,13 +148,6 @@
             <p
               class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
             >
-              Your transaction will be processed instantly through Stripe, one
-              of the most trusted names in online payments, so checkout is both
-              fast and protected.
-            </p>
-            <p
-              class="text-center xxs:text-left font-body text-[17px] text-progressPara ml-12 mr-8 mb-8"
-            >
               Need flexibility? No worries: you can cancel for a full refund up
               to 24 hours before your parking starts.
             </p>
@@ -183,8 +176,52 @@
               Pay Now
             </button>
 
-            <div class="loading" id="loading" style="display: none">
-              Redirecting to Stripe...
+            <div
+              class="bg-[#f5f5f5] rounded-2xl p-8 mt-[60px] max-w-[1280px] mx-auto"
+            >
+              <div class="flex flex-col items-center gap-4">
+                <!-- Icons -->
+                <div
+                  class="flex flex-wrap justify-center gap-x-6 gap-y-0 xl:gap-9"
+                >
+                  <!-- Top Row: Credit Cards -->
+                  <div class="flex flex-wrap justify-center gap-6 xl:gap-9">
+                    <img
+                      src="/img/home/visa.svg"
+                      alt="Visa"
+                      class="h-12 xl:h-16 w-auto"
+                    />
+                    <img
+                      src="/img/home/mastercard.svg"
+                      alt="Mastercard"
+                      class="h-12 xl:h-16 w-auto"
+                    />
+                    <img
+                      src="/img/home/amex.svg"
+                      alt="American Express"
+                      class="h-12 xl:h-16 w-auto"
+                    />
+                  </div>
+                  <!-- Bottom Row: Stripe (only moves to new line on mobile) -->
+                  <div class="w-full flex justify-center sm:w-auto">
+                    <img
+                      src="/img/home/stripe.svg"
+                      alt="Stripe"
+                      class="h-12 xl:h-16 w-auto mt-4 sm:mt-0"
+                    />
+                  </div>
+                </div>
+
+                <!-- Reassurance Text -->
+                <p
+                  class="text-base text-center text-btxt max-w-xl px-1 sm:px-4 mdx:px-8"
+                >
+                  All payments are processed through Stripe, one of the world’s
+                  most trusted and secure payment platforms. Your card details
+                  are encrypted to the highest industry standards, and you're
+                  fully covered by our flexible refund policy.
+                </p>
+              </div>
             </div>
 
             <script>
