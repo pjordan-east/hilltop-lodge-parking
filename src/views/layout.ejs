@@ -2,7 +2,33 @@
 <html lang="en">
   <head>
     <% if (process.env.NODE_ENV === 'production') { %>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-TP8LV4NDD3"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
+      gtag("config", "G-TP8LV4NDD3");
+    </script>
+
+    <!-- Mouselflow tag -->
+    <script type="text/javascript">
+      window._mfq = window._mfq || [];
+      (function () {
+        var mf = document.createElement("script");
+        mf.type = "text/javascript";
+        mf.defer = true;
+        mf.src =
+          "//cdn.mouseflow.com/projects/2a4e1acf-761e-448c-b980-82be52305ce8.js";
+        document.getElementsByTagName("head")[0].appendChild(mf);
+      })();
+    </script>
     <% } %>
 
     <meta charset="UTF-8" />
