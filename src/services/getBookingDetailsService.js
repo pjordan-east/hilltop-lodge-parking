@@ -34,6 +34,7 @@ export const getBookingDetailsService = async ({
             "feature6",
             "feature7",
             "feature8",
+            "carParkCode",
           ],
           as: "carPark",
         },

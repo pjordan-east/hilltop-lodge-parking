@@ -168,17 +168,17 @@ export const sendConfirmationEmail = async ({
                                                                           <tbody>
                                                                               <tr>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 5px 0 0;">
-                                                                                    <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                    <a href="https://www.facebook.com/profile.php?id=61578201642617" target="blank" style="text-decoration: none;">
                                                                                     <img src="${domain}/img/emails/facebook.png" width="20" alt="facebook">
                                                                                     </a>
                                                                                 </td>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 5px;">
-                                                                                    <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                    <a href="https://x.com/HilltopLodgP" target="blank" style="text-decoration: none;">
                                                                                     <img src="${domain}/img/emails/x.png" width="20" alt="x">
                                                                                     </a>
                                                                                 </td>
                                                                                 <td align="center" valign="middle" width="20" ng-show="slink.link != ''" style="padding: 0 0 0 5px;">
-                                                                                    <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                    <a href="https://www.instagram.com/hilltoplodgeparkinguk/" target="blank" style="text-decoration: none;">
                                                                                     <img src="${domain}/img/emails/instagram.png" width="20" alt="instagram">
                                                                                     </a>
                                                                                 </td>
@@ -884,17 +884,17 @@ export const sendConfirmationEmail = async ({
                                                                                       <tbody>
                                                                                           <tr>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 5px 0 0;">
-                                                                                                <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                                <a href="https://www.facebook.com/profile.php?id=61578201642617" target="blank" style="text-decoration: none;">
                                                                                                 <img src="${domain}/img/emails/facebook-c.png" width="18" alt="facebook">
                                                                                                 </a>
                                                                                             </td>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 5px;">
-                                                                                                <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                                <a href="https://x.com/HilltopLodgP" target="blank" style="text-decoration: none;">
                                                                                                 <img src="${domain}/img/emails/x-c.png" width="18" alt="x">
                                                                                                 </a>
                                                                                             </td>
                                                                                             <td align="center" valign="middle" width="18" ng-show="slink.link != ''" style="padding: 0 0 0 5px;">
-                                                                                                <a href="https://" target="blank" style="text-decoration: none;">
+                                                                                                <a href="https://www.instagram.com/hilltoplodgeparkinguk/" target="blank" style="text-decoration: none;">
                                                                                                 <img src="${domain}/img/emails/instagram-c.png" width="18" alt="instagram">
                                                                                                 </a>
                                                                                             </td>
