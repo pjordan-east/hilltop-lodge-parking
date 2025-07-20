@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: parseInt(process.env.EMAIL_PORT, 10),
@@ -938,23 +940,22 @@ export const sendConfirmationEmail = async ({
   const mailOptions = {
     from: process.env.EMAIL_FROM,
     to,
-    subject: "Your Hilltop Lodge Parking Booking",
+    bcc: isProd
+      ? ["phil@hilltoplodgeparking.com", process.env.TRUSTPILOT_BCC_EMAIL]
+      : ["phil@hilltoplodgeparking.com"],
+    subject: `${isProd ? "" : "[DEV] "}Your Hilltop Lodge Parking Booking`,
     html: htmlBody,
   };
 
   try {
     const info = await transporter.sendMail(mailOptions);
-    console.log(`Email sent to ${to}. Message ID: ${info.messageId}`);
-
-    await transporter.sendMail({
-      ...mailOptions,
-      to: "phil@hilltoplodgeparking.com",
-      subject: `[COPY] ${mailOptions.subject}`,
-    });
-    console.log("Copy sent to phil@hilltoplodgeparking.com");
+    console.log(
+      `Booking confirmation sent to ${to}. Message ID: ${info.messageId}`,
+    );
   } catch (error) {
     console.error("Email send error:", error);
 
+    // Send alert to Phil on failure
     try {
       await transporter.sendMail({
         from: process.env.EMAIL_FROM,
@@ -962,7 +963,7 @@ export const sendConfirmationEmail = async ({
         subject: "[ALERT] Email Send Failure",
         html: `
           <p><strong>Failed to send email to:</strong> ${to}</p>
-          <p><strong>Subject:</strong>Email Send Failure</p>
+          <p><strong>Subject:</strong> Your Hilltop Lodge Parking Booking</p>
           <p><strong>Error:</strong> ${error.message}</p>
           <pre style="background: #f3f3f3; padding: 10px;">${error.stack}</pre>
         `,
@@ -985,7 +986,6 @@ export const sendZeroResultsEmail = async ({
   duration,
   extra = {},
 }) => {
-  const isProd = process.env.NODE_ENV === "production";
   const mailOptions = {
     from: process.env.EMAIL_FROM,
     to: "phil@hilltoplodgeparking.com",
