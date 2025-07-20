@@ -945,6 +945,13 @@ export const sendConfirmationEmail = async ({
   try {
     const info = await transporter.sendMail(mailOptions);
     console.log(`Email sent to ${to}. Message ID: ${info.messageId}`);
+
+    await transporter.sendMail({
+      ...mailOptions,
+      to: "phil@hilltoplodgeparking.com",
+      subject: `[COPY] ${mailOptions.subject}`,
+    });
+    console.log("Copy sent to phil@hilltoplodgeparking.com");
   } catch (error) {
     console.error("Email send error:", error);
 
@@ -955,7 +962,7 @@ export const sendConfirmationEmail = async ({
         subject: "[ALERT] Email Send Failure",
         html: `
           <p><strong>Failed to send email to:</strong> ${to}</p>
-          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Subject:</strong>Email Send Failure</p>
           <p><strong>Error:</strong> ${error.message}</p>
           <pre style="background: #f3f3f3; padding: 10px;">${error.stack}</pre>
         `,
