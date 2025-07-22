@@ -20,6 +20,19 @@ const __dirname = path.dirname(__filename);
 const PgSession = pgSession(session);
 const { Pool } = pkg;
 
+const origLog = console.log;
+const origError = console.error;
+
+console.log = (...args) => {
+  const timestamp = new Date().toISOString();
+  origLog(`[${timestamp}]`, ...args);
+};
+
+console.error = (...args) => {
+  const timestamp = new Date().toISOString();
+  origError(`[${timestamp}]`, ...args);
+};
+
 const pgPool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl:
