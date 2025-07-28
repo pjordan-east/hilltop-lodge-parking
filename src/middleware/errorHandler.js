@@ -28,6 +28,8 @@ const errorHandling = (err, req, res, next) => {
       <p><strong>Method:</strong> ${req.method}</p>
       <p><strong>User-Agent:</strong> ${req.headers["user-agent"]}</p>
       <p><strong>Error Message:</strong> ${err.message}</p>
+      <p><strong>Query Params:</strong> ${JSON.stringify(req.query)}</p>
+      <p><strong>Body:</strong> ${JSON.stringify(req.body)}</p>
       <pre style="background:#f9f9f9; padding:10px; border-radius:5px;">${err.stack}</pre>
     `;
 

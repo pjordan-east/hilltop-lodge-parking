@@ -106,6 +106,7 @@ export default {
         sbtxt: "#98bc00",
         resPnlBrdr: "#eae9e9",
         resPnlBrdr2: "#e5e5e5",
+        resPnlBrdr3: "#f4f4f4",
         submitBg: "#d2f34c",
         submitBgHvr: "#F3C14C",
         submitTxt: "#244034",

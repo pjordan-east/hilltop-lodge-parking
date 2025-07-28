@@ -5,6 +5,10 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "migrate": "sequelize-cli db:migrate --config config/config.cjs",
+    "migrate:undo": "sequelize-cli db:migrate:undo --config config/config.cjs",
+    "seed": "sequelize-cli db:seed:all --config config/config.cjs",
+    "seed:undo": "sequelize-cli db:seed:undo:all --config config/config.cjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
     "dev": "concurrently --kill-others-on-fail \"npm run start:server\" \"npm run build:css\"",
@@ -13,7 +17,8 @@
     "build:css:prod": "tailwindcss -i ./src/views/css/input.css -o ./src/public/css/tailwind.css --minify && npm run minify:custom-css",
     "minify:custom-css": "postcss src/public/css/global.css -o src/public/css/global.min.css && postcss src/public/css/airbnb.css -o src/public/css/airbnb.min.css",
     "build:js": "terser src/public/js/main.js -o src/public/js/main.min.js -c -m && terser src/public/js/scripts.js -o src/public/js/scripts.min.js -c -m",
-    "build": "npm run build:css:prod && npm run build:js"
+    "build": "npm run build:css:prod && npm run build:js",
+    "deploy": "git pull origin main && npm install && npm run build && npm run migrate && pm2 restart hilltop"
   },
   "keywords": [],
   "author": "",

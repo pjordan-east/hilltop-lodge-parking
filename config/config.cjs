@@ -1,6 +1,6 @@
-const { DATABASE_URL } = process.env;
+require("dotenv").config();
 
-export default {
+module.exports = {
   development: {
     use_env_variable: "DATABASE_URL",
     dialect: "postgres",
@@ -15,7 +15,7 @@ export default {
     dialectOptions: {
       ssl: {
         require: true,
-        rejectUnauthorized: false, // accept Amazon RDS self-signed cert
+        rejectUnauthorized: false,
       },
     },
   },

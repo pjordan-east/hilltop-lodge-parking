@@ -3,7 +3,7 @@ import path from "path";
 import Sequelize from "sequelize";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import configFile from "../../config/config.js";
+import configFile from "../../config/config.cjs";
 
 // 👇 Load .env file explicitly, respecting DOTENV_CONFIG_PATH
 const envFile =

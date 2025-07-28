@@ -164,6 +164,7 @@ router.post("/contact-us", validateContactUsForm, async (req, res) => {
       formData,
       validationErrors: req.validationErrors,
       successMessage: null,
+      ...timeOptionVars(),
       stylesheets: homepageStylesheets,
     });
   }
