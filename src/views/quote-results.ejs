@@ -127,12 +127,18 @@
         >
           <!-- Image - 22% -->
           <div
-            class="w-full px-5 md:basis-[15%] lg:basis-[22%] flex items-start"
+            class="w-full px-5 md:basis-[15%] lg:basis-[22%] flex flex-col items-start lg:justify-between"
           >
             <img
               class="rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 h-auto object-cover"
               src="<%= quote.image %>"
               alt="<%= quote.name %>"
+            />
+
+            <img
+              class="hidden lg:block rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 mb-3 h-auto object-cover"
+              src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
+              alt="HTLP1 user rating 9.5/10"
             />
           </div>
 
@@ -340,6 +346,12 @@
                 details to the highest standards.
               </p>
             </div>
+
+            <img
+              class="w-full max-w-[190px] md:max-w-[160px] mx-auto h-auto mt-5 mb-2"
+              src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
+              alt="HTLP1 user rating 9.5/10"
+            />
 
             <div class="flex w-full mt-6">
               <form
