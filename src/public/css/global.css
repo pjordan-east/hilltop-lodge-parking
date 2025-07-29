@@ -47,3 +47,15 @@ input.flatpickr-input {
 .top-minus-8 {
   top: -8px;
 }
+
+iframe[src*="tawk.to"] {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 999999 !important;
+}
+
+iframe {
+  all: unset;
+}
