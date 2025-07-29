@@ -97,7 +97,7 @@ export default {
         linkHvrBtm: "#facc15",
         navBorder: "#305961",
         panelTtl: "#2171ca",
-        panelTtlInfo: "#747474",
+        panelTtlInfo: "#3fb144",
         panelTtlNxt: "#2171ca",
         progressBar: "#264fa5",
         progressTxt: "#929292",
