@@ -10,13 +10,13 @@
       class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mb-5"
     >
       <div
-        class="w-full bg-panelTtl text-white text-center text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
+        class="w-full bg-panelTtlInfo text-white text-center text-lg lg:text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
       >
         Trusted by Gatwick Airport travellers since 2000
       </div>
 
       <div
-        class="grid grid-cols-1 xs:grid-cols-2 mdx:grid-cols-4 gap-y-6 px-6 py-6 sm:py-4 sm:px-10"
+        class="grid grid-cols-1 xs:grid-cols-2 mdx:grid-cols-4 gap-y-6 px-6 py-6 sm:px-10"
       >
         <div class="flex justify-center">
           <div
@@ -70,6 +70,70 @@
           </div>
         </div>
       </div>
+
+      <div class="border-t border-gray-300 mx-6"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-y-6 px-6 py-6 sm:px-10">
+        <div class="flex justify-center">
+          <div
+            class="flex flex-row justify-center mdx:text-center items-center gap-3 w-full max-w-[300px]"
+          >
+            <span class="text-btxt text-lg font-semibold leading-tight"
+              >Question? Contact us:</span
+            >
+          </div>
+        </div>
+        <div class="flex justify-center">
+          <div
+            class="flex flex-row justify-center mdx:text-center items-center gap-3 w-full max-w-[300px]"
+          >
+            <img
+              src="/img/icons/ic-email.svg"
+              alt="Tick icon"
+              class="w-[24px] lg:w-[22px] h-auto"
+            />
+            <span class="text-lg xs:text-lg leading-tight"
+              ><a
+                href="mailto:info@hilltoplodgeparking.com"
+                class="text-btxt hover:text-linkHvr"
+                >info@hilltoplodgeparking.com</a
+              ></span
+            >
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <div
+            class="flex flex-row justify-center mdx:text-center items-center gap-3 w-full max-w-[300px]"
+          >
+            <img
+              src="/img/icons/ic-telephone.svg"
+              alt="Tick icon"
+              class="w-[22px] lg:w-[19px] h-auto"
+            />
+            <span class="text-lg xs:text-lg leading-tight"
+              ><a href="tel:03334440286" class="text-btxt hover:text-linkHvr"
+                >0333 444 0286</a
+              ></span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secure your booking early banner -->
+    <div
+      class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mb-5"
+    >
+      <div
+        class="bg-gradient-to-br from-red-700 via-red-600 to-red-500 px-6 py-6 sm:py-4 sm:px-10 text-white"
+      >
+        <div class="flex justify-center text-center text-base font-medium">
+          <p>
+            "Last few spaces for your dates! — book now to secure your spot."
+          </p>
+        </div>
+      </div>
     </div>
 
     <% if (!results.quotes || results.quotes.length === 0) { %>
@@ -118,49 +182,199 @@
 
     <!-- Quote Results -->
     <div class="space-y-6 max-w-[1110px] mx-auto">
-      <% results.quotes.forEach(quote => { %>
-      <div class="bg-white p-6 rounded-2xl shadow-md border border-resPnlBrdr">
-        <% const flexClass = quote.discountAmount && quote.discountApplied ?
-        'md:items-start' : 'md:items-center'; %>
+      <% results.quotes.forEach((quote, idx) => { %>
+      <div class="bg-white rounded-2xl shadow-md border border-resPnlBrdr">
         <div
-          class="flex flex-col md:flex-row gap-6 <%= flexClass %> lg:items-stretch"
+          class="w-full bg-panelTtl text-white text-center text-lg lg:text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
         >
-          <!-- Image - 22% -->
+          Parking option
+          <%= idx + 1 %>
+        </div>
+        <div class="p-6">
+          <% const flexClass = quote.discountAmount && quote.discountApplied ?
+          'md:items-start' : 'md:items-center'; %>
           <div
-            class="w-full px-5 md:basis-[15%] lg:basis-[22%] flex flex-col items-start lg:justify-between"
+            class="flex flex-col md:flex-row gap-6 <%= flexClass %> lg:items-stretch"
           >
-            <img
-              class="rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 h-auto object-cover"
-              src="<%= quote.image %>"
-              alt="<%= quote.name %>"
-            />
+            <!-- Image - 22% -->
+            <div
+              class="w-full px-5 md:basis-[15%] lg:basis-[22%] flex flex-col items-start lg:justify-between"
+            >
+              <img
+                class="rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 h-auto object-cover"
+                src="<%= quote.image %>"
+                alt="<%= quote.name %>"
+              />
 
-            <img
-              class="hidden lg:block rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 mb-3 h-auto object-cover"
-              src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
-              alt="HTLP1 user rating 9.5/10"
-            />
+              <img
+                class="hidden lg:block rounded-lg w-full max-w-[260px] md:max-w-[84px] md:min-w-[84px] lg:max-w-[260px] mx-auto md:mx-0 mb-3 h-auto object-cover"
+                src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
+                alt="HTLP1 user rating 9.5/10"
+              />
+            </div>
+
+            <!-- Details - 45% -->
+            <div
+              class="w-full md:basis-[55%] lg:basis-[45%] lg:my-4 md:pr-8 flex flex-col md:justify-between"
+            >
+              <div class="">
+                <h3
+                  class="text-[30px] leading-[40px] md:text-[20px] md:leading-[30px] md:max-w-[290px] lg:text-xl lg:max-w-full font-semibold text-ttxt text-center md:text-left"
+                >
+                  <%= quote.name %>
+                </h3>
+                <div class="lg:mt-6">
+                  <% const features = [ quote.feature1, quote.feature2,
+                  quote.feature3, quote.feature4, quote.feature5,
+                  quote.feature6, quote.feature7, quote.feature8,
+                  quote.feature9, quote.feature10, quote.feature11
+                  ].filter(Boolean); %>
+                  <ul class="hidden lg:flex lg:flex-col lg:space-y-5">
+                    <% features.forEach(feature => { %>
+                    <li
+                      class="text-sm text-btxt flex items-start gap-2 before:content-[''] before:inline-block before:w-4 before:h-4 before:bg-[url('/img/icons/tick.svg')] before:bg-no-repeat before:bg-contain before:mt-1"
+                    >
+                      <%= feature %>
+                    </li>
+                    <% }) %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA - 33% -->
+            <div
+              class="w-full p-4 lg:bg-white lg:rounded-xl lg:shadow-lg lg:border lg:border-resPnlBrdr3 md:basis-[33%] mt-4 md:mt-0 flex flex-col justify-between"
+            >
+              <!-- Price (top row) -->
+              <div class="text-center md:text-right">
+                <% if (quote.discountAmount && quote.discountApplied) { %>
+                <div class="text-sm text-btxt">
+                  <span class="line-through text-base text-red-500">
+                    Original: £<%= Number(quote.totalBeforeDiscount).toFixed(2)
+                    %> </span
+                  ><br />
+                  <strong class="text-5xl font-semibold text-ttlPr">
+                    £<%= Number(quote.totalAmount).toFixed(2) %> </strong
+                  ><br />
+                  <span
+                    class="italic text-base md:text-[13px] lg:text-base text-green-600"
+                  >
+                    Discount applied:
+                    <%= quote.discountApplied %>
+                  </span>
+                  <div
+                    class="text-base font-medium text-ttlPrLbl md:mt-1 md:mr-1"
+                  >
+                    (Total for
+                    <%= quote.quotedDuration %>
+                    days)
+                  </div>
+                </div>
+                <% } else { %>
+                <p
+                  class="text-5xl md:text-4xl lg:text-5xl font-semibold text-ttlPr"
+                >
+                  £<%= Number(quote.totalAmount).toFixed(2) %>
+                </p>
+                <p
+                  class="text-base font-medium text-ttlPrLbl mt-2 md:mt-1 md:mr-1"
+                >
+                  (Total for
+                  <%= quote.quotedDuration %>
+                  days)
+                </p>
+                <% } %>
+              </div>
+
+              <div class="hidden lg:flex lg:flex-col lg:mt-6">
+                <div class="flex flex-col items-center gap-4 mt-6">
+                  <!-- Payment icons row: includes padlock -->
+                  <div class="flex flex-wrap justify-center items-center gap-3">
+                    <img
+                      src="/img/icons/ic-padlock.svg"
+                      alt="Secure icon"
+                      class="h-7 w-auto"
+                    />
+                    <img
+                      src="/img/home/visa.svg"
+                      alt="Visa"
+                      class="h-8 w-auto"
+                    />
+                    <img
+                      src="/img/home/mastercard.svg"
+                      alt="Mastercard"
+                      class="h-8 w-auto"
+                    />
+                    <img
+                      src="/img/home/amex.svg"
+                      alt="American Express"
+                      class="h-8 w-auto"
+                    />
+                    <img
+                      src="/img/home/stripe.svg"
+                      alt="Stripe"
+                      class="h-8 w-auto"
+                    />
+                  </div>
+
+                  <!-- Reassurance text -->
+                  <p
+                    class="text-sm text-center text-btxt leading-relaxed px-2 max-w-[265px]"
+                  >
+                    No payment is taken until confirmation. Stripe encrypts your
+                    details to the highest standards.
+                  </p>
+                </div>
+
+                <div class="flex w-full mt-6">
+                  <form
+                    action="/booking/personal-details"
+                    method="get"
+                    class="text-center w-full"
+                  >
+                    <input
+                      type="hidden"
+                      name="carParkId"
+                      value="<%= quote.id %>"
+                    />
+                    <input
+                      type="hidden"
+                      name="carParkCode"
+                      value="<%= quote.carParkCode %>"
+                    />
+                    <button
+                      type="submit"
+                      class="bg-submitBg hover:bg-submitBgHvr text-submitTxt font-semibold text-lg px-4 py-3 rounded-md transition w-full"
+                    >
+                      Book Me
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Details - 45% -->
-          <div
-            class="w-full md:basis-[55%] lg:basis-[45%] lg:my-4 md:pr-8 flex flex-col md:justify-between"
-          >
-            <div class="">
-              <h3
-                class="text-[30px] leading-[40px] md:text-[20px] md:leading-[30px] md:max-w-[290px] lg:text-xl lg:max-w-full font-semibold text-ttxt text-center md:text-left"
+          <div class="flex flex-col md:flex-row lg:hidden gap-6 items-stretch">
+            <!-- Image - 30% -->
+            <div class="hidden lg:flex w-full px-5 lg:basis-[30%]"></div>
+
+            <!-- Details - 40% -->
+            <div
+              class="w-full basis-[70%] lg:basis-[40%] mt-8 md:pr-8 flex flex-col justify-between self-stretch"
+            >
+              <div
+                id="listbox_1"
+                class="bg-[#f5f5f5] rounded-2xl px-6 py-9 md:py-6 h-full flex-grow"
               >
-                <%= quote.name %>
-              </h3>
-              <div class="lg:mt-6">
-                <% const features = [ quote.feature1, quote.feature2,
-                quote.feature3, quote.feature4, quote.feature5, quote.feature6,
-                quote.feature7, quote.feature8, quote.feature9, quote.feature10,
-                quote.feature11 ].filter(Boolean); %>
-                <ul class="hidden lg:flex lg:flex-col lg:space-y-5">
-                  <% features.forEach(feature => { %>
+                <% const features2 = [ quote.feature1, quote.feature2,
+              quote.feature3, quote.feature4, quote.feature5, quote.feature6,
+              quote.feature7, quote.feature8, quote.feature9, quote.feature10,
+              quote.feature11 ].filter(Boolean); %>
+                <ul class="flex flex-col space-y-5">
+                  <% features2.forEach(feature => { %>
                   <li
-                    class="text-sm text-btxt flex items-start gap-2 before:content-[''] before:inline-block before:w-4 before:h-4 before:bg-[url('/img/icons/tick.svg')] before:bg-no-repeat before:bg-contain before:mt-1"
+                    class="text-xl md:text-sm text-btxt flex items-start gap-2 before:content-[''] before:inline-block before:w-4 before:min-w-[16px] before:h-4 before:bg-[url('/img/icons/tick.svg')] before:bg-no-repeat before:bg-contain before:mt-1"
                   >
                     <%= feature %>
                   </li>
@@ -168,53 +382,13 @@
                 </ul>
               </div>
             </div>
-          </div>
 
-          <!-- CTA - 33% -->
-          <div
-            class="w-full p-4 lg:bg-white lg:rounded-xl lg:shadow-lg lg:border lg:border-resPnlBrdr3 md:basis-[33%] mt-4 md:mt-0 flex flex-col justify-between"
-          >
-            <!-- Price (top row) -->
-            <div class="text-center md:text-right">
-              <% if (quote.discountAmount && quote.discountApplied) { %>
-              <div class="text-sm text-btxt">
-                <span class="line-through text-base text-red-500">
-                  Original: £<%= Number(quote.totalBeforeDiscount).toFixed(2) %> </span
-                ><br />
-                <strong class="text-5xl font-semibold text-ttlPr">
-                  £<%= Number(quote.totalAmount).toFixed(2) %> </strong
-                ><br />
-                <span
-                  class="italic text-base md:text-[13px] lg:text-base text-green-600"
-                >
-                  Discount applied:
-                  <%= quote.discountApplied %>
-                </span>
-                <div
-                  class="text-base font-medium text-ttlPrLbl md:mt-1 md:mr-1"
-                >
-                  (Total for
-                  <%= quote.quotedDuration %>
-                  days)
-                </div>
-              </div>
-              <% } else { %>
-              <p
-                class="text-5xl md:text-4xl lg:text-5xl font-semibold text-ttlPr"
-              >
-                £<%= Number(quote.totalAmount).toFixed(2) %>
-              </p>
-              <p
-                class="text-base font-medium text-ttlPrLbl mt-2 md:mt-1 md:mr-1"
-              >
-                (Total for
-                <%= quote.quotedDuration %>
-                days)
-              </p>
-              <% } %>
-            </div>
-
-            <div class="hidden lg:flex lg:flex-col lg:mt-6">
+            <!-- CTA - 30% -->
+            <div
+              id="button_1"
+              class="md:bg-white md:rounded-xl md:shadow-lg md:border md:border-resPnlBrdr3 w-full md:p-4 md:basis-[30%] mt-4 md:mt-8 flex flex-col justify-between self-stretch"
+            >
+              <!-- Button (bottom row) -->
               <div class="flex flex-col items-center gap-4 mt-6">
                 <!-- Payment icons row: includes padlock -->
                 <div class="flex flex-wrap justify-center items-center gap-3">
@@ -243,12 +417,18 @@
 
                 <!-- Reassurance text -->
                 <p
-                  class="text-sm text-center text-btxt leading-relaxed px-2 max-w-[265px]"
+                  class="text-lg md:text-base text-center text-btxt leading-relaxed px-2 max-w-[320px] md:max-w-[265px]"
                 >
                   No payment is taken until confirmation. Stripe encrypts your
                   details to the highest standards.
                 </p>
               </div>
+
+              <img
+                class="w-full max-w-[190px] md:max-w-[160px] mx-auto h-auto mt-12 mb-8 md:mt-5 md:mb-2"
+                src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
+                alt="HTLP1 user rating 9.5/10"
+              />
 
               <div class="flex w-full mt-6">
                 <form
@@ -277,104 +457,6 @@
             </div>
           </div>
         </div>
-
-        <div class="flex flex-col md:flex-row lg:hidden gap-6 items-stretch">
-          <!-- Image - 30% -->
-          <div class="hidden lg:flex w-full px-5 lg:basis-[30%]"></div>
-
-          <!-- Details - 40% -->
-          <div
-            class="w-full basis-[70%] lg:basis-[40%] mt-8 md:pr-8 flex flex-col justify-between self-stretch"
-          >
-            <div
-              id="listbox_1"
-              class="bg-[#f5f5f5] rounded-2xl px-6 py-9 md:py-6 h-full flex-grow"
-            >
-              <% const features2 = [ quote.feature1, quote.feature2,
-              quote.feature3, quote.feature4, quote.feature5, quote.feature6,
-              quote.feature7, quote.feature8, quote.feature9, quote.feature10,
-              quote.feature11 ].filter(Boolean); %>
-              <ul class="flex flex-col space-y-5">
-                <% features2.forEach(feature => { %>
-                <li
-                  class="text-xl md:text-sm text-btxt flex items-start gap-2 before:content-[''] before:inline-block before:w-4 before:min-w-[16px] before:h-4 before:bg-[url('/img/icons/tick.svg')] before:bg-no-repeat before:bg-contain before:mt-1"
-                >
-                  <%= feature %>
-                </li>
-                <% }) %>
-              </ul>
-            </div>
-          </div>
-
-          <!-- CTA - 30% -->
-          <div
-            id="button_1"
-            class="md:bg-white md:rounded-xl md:shadow-lg md:border md:border-resPnlBrdr3 w-full md:p-4 md:basis-[30%] mt-4 md:mt-8 flex flex-col justify-between self-stretch"
-          >
-            <!-- Button (bottom row) -->
-            <div class="flex flex-col items-center gap-4 mt-6">
-              <!-- Payment icons row: includes padlock -->
-              <div class="flex flex-wrap justify-center items-center gap-3">
-                <img
-                  src="/img/icons/ic-padlock.svg"
-                  alt="Secure icon"
-                  class="h-7 w-auto"
-                />
-                <img src="/img/home/visa.svg" alt="Visa" class="h-8 w-auto" />
-                <img
-                  src="/img/home/mastercard.svg"
-                  alt="Mastercard"
-                  class="h-8 w-auto"
-                />
-                <img
-                  src="/img/home/amex.svg"
-                  alt="American Express"
-                  class="h-8 w-auto"
-                />
-                <img
-                  src="/img/home/stripe.svg"
-                  alt="Stripe"
-                  class="h-8 w-auto"
-                />
-              </div>
-
-              <!-- Reassurance text -->
-              <p
-                class="text-lg md:text-base text-center text-btxt leading-relaxed px-2 max-w-[320px] md:max-w-[265px]"
-              >
-                No payment is taken until confirmation. Stripe encrypts your
-                details to the highest standards.
-              </p>
-            </div>
-
-            <img
-              class="w-full max-w-[190px] md:max-w-[160px] mx-auto h-auto mt-12 mb-8 md:mt-5 md:mb-2"
-              src="/img/results/ic-rating-<%= quote.carParkCode %>.svg"
-              alt="HTLP1 user rating 9.5/10"
-            />
-
-            <div class="flex w-full mt-6">
-              <form
-                action="/booking/personal-details"
-                method="get"
-                class="text-center w-full"
-              >
-                <input type="hidden" name="carParkId" value="<%= quote.id %>" />
-                <input
-                  type="hidden"
-                  name="carParkCode"
-                  value="<%= quote.carParkCode %>"
-                />
-                <button
-                  type="submit"
-                  class="bg-submitBg hover:bg-submitBgHvr text-submitTxt font-semibold text-lg px-4 py-3 rounded-md transition w-full"
-                >
-                  Book Me
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
       </div>
 
       <% }) %>
@@ -383,11 +465,9 @@
     <% } %>
 
     <!-- Confidence / Trust Badge -->
-    <div
-      class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mt-6"
-    >
+    <div class="max-w-[1110px] mx-auto mt-6">
       <div
-        class="grid grid-cols-1 xs:grid-cols-2 mdx:grid-cols-4 gap-y-6 pt-7 pb-5 py-6"
+        class="grid grid-cols-1 xxs:grid-cols-2 mdx:grid-cols-4 gap-y-6 pt-7 pb-5 py-6"
       >
         <div class="flex justify-center">
           <div
@@ -461,10 +541,10 @@
 
     <!-- Confidence / Trust Badge -->
     <div
-      class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mt-6 mb-5"
+      class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mt-4 mb-5"
     >
       <div
-        class="w-full bg-panelTtl text-white text-center text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
+        class="w-full bg-panelTtlInfo text-white text-center text-lg lg:text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
       >
         Your Car Is In Safe Hands
       </div>

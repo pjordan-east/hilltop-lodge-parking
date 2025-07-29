@@ -23,7 +23,7 @@
       <div
         class="hidden lg:flex lg:flex-col flex-1 space-y-1 text-btxt text-sm px-2 mt-[8px]"
       >
-        <div class="flex w-full max-w-[320px]">
+        <div class="flex w-full min-w-[350px] max-w-[360px]">
           <div class="w-[10%]">
             <img
               src="/img/icons/arrow-g.svg"
@@ -35,7 +35,7 @@
           <div class="w-[45%] lg:w-[25%]"><%= formattedArrTime %></div>
           <div class="hidden lg:flex lg:w-[25%]"></div>
         </div>
-        <div class="flex w-full max-w-[320px]">
+        <div class="flex w-full min-w-[350px] max-w-[360px]">
           <div class="w-[10%]">
             <img
               src="/img/icons/arrow-g.svg"
@@ -139,7 +139,7 @@
       </div>
 
       <div
-        class="flex flex-col flex-shrink-0 lg:hidden space-y-1.5 pt-0 sm:pt-4 w-[230px] text-btxt text-base mt-[8px]"
+        class="flex flex-col flex-shrink-0 lg:hidden space-y-1.5 pt-0 sm:pt-4 w-[270px] text-btxt text-base mt-[8px]"
       >
         <div class="flex w-full">
           <div class="w-[15%]">
@@ -173,6 +173,61 @@
           </div>
           <div class="w-[60%]"><%= duration %> days</div>
           <div class="w-[25%] text-right"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-300 mx-6 my-6"></div>
+
+    <div class="grid grid-cols-1 xs:grid-cols-2 mdx:grid-cols-4 gap-y-6 px-6">
+      <div class="flex justify-center">
+        <div
+          class="flex flex-row mdx:justify-center mdx:text-center items-center gap-3 w-full max-w-[180px]"
+        >
+          <img
+            class="w-full max-w-[190px] md:max-w-[160px] mx-auto h-auto"
+            src="/img/results/ic-rating-<%= carPark.carParkCode %>.svg"
+            alt="<%= carPark.carParkCode %> user rating 9.5/10"
+          />
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div
+          class="flex flex-row mdx:justify-center mdx:text-center items-center gap-3 w-full max-w-[180px]"
+        >
+          <img
+            src="/img/icons/cl-tick-grn-rounded.svg"
+            alt="Tick icon"
+            class="w-5 h-5"
+          />
+          <span class="text-btxt text-lg leading-tight">Family-run</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div
+          class="flex flex-row mdx:justify-center mdx:text-center items-center gap-3 w-full max-w-[180px]"
+        >
+          <img
+            src="/img/icons/cl-tick-grn-rounded.svg"
+            alt="Tick icon"
+            class="w-5 h-5"
+          />
+          <span class="text-btxt text-lg leading-tight">On-site CCTV</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div
+          class="flex flex-row mdx:justify-center mdx:text-center items-center gap-3 w-full max-w-[180px]"
+        >
+          <img
+            src="/img/icons/cl-tick-grn-rounded.svg"
+            alt="Tick icon"
+            class="w-5 h-5"
+          />
+          <span class="text-btxt text-lg leading-tight">Manned 24/7</span>
         </div>
       </div>
     </div>

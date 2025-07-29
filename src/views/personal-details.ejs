@@ -161,11 +161,63 @@
               never shared with anyone else.
             </p>
           </section>
+
+          <section
+            class="hidden lg:flex flex-col relative w-full lg:px-6 py-8 mt-8 rounded-xl bg-white border border-resPnlBrdr2 shadow-md"
+          >
+            <div class="flex items-start gap-4 px-4 max-w-[380px] mx-auto">
+              <div class="flex-shrink-0">
+                <img
+                  src="/img/icons/ic-shield.svg"
+                  alt="Security icon"
+                  class="h-20 w-20"
+                />
+              </div>
+              <p class="text-[17px] text-btxt leading-relaxed">
+                No payment taken until confirmation. Cancel or change up to
+                24hrs before travel.
+              </p>
+            </div>
+
+            <div class="border-t border-gray-300 mx-6 my-8"></div>
+
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap justify-center items-center gap-3">
+                <img
+                  src="/img/icons/ic-padlock.svg"
+                  alt="Secure icon"
+                  class="h-7 w-auto"
+                />
+                <img src="/img/home/visa.svg" alt="Visa" class="h-8 w-auto" />
+                <img
+                  src="/img/home/mastercard.svg"
+                  alt="Mastercard"
+                  class="h-8 w-auto"
+                />
+                <img
+                  src="/img/home/amex.svg"
+                  alt="American Express"
+                  class="h-8 w-auto"
+                />
+                <img
+                  src="/img/home/stripe.svg"
+                  alt="Stripe"
+                  class="h-8 w-auto"
+                />
+              </div>
+
+              <p
+                class="text-[17px] text-center text-btxt leading-relaxed px-2 max-w-[320px]"
+              >
+                Stripe encrypts your details to the highest standards.
+              </p>
+            </div>
+          </section>
         </div>
 
         <!-- Right Column (Booking Form) -->
         <section
-          class="w-full mb-28 lg:w-[60%] bg-white rounded-xl border border-resPnlBrdr2 shadow-md order-2 lg:order-1"
+          class="w-full lg:mb-28 lg:w-[60%] bg-white rounded-xl border border-resPnlBrdr2 shadow-md order-2 lg:order-1"
         >
           <div
             class="w-full bg-panelTtl text-white text-base font-semibold py-3 px-4 rounded-t-xl"
@@ -355,6 +407,23 @@
                   </div>
                 </div>
                 <% } %>
+
+                <!-- Telephone -->
+                <div
+                  id="securityMessage"
+                  class="form-row flex flex-col md:flex-row lg:flex-col md:items-center mt-4"
+                >
+                  <label
+                    for="telephone"
+                    class="md:w-2/5 lg:w-full text-label font-medium mb-1 md:mb-0 lg:mb-1.5 pr-4 <%= validationErrors?.email ? 'text-red-600' : 'text-btxt' %>"
+                  ></label>
+                  <div
+                    class="w-full md:w-3/5 lg:w-full text-lg lg:text-sm text-frmInfo leading-snug px-2"
+                  >
+                    🔒 Your details are stored securely and never shared. We’ll
+                    only use this to confirm your booking and keep you updated.
+                  </div>
+                </div>
               </div>
 
               <!-- Billing Address -->
@@ -523,6 +592,54 @@
                 </button>
               </div>
             </form>
+          </div>
+        </section>
+
+        <section
+          class="flex flex-col lg:hidden relative w-full lg:px-6 py-8 px-4 mb-28 rounded-xl bg-white border border-resPnlBrdr2 shadow-md order-3"
+        >
+          <div class="flex items-start gap-4 px-4 max-w-[380px] mx-auto">
+            <div class="flex-shrink-0">
+              <img
+                src="/img/icons/ic-shield.svg"
+                alt="Security icon"
+                class="h-20 w-20"
+              />
+            </div>
+            <p class="text-[17px] text-btxt leading-relaxed">
+              No payment taken until confirmation. Cancel or change up to 24hrs
+              before travel.
+            </p>
+          </div>
+
+          <div class="border-t border-gray-300 mx-6 my-8"></div>
+
+          <div class="flex flex-col items-center gap-4">
+            <div class="flex flex-wrap justify-center items-center gap-3">
+              <img
+                src="/img/icons/ic-padlock.svg"
+                alt="Secure icon"
+                class="h-7 w-auto"
+              />
+              <img src="/img/home/visa.svg" alt="Visa" class="h-8 w-auto" />
+              <img
+                src="/img/home/mastercard.svg"
+                alt="Mastercard"
+                class="h-8 w-auto"
+              />
+              <img
+                src="/img/home/amex.svg"
+                alt="American Express"
+                class="h-8 w-auto"
+              />
+              <img src="/img/home/stripe.svg" alt="Stripe" class="h-8 w-auto" />
+            </div>
+
+            <p
+              class="text-[17px] text-center text-btxt leading-relaxed px-2 max-w-[320px]"
+            >
+              Stripe encrypts your details to the highest standards.
+            </p>
           </div>
         </section>
       </div>
