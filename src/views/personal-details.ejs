@@ -259,6 +259,7 @@
                     >Title<span class="text-red-600">*</span></label
                   >
                   <select
+                    autofocus
                     id="title"
                     name="title"
                     class="w-full md:w-2/5 h-[42px] px-3 pt-2.5 pb-[11px] rounded-lg border border-inputBorder bg-inputBg text-inputTxt"
@@ -299,6 +300,7 @@
                     >Forename<span class="text-red-600">*</span></label
                   >
                   <input
+                    autocapitalize="words"
                     id="firstName"
                     name="firstName"
                     type="text"
@@ -329,6 +331,7 @@
                     >Surname<span class="text-red-600">*</span></label
                   >
                   <input
+                    autocapitalize="words"
                     id="lastName"
                     name="lastName"
                     type="text"
@@ -504,6 +507,7 @@
                     >Town<span class="text-red-600">*</span></label
                   >
                   <input
+                    autocapitalize="words"
                     id="townCity"
                     name="townCity"
                     type="text"
@@ -646,3 +650,15 @@
     </div>
   </section>
 </div>
+
+<% if (showTawkPopup) { %>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+        window.Tawk_API.maximize();
+      }
+    }, <%- tawkPopupDelay %>);
+  });
+</script>
+<% } %>

@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const spinner = document.createElement("span");
     spinner.className =
-      "spinner ml-2 inline-block w-4 h-4 border-2 border-[#244034] border-t-transparent rounded-full animate-spin";
+      "spinner ml-2 inline-block w-4 h-4 border-2 border-[#ffffff] border-t-transparent rounded-full animate-spin";
     button.appendChild(spinner);
 
     button.disabled = true;

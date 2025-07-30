@@ -358,6 +358,8 @@ router.get("/booking/personal-details", async (req, res) => {
       carParkImage: carPark.image,
       errorMessage: null,
       validationErrors: {},
+      showTawkPopup: true,
+      tawkPopupDelay: process.env.TAWK_POPUP_DELAY,
       stylesheets: defaultStylesheets,
     });
   } catch (err) {
@@ -425,6 +427,8 @@ router.post(
         carParkImage: carPark.image,
         errorMessage: null,
         validationErrors: req.validationErrors,
+        showTawkPopup: true,
+        tawkPopupDelay: process.env.TAWK_POPUP_DELAY,
         stylesheets: defaultStylesheets,
       });
     }
@@ -495,6 +499,8 @@ router.get("/booking/travel-details", async (req, res) => {
       carParkImage: carPark.image,
       errorMessage: null,
       validationErrors: {},
+      showTawkPopup: true,
+      tawkPopupDelay: process.env.TAWK_POPUP_DELAY,
       stylesheets: defaultStylesheets,
     });
   } catch (err) {
@@ -568,6 +574,8 @@ router.post(
         carParkImage: carPark.image,
         errorMessage: null,
         validationErrors: req.validationErrors,
+        showTawkPopup: true,
+        tawkPopupDelay: process.env.TAWK_POPUP_DELAY,
         stylesheets: defaultStylesheets,
       });
     }
@@ -631,6 +639,8 @@ router.get("/booking/payment", async (req, res) => {
       carParkImage: booking.carPark.image,
       sessionId: session.id,
       publishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
+      showTawkPopup: true,
+      tawkPopupDelay: process.env.TAWK_POPUP_DELAY,
       stylesheets: defaultStylesheets,
     });
   } catch (err) {

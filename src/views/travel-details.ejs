@@ -563,3 +563,15 @@
     </div>
   </section>
 </div>
+
+<% if (showTawkPopup) { %>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+        window.Tawk_API.maximize();
+      }
+    }, <%- tawkPopupDelay %>);
+  });
+</script>
+<% } %>

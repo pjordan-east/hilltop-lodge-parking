@@ -121,6 +121,7 @@
       </div>
     </div>
 
+    <% if (results.quotes && results.quotes.length !== 0) { %>
     <!-- Secure your booking early banner -->
     <div
       class="bg-white rounded-2xl shadow-md border border-resPnlBrdr overflow-hidden max-w-[1110px] mx-auto mb-5"
@@ -137,46 +138,53 @@
         </div>
       </div>
     </div>
+    <% } %>
 
     <% if (!results.quotes || results.quotes.length === 0) { %>
-    <div
-      class="bg-white p-6 sm:p-10 rounded-xl shadow text-center max-w-[1110px] mx-auto"
-    >
-      <div class="flex flex-col sm:flex-row gap-10 max-w-[820px] mx-auto">
-        <div
-          class="flex flex-shrink min-w-[100px] lg:min-w-[135px] h-full items-start lg:items-center"
-        >
-          <img
-            class="inline-block sm:hidden h-[100%]"
-            src="/img/icons/no-results-m.svg"
-            alt="No results"
-          />
-          <img
-            class="hidden sm:inline-block h-[100%]"
-            src="/img/icons/no-results.svg"
-            alt="No results"
-          />
-        </div>
-        <div class="text-left">
-          <h1 class="text-2xl font-semibold text-ttxt mb-4">
-            Sorry, we're fully booked
-          </h1>
-          <p class="text-lg font-body text-btxt">
-            To ensure a smooth and reliable experience for every customer, we
-            limit the number of bookings we accept in each time slot.
-            Unfortunately, we’re fully booked for the dates and times you
-            selected.
-          </p>
-          <p class="text-lg font-body text-btxt mt-8">
-            If you click on the edit quote button above you can try choosing a
-            different arrival and return time on your chosen dates.
-          </p>
-          <a
-            href="javascript:history.back()"
-            class="block text-center px-6 mt-8 md:max-w-[200px] bg-submitBg text-submitTxt font-semibold text-lg font-semibold py-3 md:py-[10px] rounded-lg hover:bg-submitBgHvr transition"
+    <div class="bg-white rounded-xl shadow text-center max-w-[1110px] mx-auto">
+      <div
+        class="w-full bg-panelTtl text-white text-center text-lg lg:text-base font-semibold py-3 px-16 xxs:px-20 xs:px-28 mdx:px-8 rounded-t-xl"
+      >
+        Parking search result
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <div class="flex flex-col sm:flex-row gap-10 max-w-[820px] mx-auto">
+          <div
+            class="flex flex-shrink min-w-[100px] lg:min-w-[135px] h-full items-start lg:items-center"
           >
-            Go Back
-          </a>
+            <img
+              class="inline-block sm:hidden h-[100%]"
+              src="/img/icons/no-results-m.svg"
+              alt="No results"
+            />
+            <img
+              class="hidden sm:inline-block h-[100%]"
+              src="/img/icons/no-results.svg"
+              alt="No results"
+            />
+          </div>
+          <div class="text-left">
+            <h1 class="text-2xl font-semibold text-ttxt mb-4">
+              Sorry, we're fully booked
+            </h1>
+            <p class="text-lg font-body text-btxt">
+              To ensure a smooth and reliable experience for every customer, we
+              limit the number of bookings we accept in each time slot.
+              Unfortunately, we’re fully booked for the dates and times you
+              selected.
+            </p>
+            <p class="text-lg font-body text-btxt mt-8">
+              If you click on the edit quote button above you can try choosing a
+              different arrival and return time on your chosen dates.
+            </p>
+            <a
+              href="javascript:history.back()"
+              class="block text-center px-6 mt-8 md:max-w-[200px] bg-submitBg text-submitTxt font-semibold text-lg font-semibold py-3 md:py-[10px] rounded-lg hover:bg-submitBgHvr transition"
+            >
+              Go Back
+            </a>
+          </div>
         </div>
       </div>
     </div>
