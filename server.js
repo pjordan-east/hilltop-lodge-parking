@@ -8,9 +8,9 @@ const envFile =
   process.env.NODE_ENV === "production" ? ".env.production" : ".env";
 if (fs.existsSync(envFile)) {
   dotenv.config({ path: envFile });
-  console.log(`✅ Loaded environment variables from ${envFile}`);
+  console.log(`Loaded environment variables from ${envFile}`);
 } else {
-  console.error(`❌ Environment file ${envFile} not found`);
+  console.error(`Environment file ${envFile} not found`);
 }
 
 import app from "./app.js";
@@ -21,13 +21,13 @@ const PORT = process.env.PORT || 3000;
 async function startServer() {
   try {
     await sequelize.authenticate();
-    console.log("✅ Database connected successfully.");
+    console.log("Database connected successfully.");
 
     app.listen(PORT, HOST, () => {
-      console.log(`🚀 Server is running at http://${HOST}:${PORT}`);
+      console.log(`Server is running at http://${HOST}:${PORT}`);
     });
   } catch (err) {
-    console.error("❌ Failed to connect to the database:", err.message);
+    console.error("Failed to connect to the database:", err.message);
     process.exit(1);
   }
 }

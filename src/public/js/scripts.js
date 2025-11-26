@@ -238,10 +238,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contactForm");
 
   if (contactForm) {
-    console.log("✅ contactForm script attached");
+    console.log("contactForm script attached");
 
     contactForm.addEventListener("submit", function (e) {
-      console.log("🚀 Form submitted");
+      console.log("Form submitted");
 
       let hasError = false;
       let firstErrorId = null;
@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (errorMessage) {
-          console.log(`❌ Validation failed on: ${id}`);
+          console.log(`Validation failed on: ${id}`);
           hasError = true;
           if (!firstErrorId) firstErrorId = id;
 
