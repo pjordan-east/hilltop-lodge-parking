@@ -1,17 +1,35 @@
 # Node
 node_modules/
-npm-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Environment
-.env*
+# Environment & sensitive files
+.env
+.env.*
+*.local
+config/*.local.*
+config/*.secret.*
+config/*.private.*
 
-# Mac
+# Logs
+logs/
+*.log
+
+# Mac / OS
 .DS_Store
 
-# Build artifacts (optional if generated locally)
+# IDE/editor
+.idea/
+.vscode/
+
+# Build artifacts (generated)
 src/public/css/output.css
 src/public/css/tailwind.css
 src/public/css/airbnb.min.css
 src/public/css/global.min.css
 src/public/js/scripts.min.js
 src/public/js/main.min.js
+dist/
+build/
+coverage/
